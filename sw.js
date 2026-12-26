@@ -1,7 +1,7 @@
 // Lädt beim ersten Besuch alles; danach läuft Lectio ohne Netz. Bei jeder Änderung VERSION erhöhen.
-const VERSION = 'lectio-4';
+const VERSION = 'lectio-5';
 const DATEIEN = ['./', 'index.html', 'style.css', 'app.js', 'thema.js', 'manifest.webmanifest', 'icons/192.png', 'icons/512.png',
-  'data/texte.json', 'data/sprachen.json', 'data/woerterbuecher.json', 'data/bilder.json', ...['grund', 'grund-stein', 'daphne', 'daphne-gross', 'landschaft', 'aegyptisch', 'medusa', 'loewe', 'esel'].map(b => `bilder/${b}.webp`), 'data/lexikon/la.json', 'data/lexikon/he.json', 'data/texte/genesis-1-1.json', 'data/texte/ovid-met-1-548.json',
+  'data/texte.json', 'data/sprachen.json', 'data/woerterbuecher.json', 'data/bilder.json', ...['grund', 'grund-stein', 'daphne', 'daphne-gross', 'landschaft', 'aegyptisch', 'medusa', 'loewe', 'esel', 'grund-naro', 'grund-naro-nacht', 'palme', 'menora'].map(b => `bilder/${b}.webp`), 'data/lexikon/la.json', 'data/lexikon/he.json', 'data/texte/genesis-1-1.json', 'data/texte/ovid-met-1-548.json',
   ...['latin-400-normal', 'latin-400-italic', 'latin-600-normal', 'latin-ext-400-normal', 'greek-400-normal', 'greek-ext-400-normal'].map(f => `fonts/eb-garamond-${f}.woff2`), 'fonts/noto-serif-hebrew-hebrew-400-normal.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(DATEIEN.map(d => new Request(d, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('lectio-') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())));

@@ -54,8 +54,8 @@ async function vTexte() {
     const raum = (sp[st.zuletzt]?.raum ? sp[st.zuletzt] : sp.la), ende = $('#ende'); setzeRaum(raum); document.body.classList.add('halle');
     malEnde = () => {
       if (!ende.isConnected) return; const l = raum.raum[nacht()].bilder, b = bi[l[(tagNr + schub) % l.length]];
-      ende.innerHTML = `<figure class="fresko"><img src="bilder/${esc(b.datei)}" width="${b.b}" height="${b.h}" alt="${esc(b.alt)}"><figcaption><a href="${esc(b.u)}" target="_blank" rel="noopener">${esc(b.titel)}</a><br>${esc(b.angabe)}${l.length > 1 ? '<br><button type="button" class="knopf still">Anderes Bild</button>' : ''}</figcaption></figure>`;
-      $('img', ende).style.setProperty('--v', b.b / b.h);
+      ende.innerHTML = `<figure class="fresko${raum.raum[nacht()].hell ? ' gedimmt' : ''}${b.h > 1.6 * b.b ? ' hoch' : ''}"><img src="bilder/${esc(b.datei)}" width="${b.b}" height="${b.h}" alt="${esc(b.alt)}"><figcaption><a href="${esc(b.u)}" target="_blank" rel="noopener">${esc(b.titel)}</a><br>${esc(b.angabe)}${l.length > 1 ? '<br><button type="button" class="knopf still">Anderes Bild</button>' : ''}</figcaption></figure>`;
+      $('img', ende).style.setProperty('--v', b.b / b.h); $('img', ende).style.setProperty('--hell', raum.raum[nacht()].hell || 1);
       const k = $('button', ende); if (k) k.onclick = () => { schub++; malEnde(); $('button', ende).focus({ preventScroll: true }); };
     };
     malEnde(); $('.hinab').onclick = () => ende.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
@@ -195,7 +195,7 @@ async function vQuellen() {
   const [wb, ts, bi] = await Promise.all([hole('woerterbuecher.json'), hole('texte.json'), hole('bilder.json')]); const tx = await Promise.all(ts.map(t => hole(`texte/${t.id}.json`)));
   const li = (n, u, l, h) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a> (${esc(l)})${h ? `<br><span class="leise klein">${esc(h)}</span>` : ''}</li>`;
   return () => { app.innerHTML = `<h1>Quellen</h1><h2>Wörterbücher</h2><ul>${Object.values(wb).map(w => li(w.voll, w.u, w.liz, w.hinweis)).join('')}</ul>` + tx.map(t => `<h2>${esc(t.werk)}</h2><ul>${t.quellen.map(q => li(`${q.was}: ${q.name}`, q.u, q.liz)).join('')}</ul>`).join('') +
-    `<h2>Bilder</h2><ul>${Object.values(bi).map(b => li(b.titel, b.u, b.liz, b.angabe)).join('')}</ul><p class="leise klein">Die Bilder sind beschnitten und verkleinert, nicht retuschiert. Der Nachtgrund ist ein Stück der Wand aus Boscotrecase. Der Taggrund ist aus bildfreien Stellen des Esel-Mosaiks zusammengesetzt.</p>` +
+    `<h2>Bilder</h2><ul>${Object.values(bi).map(b => li(b.titel, b.u, b.liz, b.angabe)).join('')}</ul><p class="leise klein">Die Bilder sind beschnitten und verkleinert, nicht retuschiert; die Dattelpalme ist außerdem entzerrt, weil sie schräg fotografiert wurde. Lateinisch: Der Nachtgrund ist ein Stück der Wand aus Boscotrecase, der Taggrund ist aus bildfreien Stellen des Esel-Mosaiks zusammengesetzt. Hebräisch: Der Grund ist aus bildfreien Stellen der Dattelpalme zusammengesetzt; nachts erscheinen er und die Bilder abgedunkelt.</p>` +
     `<h2>Was von KI stammt</h2><p>Die Kurzbedeutungen („Bedeutung hier“), einmalig vorab erstellt und im Wörterbuch nachgeschlagen, sowie die gekennzeichneten Berichtigungen der Annotation. Beim Lesen arbeitet keine KI.</p><h2>Schriften</h2><p>EB Garamond und Noto Serif Hebrew (SIL Open Font License).</p>`; };
 }
 const vFehlt = () => { app.innerHTML = '<h1>Nicht gefunden</h1><p><a href="#/">Zu den Texten</a></p>'; };

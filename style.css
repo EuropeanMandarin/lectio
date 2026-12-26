@@ -84,7 +84,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--grund
 .bild{margin:0}.bild img{display:block;width:100%;height:auto}.bild figcaption{color:var(--mut);margin-top:12px;font-size:15px;line-height:1.35}
 .bild button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .stich{width:236px;margin-bottom:24px}.stich img{border:6px solid var(--bg);outline:1px solid var(--line)}
-[data-thema=nacht] .stich img,[data-thema=nacht] dialog{padding:12px;border:0;max-width:96vw;max-height:96vh;background:var(--bg);color:var(--ink);overflow:auto}dialog img{display:block;max-width:100%;max-height:calc(96vh - 84px);margin:10px auto 0;cursor:zoom-out}dialog::backdrop{background:#120b0ae0}
+[data-thema=nacht] .stich img{border-color:#1d1312}dialog{padding:12px;border:0;max-width:96vw;max-height:96vh;background:var(--bg);color:var(--ink);overflow:auto}dialog img{display:block;max-width:100%;max-height:calc(96vh - 84px);margin:10px auto 0;cursor:zoom-out}dialog::backdrop{background:#120b0ae0}
 @media (max-width:800px){.seite{margin:0;padding:0 0 20px;order:1}.lesen{display:flex;flex-direction:column}.kopf{order:0}#text{order:2}.stich{width:auto;display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:end;margin:4px 0 12px}.stich figcaption{margin:0 0 4px}
 footer{height:60px}main{padding-bottom:40px}nav a{padding:0 6px}#thema{padding:0 0 0 8px;margin-left:2px}header{padding:4px 14px}}
 /* Eingang: erst die Texte auf der Wand, darunter taucht das Bild aus ihr auf */
@@ -97,4 +97,7 @@ footer{height:60px}main{padding-bottom:40px}nav a{padding:0 6px}#thema{padding:0
 .fresko img{display:block;width:min(100%,calc(92vh*var(--v)));height:auto;margin:0 auto;-webkit-mask:linear-gradient(transparent,#000 var(--o),#000 calc(100% - var(--o)),transparent),linear-gradient(90deg,transparent,#000 var(--r),#000 calc(100% - var(--r)),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 var(--o),#000 calc(100% - var(--o)),transparent),linear-gradient(90deg,transparent,#000 var(--r),#000 calc(100% - var(--r)),transparent);mask-composite:intersect}
 [data-thema=nacht] .fresko img{width:min(100%,1700px)}.fresko figcaption a{color:var(--ink)}
 .fresko figcaption{text-align:center;padding:8px 20px 0;font-size:16px;line-height:1.45}.fresko .knopf{margin-top:14px;color:var(--ink);border-color:var(--punkt)}
+/* Hebräischer Raum: helles Mosaik, nachts gedimmt; hohe Bilder dürfen über den Bildschirm hinauswachsen */
+.fresko img{filter:brightness(var(--hell,1))}.fresko.hoch{--o:4%;--r:9%}.fresko.hoch img{width:min(100%,680px)}
+[data-thema=nacht] .fresko.gedimmt{--o:10%;--r:10%}[data-thema=nacht] .fresko.gedimmt img{width:min(100%,calc(92vh*var(--v)))}[data-thema=nacht] .fresko.gedimmt.hoch{--o:9%;--r:20%}[data-thema=nacht] .fresko.gedimmt.hoch img{width:min(100%,680px)}
 @media (max-width:800px){.eingang{padding:28px 16px 12px}.eingang::before,.eingang::after{display:none}[data-thema=nacht] .fresko{--r:0.1%;--o:14%}.fresko{--r:0.1%}}

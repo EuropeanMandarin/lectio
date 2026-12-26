@@ -2,5 +2,6 @@
  "la": {"name": "Latein", "dir": "ltr", "lexikon": "lexikon/la.json", "hilfen": [], "geprueft": "am Georges nachgeschlagen",
   "raum": {"tag": {"grund": "grund-stein.webp", "bilder": ["medusa", "loewe", "esel"]}, "nacht": {"grund": "grund.webp", "bilder": ["landschaft", "aegyptisch"]}}},
  "he": {"name": "Hebräisch", "dir": "rtl", "lexikon": "lexikon/he.json", "geprueft": "am Gesenius-Buhl nachgeschlagen",
+  "raum": {"tag": {"grund": "grund-naro.webp", "bilder": ["palme", "menora"]}, "nacht": {"grund": "grund-naro-nacht.webp", "bilder": ["palme", "menora"], "hell": 0.5}},
   "hilfen": [{"id": "akzente", "name": "Akzente", "an": false, "weg": "[\\u0591-\\u05AF\\u05BD]"}, {"id": "vokale", "name": "Vokalzeichen", "an": true, "weg": "[\\u05B0-\\u05BC\\u05C1\\u05C2\\u05C7]"}]}
 }

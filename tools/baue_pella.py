@@ -63,6 +63,6 @@ for y in range(0, GH - P + 1, S):
         if x: alt[:, :U] |= naht(((N[:, :U] - A[:, :U]) ** 2).sum(2))
         if y: alt[:U] |= naht(((N[:U] - A[:U]) ** 2).sum(2).T).T
         N[alt] = A[alt]; o[y:y+P, x:x+P] = N
-wolke = cv2.resize(rng.normal(size=(6, 9)).astype(np.float32), (GW, GH), interpolation=cv2.INTER_CUBIC)[..., None] * 3.5
+wolke = cv2.resize(rng.normal(size=(6, 9)).astype(np.float32), (GW, GH), interpolation=cv2.INTER_CUBIC)[..., None] * 2
 o -= z; hl = o.mean(2, keepdims=True); o = (o - hl) * .6 + np.where(hl > 14, 14 + (hl - 14) * .25, hl)          # einzelne Glanzpunkte dämpfen
-ab(Image.fromarray(np.clip(o * .8 + np.float32([43, 31, 29]) + wolke, 0, 255).astype(np.uint8)), 'grund-kiesel.webp', 55)
+ab(Image.fromarray(np.clip(cv2.GaussianBlur(o, (0, 0), .7) * .36 + np.float32([38, 27, 25]) + wolke, 0, 255).astype(np.uint8)), 'grund-kiesel.webp', 55)

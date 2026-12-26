@@ -42,10 +42,17 @@ document.addEventListener('click', e => {
 // ---------- Texte ----------
 // Raum einer Sprache: Grund und Bilder für Tag und Nacht. Fehlt er, gilt der Raum des Lateinischen.
 const nacht = () => document.documentElement.dataset.thema === 'nacht' ? 'nacht' : 'tag';
-function setzeRaum(sp) { const e = document.documentElement.style, setze = (n, v) => v ? e.setProperty(n, v) : e.removeProperty(n); for (const k of ['tag', 'nacht']) { const r = sp?.raum?.[k]; setze('--grund-' + k, r && `url("${new URL('bilder/' + r.grund, document.baseURI)}")`); setze(`--start-${k}`, r?.kraft?.[0]); setze(`--lesen-${k}`, r?.kraft?.[1]); } }
+let raumJetzt = null;
+function setzeRaum(sp) {
+  raumJetzt = sp; const e = document.documentElement.style, setze = (n, v) => v ? e.setProperty(n, v) : e.removeProperty(n);
+  for (const k of ['tag', 'nacht']) { const r = sp?.raum?.[k]; setze('--grund-' + k, r && `url("${new URL('bilder/' + r.grund, document.baseURI)}")`); setze(`--start-${k}`, r?.kraft?.[0]); setze(`--lesen-${k}`, r?.kraft?.[1]); }
+  const r = sp?.raum?.[nacht()]; for (const n of ['bg', 'auf', 'field', 'line', 'red', 'mut', 'punkt']) setze('--' + n, r?.farben?.[n]);   // eigene Farben der Sprache
+  setze('--breit', r?.breite?.[0]); setze('--schmal', r?.breite?.[1]);
+  $('meta[name=theme-color]').content = r?.farben?.bg || (nacht() === 'nacht' ? '#1d1312' : '#f7f3e9');
+}
 const tagNr = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / TAG);
 let schub = 0, malEnde = null;
-addEventListener('thema', () => malEnde?.());
+addEventListener('thema', () => { setzeRaum(raumJetzt); malEnde?.(); });
 async function vTexte() {
   const [ts, sp, bi] = await Promise.all([hole('texte.json'), hole('sprachen.json'), hole('bilder.json')]);
   const da = Object.keys(sp).filter(l => ts.some(t => t.lang === l));      // nur Sprachen, zu denen es Texte gibt
@@ -209,7 +216,7 @@ async function vQuellen() {
   const [wb, ts, bi] = await Promise.all([hole('woerterbuecher.json'), hole('texte.json'), hole('bilder.json')]); const tx = await Promise.all(ts.map(t => hole(`texte/${t.id}.json`)));
   const li = (n, u, l, h, lu) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a> (${lu ? `<a href="${esc(lu)}" target="_blank" rel="noopener">${esc(l)}</a>` : esc(l)})${h ? `<br><span class="leise klein">${esc(h)}</span>` : ''}</li>`;
   return () => { app.innerHTML = `<h1>Quellen</h1><h2>Wörterbücher</h2><ul>${Object.values(wb).map(w => li(w.voll, w.u, w.liz, w.hinweis)).join('')}</ul>` + tx.map(t => `<h2>${esc(t.werk)}</h2><ul>${t.quellen.map(q => li(`${q.was}: ${q.name}`, q.u, q.liz)).join('')}</ul>`).join('') +
-    `<h2>Bilder</h2><ul>${Object.values(bi).map(b => li(b.titel, b.u, b.liz, b.angabe, b.lizu)).join('')}</ul><p class="leise klein">Die Bilder sind beschnitten und verkleinert, nicht retuschiert. Ausnahmen in der Aufbereitung: Die Dattelpalme und das Mosaik aus Pella sind entzerrt, weil sie schräg fotografiert wurden; beim Mosaik ist außerdem der Farbstich ausgeglichen, der Kontrast erhöht und der äußere Wellenrand weggelassen; beim Taucher von Paestum sind Licht, Kontrast und Farbe kräftiger als auf dem Foto. Lateinisch: Der Nachtgrund ist ein Stück der Wand aus Boscotrecase, der Taggrund ist aus bildfreien Stellen des Esel-Mosaiks zusammengesetzt. Griechisch: Der Taggrund ist aus bildfreien Putzstellen beider Wände zusammengesetzt, in Kontrast und Farbton angepasst (ebenfalls CC BY-SA 4.0); der Nachtgrund besteht aus leeren dunklen Kieselflächen des Mosaiks (CC BY-SA 2.0). Hebräisch: Der Grund ist aus bildfreien Stellen der Dattelpalme zusammengesetzt; nachts erscheinen er und die Bilder abgedunkelt.</p>` +
+    `<h2>Bilder</h2><ul>${Object.values(bi).map(b => li(b.titel, b.u, b.liz, b.angabe, b.lizu)).join('')}</ul><p class="leise klein">Die Bilder sind beschnitten und verkleinert, nicht retuschiert. Ausnahmen in der Aufbereitung: Die Dattelpalme und das Mosaik aus Pella sind entzerrt, weil sie schräg fotografiert wurden; beim Mosaik ist außerdem der Farbstich ausgeglichen, der Kontrast erhöht und der äußere Wellenrand weggelassen; beim Taucher von Paestum sind Licht, Kontrast und Farbe kräftiger als auf dem Foto. Die Kuppel aus Samarkand ist kreisrund freigestellt und aufgehellt, das Fliesenmosaik für die Nacht abgedunkelt; die Bilder aus Naro erscheinen nachts dunkler. Gründe: Der lateinische Nachtgrund ist ein Stück der Wand aus Boscotrecase, der lateinische Taggrund ist aus bildfreien Stellen des Esel-Mosaiks zusammengesetzt. Die Gründe der anderen Sprachen sind einfarbige Flächen im Ton des Werks; ihr feines Korn ist rechnerisch aus der Oberfläche des Bildes abgeleitet, kein Ausschnitt daraus.</p>` +
     `<h2>Was von KI stammt</h2><p>Die Kurzbedeutungen („Bedeutung hier“), einmalig vorab erstellt und im Wörterbuch nachgeschlagen, sowie die gekennzeichneten Berichtigungen der Annotation. Beim Lesen arbeitet keine KI.</p><h2>Schriften</h2><p>EB Garamond, Noto Serif Hebrew und Amiri (SIL Open Font License).</p>`; };
 }
 const vFehlt = () => { app.innerHTML = '<h1>Nicht gefunden</h1><p><a href="#/">Zu den Texten</a></p>'; };

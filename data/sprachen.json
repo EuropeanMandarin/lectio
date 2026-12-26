@@ -2,11 +2,13 @@
  "la": {"name": "Latein", "dir": "ltr", "lexikon": "lexikon/la.json", "hilfen": [], "geprueft": "am Georges nachgeschlagen",
   "raum": {"tag": {"grund": "grund-stein.webp", "bilder": ["medusa", "loewe", "esel"]}, "nacht": {"grund": "grund.webp", "bilder": ["landschaft", "aegyptisch"]}}},
  "grc": {"name": "Griechisch", "dir": "ltr", "lexikon": "lexikon/grc.json",
-  "raum": {"tag": {"grund": "grund-putz.webp", "kraft": [0.55, 0.26], "bilder": ["fruehling", "taucher"]}, "nacht": {"grund": "grund-kiesel.webp", "kraft": [0.9, 0.55], "bilder": ["hirschjagd"], "frei": true}},
+  "raum": {"tag": {"grund": "grund-grc-tag.webp", "kraft": [1, 0.8], "bilder": ["fruehling", "taucher"]}, "nacht": {"grund": "grund-grc-nacht.webp", "kraft": [1, 0.8], "bilder": ["hirschjagd"], "frei": true}},
   "hilfen": [], "geprueft": "im Pape oder im Liddell-Scott-Jones nachgeschlagen"},
  "he": {"name": "Hebräisch", "dir": "rtl", "lexikon": "lexikon/he.json", "geprueft": "am Gesenius-Buhl nachgeschlagen",
-  "raum": {"tag": {"grund": "grund-naro.webp", "bilder": ["palme", "menora"]}, "nacht": {"grund": "grund-naro-nacht.webp", "bilder": ["palme", "menora"], "hell": 0.5}},
+  "raum": {"tag": {"grund": "grund-he-tag.webp", "kraft": [1, 0.8], "bilder": ["palme", "menora"]}, "nacht": {"grund": "grund-he-nacht.webp", "kraft": [1, 0.8], "bilder": ["palme", "menora"], "hell": 0.5}},
   "hilfen": [{"id": "akzente", "name": "Akzente", "an": false, "weg": "[\\u0591-\\u05AF\\u05BD]"}, {"id": "vokale", "name": "Vokalzeichen", "an": true, "weg": "[\\u05B0-\\u05BC\\u05C1\\u05C2\\u05C7]"}]},
  "ar": {"name": "Arabisch", "dir": "rtl", "lexikon": "lexikon/ar.json", "bed": "en", "geprueft": "in Lanes Lexikon nachgeschlagen",
+  "raum": {"tag": {"grund": "grund-ar-tag.webp", "kraft": [1, 0.8], "bilder": ["kuppel"], "frei": true, "breite": ["1000px", "116%"], "farben": {"bg": "#f9f0dd", "line": "#dfc99c", "red": "#8a3f14", "punkt": "#b8965a"}},
+   "nacht": {"grund": "grund-ar-nacht.webp", "kraft": [1, 0.8], "bilder": ["registan"], "frei": true, "farben": {"bg": "#101334", "auf": "#101334", "field": "#181c45", "line": "#3b4377", "mut": "#aeb3cf", "punkt": "#6f79b3"}}},
   "hilfen": [{"id": "vokale", "name": "Vokalzeichen", "an": true, "weg": "[\\u064B-\\u0653\\u0670\\u06D6-\\u06DC\\u06DF-\\u06E8\\u06EA-\\u06ED]"}]}
 }

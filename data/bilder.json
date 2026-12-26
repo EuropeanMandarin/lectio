@@ -112,5 +112,27 @@
   "u": "https://commons.wikimedia.org/wiki/File:Pella_Mosaics_VIII_-_The_Hunters_and_the_Deer_(50009205138).jpg",
   "liz": "Foto CC BY-SA 2.0",
   "lizu": "https://creativecommons.org/licenses/by-sa/2.0/deed.de"
+ },
+ "kuppel": {
+  "datei": "kuppel.webp",
+  "b": 1440,
+  "h": 1420,
+  "alt": "Blick in eine Kuppel: Um eine goldene Mitte kreisen goldene Blätter und Blüten auf Blau, außen ein gezackter Rand und ein Kranz vergoldeter Nischen.",
+  "titel": "Kuppel der Tilla-Kori-Medrese, Samarkand",
+  "angabe": "Medrese 1646–1660, Kuppel im 20. Jahrhundert ergänzt. Foto: Игорь Улитин, freigestellt und aufgehellt",
+  "u": "https://commons.wikimedia.org/wiki/File:Mosaic_on_the_dome_of_the_Tilla-Kori_madrasa.jpg",
+  "liz": "Foto CC BY-SA 4.0",
+  "lizu": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+ },
+ "registan": {
+  "datei": "registan.webp",
+  "b": 1600,
+  "h": 1361,
+  "alt": "Fliesenmosaik auf tiefblauem Grund: ein grüner achtzackiger Stern mit gelben Ranken, ringsum Blütenranken und Schriftfelder mit dem Lob Gottes.",
+  "titel": "Fliesenmosaik der Tilla-Kori-Medrese, Samarkand",
+  "angabe": "Fassade am Registan, 1646–1660, im 20. Jahrhundert restauriert. Foto: LBM1948, abgedunkelt",
+  "u": "https://commons.wikimedia.org/wiki/File:Samarcanda,_Registán_13.jpg",
+  "liz": "Foto CC BY-SA 4.0",
+  "lizu": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
  }
 }

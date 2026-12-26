@@ -79,9 +79,9 @@ textarea{width:100%;min-height:96px;padding:10px 12px;border:1px solid var(--lin
 main::before,main::after,.seite::before{content:'';position:absolute;top:0;bottom:0;width:4px;border:solid var(--line);border-width:0 1px;opacity:.75;pointer-events:none}
 main::before{left:0}main::after{right:0}.seite::before{left:-6px;border-width:0 0 0 1px}.seite{margin:-28px 0 -60px;padding-top:28px;padding-bottom:60px}
 html{--grund-tag:url(bilder/grund-stein.webp);--grund-nacht:url(bilder/grund.webp)}
-body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--grund-tag) center/cover;opacity:.06;transition:opacity .3s}
-[data-thema=nacht] body::before{background-image:var(--grund-nacht);opacity:.24}
-.halle::before{opacity:.16}[data-thema=nacht] .halle::before{opacity:.5}body.wechsel::before,[data-thema=nacht] body.wechsel::before{opacity:0}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--grund-tag) center/cover;opacity:var(--lesen-tag,.06);transition:opacity .3s}
+[data-thema=nacht] body::before{background-image:var(--grund-nacht);opacity:var(--lesen-nacht,.24)}
+.halle::before{opacity:var(--start-tag,.16)}[data-thema=nacht] .halle::before{opacity:var(--start-nacht,.5)}body.wechsel::before,[data-thema=nacht] body.wechsel::before{opacity:0}
 .eingang .texte,.ende{transition:opacity .3s}.wechsel .texte,.wechsel .ende{opacity:0}
 .sprachen{display:flex;flex-wrap:wrap;gap:4px 34px;margin:0 0 30px}.sprachen button{min-height:48px;padding:0 0 2px;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink);font-size:32px;line-height:1.2;opacity:.55;cursor:pointer}.sprachen button:hover{opacity:.85}.sprachen button[aria-pressed=true]{opacity:1;border-color:currentColor}
 .nurvorlesen{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}

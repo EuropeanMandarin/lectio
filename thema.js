@@ -7,6 +7,7 @@
     document.documentElement.dataset.thema = n ? 'nacht' : 'tag';
     document.querySelector('meta[name=theme-color]').content = n ? '#1d1312' : '#f7f3e9';
     const k = document.getElementById('thema'); if (k) k.textContent = n ? 'Tag' : 'Nacht';
+    dispatchEvent(new Event('thema'));
   };
   m.addEventListener('change', setze); setze();
   addEventListener('DOMContentLoaded', () => {

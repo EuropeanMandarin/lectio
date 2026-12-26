@@ -76,14 +76,25 @@ textarea{width:100%;min-height:96px;padding:10px 12px;border:1px solid var(--lin
 main::before,main::after,.seite::before{content:'';position:absolute;top:0;bottom:0;width:4px;border:solid var(--line);border-width:0 1px;opacity:.75;pointer-events:none}
 main::before{left:0}main::after{right:0}.seite::before{left:-6px;border-width:0 0 0 1px}.seite{margin:-28px 0 -60px;padding-top:28px;padding-bottom:60px}
 footer{height:88px;background:linear-gradient(var(--band) 0 9px,var(--bg) 9px 13px,var(--sockel) 13px 22px,var(--line) 22px 23px,var(--sockel) 23px)}
-[data-thema=nacht] body::before{content:'';position:fixed;inset:0;z-index:-1;background:url(bilder/grund.webp) center/cover;opacity:.38}
+html{--grund-tag:url(bilder/grund-stein.webp);--grund-nacht:url(bilder/grund.webp)}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--grund-tag) center/cover;opacity:.1;transition:opacity .4s}
+[data-thema=nacht] body::before{background-image:var(--grund-nacht);opacity:.38}
+.halle::before{opacity:.28}[data-thema=nacht] .halle::before{opacity:.8}
 #thema{min-height:44px;margin-left:6px;padding:0 12px;border:0;border-left:1px solid var(--line);background:none;color:var(--mut)}
 .bild{margin:0}.bild img{display:block;width:100%;height:auto}.bild figcaption{color:var(--mut);margin-top:12px;font-size:15px;line-height:1.35}
 .bild button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .stich{width:236px;margin-bottom:24px}.stich img{border:6px solid var(--bg);outline:1px solid var(--line)}
-.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:48px;align-items:start}.start .texte{margin-bottom:0}
-.wand img{border:7px solid var(--bg);outline:1px solid var(--line)}
-[data-thema=nacht] .stich img,[data-thema=nacht] .wand img{border-color:#1d1312}
-dialog{padding:12px;border:0;max-width:96vw;max-height:96vh;background:var(--bg);color:var(--ink);overflow:auto}dialog img{display:block;max-width:100%;max-height:calc(96vh - 84px);margin:10px auto 0;cursor:zoom-out}dialog::backdrop{background:#120b0ae0}
+[data-thema=nacht] .stich img,[data-thema=nacht] dialog{padding:12px;border:0;max-width:96vw;max-height:96vh;background:var(--bg);color:var(--ink);overflow:auto}dialog img{display:block;max-width:100%;max-height:calc(96vh - 84px);margin:10px auto 0;cursor:zoom-out}dialog::backdrop{background:#120b0ae0}
 @media (max-width:800px){.seite{margin:0;padding:0 0 20px;order:1}.lesen{display:flex;flex-direction:column}.kopf{order:0}#text{order:2}.stich{width:auto;display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:end;margin:4px 0 12px}.stich figcaption{margin:0 0 4px}
-.start{display:block}.wand{margin-top:28px;max-width:420px}footer{height:60px}main{padding-bottom:40px}nav a{padding:0 6px}#thema{padding:0 0 0 8px;margin-left:2px}header{padding:4px 14px}}
+footer{height:60px}main{padding-bottom:40px}nav a{padding:0 6px}#thema{padding:0 0 0 8px;margin-left:2px}header{padding:4px 14px}}
+/* Eingang: erst die Texte auf der Wand, darunter taucht das Bild aus ihr auf */
+.halle main{max-width:none;padding:0}.halle main::before,.halle main::after{display:none}
+.eingang{position:relative;box-sizing:border-box;max-width:760px;min-height:calc(100vh - 53px);min-height:calc(100svh - 53px);margin:0 auto;padding:clamp(28px,9vh,110px) 32px 24px;display:flex;flex-direction:column;justify-content:space-between}
+.eingang::before,.eingang::after{content:'';position:absolute;top:0;bottom:0;width:4px;border:solid var(--mut);border-width:0 1px;opacity:.4;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent);pointer-events:none}.eingang::before{left:0}.eingang::after{right:0}
+.halle .leise,.halle .probe,.halle figcaption{color:var(--ink)}.halle .texte a{border-color:var(--punkt)}.halle .texte li:last-child a{border-color:var(--punkt)}
+.hinab{align-self:center;min-height:44px;padding:0 16px;border:0;background:none;color:var(--ink)}.hinab::after{content:'';display:block;width:1px;height:34px;margin:6px auto 0;background:var(--ink)}
+.fresko{margin:0;padding:0 0 48px;--o:5%;--r:4%}[data-thema=nacht] .fresko{--o:20%;--r:14%}
+.fresko img{display:block;width:min(100%,calc(92vh*var(--v)));height:auto;margin:0 auto;-webkit-mask:linear-gradient(transparent,#000 var(--o),#000 calc(100% - var(--o)),transparent),linear-gradient(90deg,transparent,#000 var(--r),#000 calc(100% - var(--r)),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 var(--o),#000 calc(100% - var(--o)),transparent),linear-gradient(90deg,transparent,#000 var(--r),#000 calc(100% - var(--r)),transparent);mask-composite:intersect}
+[data-thema=nacht] .fresko img{width:min(100%,1700px)}.fresko figcaption a{color:var(--ink)}
+.fresko figcaption{text-align:center;padding:8px 20px 0;font-size:16px;line-height:1.45}.fresko .knopf{margin-top:14px;color:var(--ink);border-color:var(--punkt)}
+@media (max-width:800px){.eingang{padding:28px 16px 12px}.eingang::before,.eingang::after{display:none}[data-thema=nacht] .fresko{--r:0.1%;--o:14%}.fresko{--r:0.1%}}

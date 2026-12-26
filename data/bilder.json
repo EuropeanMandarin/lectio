@@ -1,5 +1,63 @@
 {
- "daphne": {"datei": "daphne.webp", "gross": "daphne-gross.webp", "b": 560, "h": 741, "alt": "Kupferstich: Apollo greift nach Daphne; ihre Arme werden zu Ästen, ihre Füße zu Wurzeln.", "titel": "Agostino Veneziano, Apollo und Daphne", "angabe": "Kupferstich, bezeichnet 1518, Rijksmuseum, Amsterdam", "u": "https://www.rijksmuseum.nl/en/collection/RP-P-H-A-131", "liz": "gemeinfrei"},
- "landschaft": {"datei": "landschaft.webp", "b": 1100, "h": 813, "alt": "Wandmalerei auf schwarzem Grund: ein kleines Heiligtum mit Säule und Baum, daneben Figuren und ein Tier.", "titel": "Landschaft auf schwarzem Grund, Boscotrecase", "angabe": "Letztes Jahrzehnt v. Chr., Metropolitan Museum, New York, 20.192.10", "u": "https://www.metmuseum.org/art/collection/search/250939", "liz": "gemeinfrei (Open Access)"},
- "aegyptisch": {"datei": "aegyptisch.webp", "b": 760, "h": 812, "alt": "Wandmalerei: gelbes Bildfeld mit zwei ägyptisch gekleideten Figuren und einem hundeartigen Tier auf einem Sockel, getragen von einem Kandelaber.", "titel": "Ägyptisierende Szene, Boscotrecase", "angabe": "Letztes Jahrzehnt v. Chr., Metropolitan Museum, New York", "u": "https://www.metmuseum.org/art/collection/search/250932", "liz": "gemeinfrei (Open Access)"}
+ "daphne": {
+  "datei": "daphne.webp",
+  "gross": "daphne-gross.webp",
+  "b": 560,
+  "h": 741,
+  "alt": "Kupferstich: Apollo greift nach Daphne; ihre Arme werden zu Ästen, ihre Füße zu Wurzeln.",
+  "titel": "Agostino Veneziano, Apollo und Daphne",
+  "angabe": "Kupferstich, bezeichnet 1518, Rijksmuseum, Amsterdam",
+  "u": "https://www.rijksmuseum.nl/en/collection/RP-P-H-A-131",
+  "liz": "gemeinfrei"
+ },
+ "landschaft": {
+  "datei": "landschaft.webp",
+  "b": 1800,
+  "h": 1547,
+  "alt": "Wandmalerei auf schwarzem Grund: ein kleines Heiligtum mit Säule und Baum, daneben Figuren und ein Tier; ringsum rissiger schwarzer Putz.",
+  "titel": "Landschaft auf schwarzem Grund, Boscotrecase",
+  "angabe": "Letztes Jahrzehnt v. Chr., Metropolitan Museum, New York, 20.192.10",
+  "u": "https://www.metmuseum.org/art/collection/search/250939",
+  "liz": "gemeinfrei (Open Access)"
+ },
+ "aegyptisch": {
+  "datei": "aegyptisch.webp",
+  "b": 1700,
+  "h": 1761,
+  "alt": "Schwarze Wand mit gelbem Bildfeld auf einem Kandelaber: zwei ägyptisch gekleidete Figuren und ein hundeartiges Tier, darunter ein geschwungenes Ornamentband.",
+  "titel": "Ägyptisierende Szene, Boscotrecase",
+  "angabe": "Letztes Jahrzehnt v. Chr., Metropolitan Museum, New York",
+  "u": "https://www.metmuseum.org/art/collection/search/250932",
+  "liz": "gemeinfrei (Open Access)"
+ },
+ "medusa": {
+  "datei": "medusa.webp",
+  "alt": "Schwarz-weißes Mosaik: Dreiecke wirbeln kreisförmig um ein farbiges Medusenhaupt.",
+  "titel": "Bodenmosaik mit Haupt der Medusa, Rom",
+  "angabe": "115–150 n. Chr., J. Paul Getty Museum, 71.AH.110",
+  "u": "https://www.getty.edu/publications/romanmosaics/catalogue/1/",
+  "liz": "freie Nutzung laut Getty",
+  "b": 1230,
+  "h": 1236
+ },
+ "loewe": {
+  "datei": "loewe.webp",
+  "alt": "Farbiges Mosaik: Ein Löwe schlägt die Zähne in einen liegenden Wildesel.",
+  "titel": "Löwe und Wildesel, Hadrumetum (Sousse)",
+  "angabe": "150–200 n. Chr., J. Paul Getty Museum, 73.AH.75",
+  "u": "https://www.getty.edu/publications/romanmosaics/catalogue/5/",
+  "liz": "freie Nutzung laut Getty",
+  "b": 1094,
+  "h": 498
+ },
+ "esel": {
+  "datei": "esel.webp",
+  "alt": "Mosaik in Ocker und Rot: ein Esel und ein langbeiniger Vogel zwischen Weinranken und Trauben.",
+  "titel": "Esel und Vogel, Syrien, vielleicht Emesa (Homs)",
+  "angabe": "400–600 n. Chr., J. Paul Getty Museum, 75.AH.119",
+  "u": "https://www.getty.edu/publications/romanmosaics/catalogue/9-19/",
+  "liz": "freie Nutzung laut Getty",
+  "b": 1195,
+  "h": 975
+ }
 }

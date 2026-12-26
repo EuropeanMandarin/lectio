@@ -5,8 +5,8 @@
 @font-face{font-family:EBG;font-style:italic;src:url(fonts/eb-garamond-latin-400-italic.woff2);unicode-range:U+0-FF,U+2000-206F}
 @font-face{font-family:EBG;font-weight:600;src:url(fonts/eb-garamond-latin-600-normal.woff2);unicode-range:U+0-FF,U+2000-206F}
 @font-face{font-family:Heb;src:url(fonts/noto-serif-hebrew-hebrew-400-normal.woff2);unicode-range:U+591-5F4,U+200C-200F,U+25CC,U+FB1D-FB4F}
-:root{color-scheme:light;--bg:#f7f3e9;--ink:#241a17;--mut:#685e4e;--red:#8f2f20;--auf:#fbf5e8;--line:#d8c9a4;--field:#fffdf7;--sockel:#201414;--band:#8f2f20;--punkt:#b3a27a}
-:root[data-thema=nacht]{color-scheme:dark;--bg:#1d1312;--ink:#ece2c8;--mut:#b9ac90;--red:#dcab35;--auf:#1d1312;--line:#5a4836;--field:#271a18;--sockel:#571d1a;--band:#c9bc8e;--punkt:#8a7650}
+:root{color-scheme:light;--bg:#f7f3e9;--ink:#241a17;--mut:#685e4e;--red:#8f2f20;--auf:#fbf5e8;--line:#d8c9a4;--field:#fffdf7;--punkt:#b3a27a}
+:root[data-thema=nacht]{color-scheme:dark;--bg:#1d1312;--ink:#ece2c8;--mut:#b9ac90;--red:#dcab35;--auf:#1d1312;--line:#5a4836;--field:#271a18;--punkt:#8a7650}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 html{background:var(--bg)}body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:19px/1.5 EBG,Heb,Georgia,serif;font-feature-settings:'locl' 0}
@@ -75,7 +75,6 @@ textarea{width:100%;min-height:96px;padding:10px 12px;border:1px solid var(--lin
 /* Wandaufbau: feine Doppellinien, Band und Sockel nach römischen Wänden des dritten Stils */
 main::before,main::after,.seite::before{content:'';position:absolute;top:0;bottom:0;width:4px;border:solid var(--line);border-width:0 1px;opacity:.75;pointer-events:none}
 main::before{left:0}main::after{right:0}.seite::before{left:-6px;border-width:0 0 0 1px}.seite{margin:-28px 0 -60px;padding-top:28px;padding-bottom:60px}
-footer{height:88px;background:linear-gradient(var(--band) 0 9px,var(--bg) 9px 13px,var(--sockel) 13px 22px,var(--line) 22px 23px,var(--sockel) 23px)}
 html{--grund-tag:url(bilder/grund-stein.webp);--grund-nacht:url(bilder/grund.webp)}
 body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--grund-tag) center/cover;opacity:.06;transition:opacity .3s}
 [data-thema=nacht] body::before{background-image:var(--grund-nacht);opacity:.24}
@@ -89,7 +88,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--grund
 .stich{width:236px;margin-bottom:24px}.stich img{border:6px solid var(--bg);outline:1px solid var(--line)}
 [data-thema=nacht] .stich img{border-color:#1d1312}dialog{padding:12px;border:0;max-width:96vw;max-height:96vh;background:var(--bg);color:var(--ink);overflow:auto}dialog img{display:block;max-width:100%;max-height:calc(96vh - 84px);margin:10px auto 0;cursor:zoom-out}dialog::backdrop{background:#120b0ae0}
 @media (max-width:800px){.seite{margin:0;padding:0 0 20px;order:1}.lesen{display:flex;flex-direction:column}.kopf{order:0}#text{order:2}.stich{width:auto;display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:end;margin:4px 0 12px}.stich figcaption{margin:0 0 4px}
-footer{height:60px}main{padding-bottom:40px}nav a{padding:0 6px}#thema{padding:0 0 0 8px;margin-left:2px}header{padding:4px 14px}}
+main{padding-bottom:40px}nav a{padding:0 6px}#thema{padding:0 0 0 8px;margin-left:2px}header{padding:4px 14px}}
 /* Eingang: erst die Texte auf der Wand, darunter taucht das Bild aus ihr auf */
 .halle main{max-width:none;padding:0}.halle main::before,.halle main::after{display:none}
 .eingang{position:relative;box-sizing:border-box;max-width:760px;min-height:calc(100vh - 53px);min-height:calc(100svh - 53px);margin:0 auto;padding:clamp(28px,9vh,110px) 32px 24px;display:flex;flex-direction:column;justify-content:space-between}

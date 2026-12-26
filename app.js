@@ -65,7 +65,7 @@ async function vTexte() {
   const da = Object.keys(sp).filter(l => ts.some(t => t.lang === l));      // nur Sprachen, zu denen es Texte gibt
   return () => {
     let lang = da.includes(st.zuletzt) ? st.zuletzt : da[0], raum;
-    app.innerHTML = `<div class="eingang"><div class="wahl"><h1 class="nurvorlesen">Texte</h1><div class="sprachen" role="group" aria-label="Sprache">${da.map(l => `<button type="button" data-l="${l}">${esc(sp[l].name)}</button>`).join('')}</div><ul class="texte"></ul></div><button class="hinab" type="button">Zum Bild</button></div><section class="ende" id="ende"></section>`;
+    app.innerHTML = `<h1 class="nurvorlesen">Texte</h1><div class="sprachen" role="group" aria-label="Sprache">${da.map(l => `<button type="button" data-l="${l}">${esc(sp[l].name)}</button>`).join('')}</div><div class="eingang"><ul class="texte"></ul><button class="hinab" type="button">Zum Bild</button></div><section class="ende" id="ende"></section>`;
     const ende = $('#ende'); document.body.classList.add('halle');
     const waehle = l => {
       lang = l; raum = sp[l].raum ? sp[l] : sp.la; setzeRaum(raum);
@@ -215,11 +215,11 @@ async function vVokabeln(lang) {
   return function mal() {
     const w = wochenliste(lang), alle = aktiv(lang), woche = w.k.filter(k => st.w[k].bed.length);
     let dran = woche.filter(k => st.w[k].faellig <= Date.now()), frei = false;      // frei: Zusatzrunde, ändert den Lernstand nicht
-    setzeRaum(sp); app.innerHTML = `<h1>Vokabeln</h1><div class="wahl"><div class="sprachen" role="group" aria-label="Sprache">${langs.map(l => `<a href="#/vokabeln/${l}" ${l === lang ? 'aria-current="page"' : ''}>${esc(sps[l].name)}</a>`).join('')}</div><div>` +
+    setzeRaum(sp); document.body.classList.add('randreiter'); app.innerHTML = `<h1>Vokabeln</h1><div class="sprachen" role="group" aria-label="Sprache">${langs.map(l => `<a href="#/vokabeln/${l}" ${l === lang ? 'aria-current="page"' : ''}>${esc(sps[l].name)}</a>`).join('')}</div>` +
       (alle.length ? `<div id="ueben"></div><h2>Wörter dieser Woche</h2><p class="leise">Die Wörter, bei denen Sie am meisten Hilfe brauchten. Neue Auswahl ab ${new Date(w.s + 7 * TAG).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })}.</p>
 <ul class="liste">${woche.map(k => `<li><span lang="${lang}"><bdi>${esc(kopf(k))}</bdi></span><button class="auf" data-auf="${esc(k)}" aria-label="Bedeutung von ${esc(kopf(k))} zeigen">Bedeutung zeigen</button><button class="weg" data-weg="${esc(k)}" aria-label="${esc(kopf(k))} entfernen">✕</button></li>`).join('')}</ul>`
         : '<p class="leise">Noch leer. Wörter, deren Bedeutung Sie beim Lesen aufdecken, sammeln sich hier.</p>') +
-      `<h2>Lernstand sichern</h2><p class="leise klein">Der Lernstand liegt nur auf diesem Gerät. Als Datei können Sie ihn aufbewahren oder auf ein anderes Gerät übertragen.</p><div class="reihe"><button class="knopf still" id="raus">Datei speichern</button><button class="knopf still" id="rein">Datei einlesen</button><input type="file" id="datei" accept=".json,application/json" hidden></div></div></div>`;
+      `<h2>Lernstand sichern</h2><p class="leise klein">Der Lernstand liegt nur auf diesem Gerät. Als Datei können Sie ihn aufbewahren oder auf ein anderes Gerät übertragen.</p><div class="reihe"><button class="knopf still" id="raus">Datei speichern</button><button class="knopf still" id="rein">Datei einlesen</button><input type="file" id="datei" accept=".json,application/json" hidden></div>`;
     const ue = $('#ueben');
     if (ue) {
       const werte = (k, ok) => {
@@ -284,7 +284,7 @@ async function weg() {
   let mal;
   try { mal = a === '' ? await vTexte() : a === 'lesen' ? await vLesen(b) : a === 'vokabeln' ? await vVokabeln(b) : a === 'quellen' ? await vQuellen() : vFehlt; }
   catch { mal = () => { app.innerHTML = '<h1>Nicht erreichbar</h1><p>Die Daten ließen sich nicht laden. Bitte prüfen Sie die Verbindung.</p><button class="knopf">Noch einmal versuchen</button>'; $('button', app).onclick = weg; }; }
-  if (n !== lauf) return; app.onclick = null; document.body.classList.remove('halle', 'blende', 'wechsel'); malEnde = null; mal(); scrollTo(0, 0);
+  if (n !== lauf) return; app.onclick = null; document.body.classList.remove('halle', 'randreiter', 'blende', 'wechsel'); malEnde = null; mal(); scrollTo(0, 0);
 }
 addEventListener('hashchange', () => weg().then(() => app.focus({ preventScroll: true }))); weg();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });

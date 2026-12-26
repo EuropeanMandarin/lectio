@@ -83,8 +83,10 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--grund
 [data-thema=nacht] body::before{background-image:var(--grund-nacht);opacity:var(--lesen-nacht,.24)}
 .halle::before{opacity:var(--start-tag,.16)}[data-thema=nacht] .halle::before{opacity:var(--start-nacht,.5)}body.wechsel::before,[data-thema=nacht] body.wechsel::before{opacity:0}
 .eingang .texte,.ende{transition:opacity .3s}.wechsel .texte,.wechsel .ende{opacity:0}
-.wahl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(28px,5vw,60px);align-items:start}
-.sprachen{display:flex;flex-direction:column;border-right:1px solid var(--punkt)}.sprachen button,.sprachen a{display:flex;align-items:center;min-height:52px;margin-right:-2px;padding:0 24px 0 0;border:0;border-right:3px solid transparent;background:none;color:var(--ink);font-size:27px;line-height:1.2;text-align:left;text-decoration:none;opacity:.62}.sprachen :hover{opacity:.9}.sprachen [aria-pressed=true],.sprachen [aria-current]{opacity:1;border-color:var(--red)}
+/* Sprachreiter am linken Fensterrand */
+.sprachen{display:flex;flex-direction:column;position:absolute;left:0;top:clamp(28px,9vh,110px);z-index:1}.randreiter .sprachen{position:fixed;top:120px}
+.sprachen button,.sprachen a{display:flex;align-items:center;min-height:52px;padding:0 12px 0 calc(17px + env(safe-area-inset-left));border:0;border-left:3px solid transparent;background:none;color:var(--ink);font-size:27px;line-height:1.2;text-align:left;text-decoration:none;opacity:.62}.sprachen :hover{opacity:.9}.sprachen [aria-pressed=true],.sprachen [aria-current]{opacity:1;border-color:var(--red)}
+.randreiter main{max-width:min(880px,calc(100% - 340px))}
 .nurvorlesen{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 #thema{min-height:44px;margin-left:6px;padding:0 12px;border:0;border-left:1px solid var(--line);background:none;color:var(--mut)}
 .bild{margin:0}.bild img{display:block;width:100%;height:auto}.bild figcaption{color:var(--mut);margin-top:12px;font-size:15px;line-height:1.35}
@@ -95,7 +97,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--grund
 main{padding-bottom:40px}nav a{padding:0 6px}#thema{padding:0 0 0 8px;margin-left:2px}header{padding:4px 14px}}
 /* Eingang: erst die Texte auf der Wand, darunter taucht das Bild aus ihr auf */
 .halle main{max-width:none;padding:0}.halle main::before,.halle main::after{display:none}
-.eingang{position:relative;box-sizing:border-box;max-width:920px;min-height:calc(100vh - 53px);min-height:calc(100svh - 53px);margin:0 auto;padding:clamp(28px,9vh,110px) 32px 24px;display:flex;flex-direction:column;justify-content:space-between}
+.eingang{position:relative;box-sizing:border-box;max-width:min(820px,calc(100% - 340px));min-height:calc(100vh - 53px);min-height:calc(100svh - 53px);margin:0 auto;padding:clamp(28px,9vh,110px) 32px 24px;display:flex;flex-direction:column;justify-content:space-between}
 .eingang::before,.eingang::after{content:'';position:absolute;top:0;bottom:0;width:4px;border:solid var(--mut);border-width:0 1px;opacity:.4;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent);pointer-events:none}.eingang::before{left:0}.eingang::after{right:0}
 .halle .leise,.halle .probe,.halle figcaption{color:var(--ink)}.halle .texte a{border-color:var(--punkt)}.halle .texte li:last-child a{border-color:var(--punkt)}
 .hinab{align-self:center;min-height:44px;padding:0 16px;border:0;background:none;color:var(--ink)}.hinab::after{content:'';display:block;width:1px;height:34px;margin:6px auto 0;background:var(--ink)}
@@ -112,10 +114,10 @@ main{padding-bottom:40px}nav a{padding:0 6px}#thema{padding:0 0 0 8px;margin-lef
 @media (max-width:800px){.eingang{padding:28px 16px 12px}.eingang::before,.eingang::after{display:none}[data-thema=nacht] .fresko{--r:0.1%;--o:14%}.fresko{--r:0.1%}}
 
 .zeichen{grid-row:span 2;align-self:center;width:34px;height:34px;opacity:.75}.halle .texte{margin:0}.halle .texte li:first-child a{border-top:0;padding-top:8px}
-h1+.wahl{margin-top:22px}.karte{margin-top:0}.karte p{margin:0 0 10px}.karte label{display:block;color:var(--mut);font-size:16px;margin-bottom:6px}
+#ueben{margin-top:22px}.karte p{margin:0 0 10px}.karte label{display:block;color:var(--mut);font-size:16px;margin-bottom:6px}
 #ein{width:min(100%,380px);min-height:48px;padding:0 12px;text-align:center;font-size:22px;border:1px solid var(--punkt);border-radius:0;background:var(--bg)}
 .urteil{font-size:22px}.urteil.richtig,.urteil.falsch{color:var(--red)}.urteil.richtig{color:var(--gut)}.loesung{font-size:24px}.stelle{font-size:17px;max-width:34em;margin:0 auto 10px!important}
 :root{--gut:#4d6428}:root[data-thema=nacht]{--gut:#b3c481}
 .auf{border:0;background:none;text-align:left;min-height:44px;padding:6px 0;line-height:1.3}.auf:not([data-da]){color:var(--mut);font-size:16px}.w.auf{min-height:0;padding:0;line-height:inherit;color:inherit;font-size:inherit}.w.auf.an{color:var(--red)}
-@media (max-width:800px){.halle .wahl{gap:0 16px}.halle .sprachen button{font-size:20px;min-height:48px;padding-right:10px}.halle .texte a{grid-template-columns:26px minmax(0,1fr);gap:2px 12px}.halle .texte b{font-size:22px}.halle .probe{grid-column:2;grid-row:3;justify-self:start;font-size:21px;margin-top:4px}.halle .zeichen{width:26px;height:26px;grid-row:1;align-self:start}.halle .texte .leise{grid-column:2}.halle .probe[lang=ar]{font-size:26px}
-main>.wahl{display:block}main>.wahl .sprachen{flex-direction:row;flex-wrap:wrap;gap:0 20px;border:0;margin-bottom:18px}main>.wahl .sprachen a{font-size:20px;min-height:44px;margin:0;padding:0;border:0;border-bottom:2px solid transparent}main>.wahl .sprachen a[aria-current]{border-color:var(--red)}.karte{padding:20px 14px}}
+@media (max-width:800px){.halle .sprachen{top:28px}.halle .sprachen button{font-size:20px;min-height:48px;padding:0 6px 0 calc(11px + env(safe-area-inset-left))}.eingang,.randreiter main{max-width:none}.halle .texte{margin-left:108px}.halle .texte a{grid-template-columns:26px minmax(0,1fr);gap:2px 12px}.halle .texte b{font-size:22px}.halle .probe{grid-column:2;grid-row:3;justify-self:start;font-size:21px;margin-top:4px}.halle .zeichen{width:26px;height:26px;grid-row:1;align-self:start}.halle .texte .leise{grid-column:2}.halle .probe[lang=ar]{font-size:26px}
+.randreiter .sprachen{position:static;flex-direction:row;flex-wrap:wrap;gap:0 20px}.randreiter .sprachen a{font-size:20px;min-height:44px;padding:0;border:0;border-bottom:2px solid transparent}.randreiter .sprachen a[aria-current]{border-color:var(--red)}.karte{padding:20px 14px}#ueben{margin-top:14px}}

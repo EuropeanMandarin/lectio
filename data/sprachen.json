@@ -2,7 +2,7 @@
  "la": {"name": "Latein", "dir": "ltr", "lexikon": "lexikon/la.json", "hilfen": [], "geprueft": "am Georges nachgeschlagen",
   "raum": {"tag": {"grund": "grund-stein.webp", "bilder": ["medusa", "loewe", "esel"]}, "nacht": {"grund": "grund.webp", "bilder": ["landschaft", "aegyptisch"]}}},
  "grc": {"name": "Griechisch", "dir": "ltr", "lexikon": "lexikon/grc.json",
-  "raum": {"tag": {"grund": "grund-putz.webp", "kraft": [0.55, 0.26], "bilder": ["fruehling", "taucher"]}, "nacht": {"grund": "grund-putz-nacht.webp", "kraft": [0.95, 0.5], "bilder": ["fruehling", "taucher"], "hell": 0.68}},
+  "raum": {"tag": {"grund": "grund-putz.webp", "kraft": [0.55, 0.26], "bilder": ["fruehling", "taucher"]}, "nacht": {"grund": "grund-kiesel.webp", "kraft": [0.95, 0.5], "bilder": ["hirschjagd"], "frei": true}},
   "hilfen": [], "geprueft": "im Pape oder im Liddell-Scott-Jones nachgeschlagen"},
  "he": {"name": "Hebräisch", "dir": "rtl", "lexikon": "lexikon/he.json", "geprueft": "am Gesenius-Buhl nachgeschlagen",
   "raum": {"tag": {"grund": "grund-naro.webp", "bilder": ["palme", "menora"]}, "nacht": {"grund": "grund-naro-nacht.webp", "bilder": ["palme", "menora"], "hell": 0.5}},

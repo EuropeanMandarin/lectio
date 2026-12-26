@@ -2,7 +2,7 @@
 """Bilder und Grund für den griechischen Raum: Taucher von Paestum, Frühlingsfresko von Akrotiri.
 Aufruf: baue_griechenland.py TAUCHER.jpg FRUEHLING.jpg
 Beide werden beschnitten und verkleinert; beim Taucher werden zusätzlich Licht, Kontrast und Farbe angepasst. Nichts wird gemalt.
-Der Grund besteht aus bildfreien Putzstellen beider Wände (überlappende Stücke, weich verblendet, verstärkter Kontrast); nachts dunkel."""
+Der Grund besteht aus bildfreien Putzstellen beider Wände (überlappende Stücke, weich verblendet, verstärkter Kontrast). Die Nacht: baue_pella.py."""
 import io, os, sys
 import cv2, numpy as np
 from PIL import Image, ImageCms, ImageOps
@@ -46,4 +46,3 @@ for y in range(0, H + P, S):
 o = o[P//2:P//2+H, P//2:P//2+W] / np.sqrt(q[P//2:P//2+H, P//2:P//2+W])[..., None]
 o += cv2.resize(rng.normal(size=(7, 10)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)[..., None] * 6
 ab(Image.fromarray(np.clip(np.float32([231, 219, 196]) + o * 1.25, 0, 255).astype(np.uint8)), 'grund-putz.webp', 60)
-ab(Image.fromarray(np.clip(np.float32([50, 38, 34]) + o * .5, 0, 255).astype(np.uint8)), 'grund-putz-nacht.webp', 62)

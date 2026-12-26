@@ -134,8 +134,9 @@ def latein():
             ws.append(wort)
         zeilen[v] = ws
     assert not offen, offen
+    voss = open(os.path.join(HIER, 'voss_met_1_548.txt'), encoding='utf-8').read().splitlines(); assert len(voss) == 20
     for a, b in [(548, 552), (553, 556), (557, 565), (566, 567)]:
-        sek.append({'ref': f'1,{a}–{b}', 'z': [{'nr': str(v), 'w': zeilen[v]} for v in range(a, b + 1)]})
+        sek.append({'ref': f'1,{a}–{b}', 'ue': voss[a - 548:b - 547], 'z': [{'nr': str(v), 'w': zeilen[v]} for v in range(a, b + 1)]})
     for lem in lex:
         ti = GEORGES.get(lem)
         if not ti: ti = lem if lem in georges else next((x for x in georges if norm(x) == norm(lem)), None)
@@ -156,7 +157,8 @@ def latein():
     schreibe('texte/ovid-met-1-548.json', {'id': 'ovid-met-1-548', 'lang': 'la', 'titel': 'Daphnes Verwandlung', 'autor': 'Ovid', 'werk': 'Metamorphosen 1,548–567', 'datum': 'um 8 n. Chr.',
       'annotiert': True, 'vers': True, 'pointe': None, 'bild': None, 'quellen': [
        {'was': 'Text', 'name': 'Metamorphosen, hg. von Hugo Magnus (Gotha 1892), nach Perseus', 'u': 'https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi0959/phi006/phi0959.phi006.perseus-lat2.xml', 'liz': 'CC BY-SA 4.0'},
-       {'was': 'Grundformen und Bestimmungen', 'name': 'Ancient Greek and Latin Dependency Treebank 2.1, von uns an einzelnen Stellen berichtigt (am Wort vermerkt)', 'u': 'https://github.com/PerseusDL/treebank_data', 'liz': 'CC BY-SA 3.0 US'}],
+       {'was': 'Grundformen und Bestimmungen', 'name': 'Ancient Greek and Latin Dependency Treebank 2.1, von uns an einzelnen Stellen berichtigt (am Wort vermerkt)', 'u': 'https://github.com/PerseusDL/treebank_data', 'liz': 'CC BY-SA 3.0 US'},
+       {'was': 'Übersetzung', 'wer': 'Johann Heinrich Voß, 1798', 'name': 'Johann Heinrich Voß, Verwandlungen nach Ovid (1798), nach textlog.de', 'u': 'https://www.textlog.de/35322.html', 'liz': 'gemeinfrei'}],
       'sek': sek})
     return lex
 
@@ -180,6 +182,7 @@ def form_he(c):
 def hebraeisch():
     gl = {z[0]: z[1:] for z in tabelle('hebraeisch_probe.tsv')}
     gb = {r['id']: r for r in map(json.loads, gzip.open(os.path.join(Q, 'rbt-data/x/gesenius_buhl.jsonl.gz'), 'rt', encoding='utf-8'))}
+    tb = json.loads(lies('ssb/v1/de-textbibel.json'))[0][0]
     s = lies('morphhb/wlc/Gen.xml'); sek = []; lex = {}
     for v in range(1, 6):
         x = re.search(r'<verse osisID="Gen\.1\.%d">.*?</verse>' % v, s, re.S)[0]; ws = []
@@ -192,7 +195,7 @@ def hebraeisch():
             for l, c, f in zip(L, M, F):
                 e = gl[l]; ps.append({'f': f, 'l': e[1], 'm': [form_he(c)], 'g': e[2], 's': 'a'}); lex[e[1]] = int(e[0])
             ws.append({'v': '', 'n': ' ', 'p': ps})
-        sek.append({'ref': f'1,{v}', 'z': [{'nr': str(v), 'w': ws}]})
+        sek.append({'ref': f'1,{v}', 'ue': [tb[v - 1]], 'z': [{'nr': str(v), 'w': ws}]})
     for k, i in lex.items():
         r = gb[i]; tx, ab = kurz(klar(r['entry_de']))
         lex[k] = {'h': k, 'd': [{'q': 'gb', 'u': r['scan'], 't': tx, 'k': ab, 'seite': r['page']}]}
@@ -200,7 +203,8 @@ def hebraeisch():
     schreibe('texte/genesis-1-1.json', {'id': 'genesis-1-1', 'lang': 'he', 'titel': 'Der erste Tag', 'autor': 'Hebräische Bibel', 'werk': 'Genesis 1,1–5', 'datum': None,
       'annotiert': True, 'vers': False, 'pointe': None, 'bild': None, 'quellen': [
        {'was': 'Text', 'name': 'Westminster Leningrad Codex, nach Open Scriptures', 'u': 'https://github.com/openscriptures/morphhb/blob/master/wlc/Gen.xml', 'liz': 'gemeinfrei'},
-       {'was': 'Grundformen und Bestimmungen', 'name': 'Open Scriptures Hebrew Bible', 'u': 'https://github.com/openscriptures/morphhb', 'liz': 'CC BY 4.0'}],
+       {'was': 'Grundformen und Bestimmungen', 'name': 'Open Scriptures Hebrew Bible', 'u': 'https://github.com/openscriptures/morphhb', 'liz': 'CC BY 4.0'},
+       {'was': 'Übersetzung', 'wer': 'Emil Kautzsch, Textbibel, 1899', 'name': 'Textbibel des Alten und Neuen Testaments, hg. von Emil Kautzsch (1899)', 'u': 'https://archive.org/details/textbibeldesalte00kaut', 'liz': 'gemeinfrei'}],
       'sek': sek})
     return lex
 

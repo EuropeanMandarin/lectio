@@ -17,6 +17,7 @@ Ein Wort besteht aus Teilen `p`. Jeder Teil hat Form `f`, Grundform `l`, Bestimm
 
 - Jeder Text nennt Quelle und Lizenz.
 - `pointe` und `bild` bleiben `null`, solange es keinen Beleg gibt. Pointen werden nie von KI verfasst.
+- Vergleichsübersetzungen (`ue` je Abschnitt) stammen immer von einem namentlich genannten Übersetzer, nie von KI. Gibt es keine freie, fehlt der Knopf.
 - Kurzbedeutungen sind als KI-erstellt gekennzeichnet und im Wörterbuch nachgeschlagen.
 - Uni-Material, Essays und Schlüssel gehören nicht in dieses öffentliche Repository.
 

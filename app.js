@@ -50,7 +50,16 @@ async function vLesen(id) {
   const sp = sps[t.lang], lex = await hole(sp.lexikon);
   const auf = {}; let wahl = null, ti = 0;   // auf[Wort.Teil] = aufgedeckte Stufe
   const wort = k => { const [s, z, w] = k.split('.').map(Number); return t.sek[s].z[z].w[w]; };
+  // Vergleichsübersetzung: frei nach eigenem Versuch, sonst erst nach kurzer Bedenkzeit
+  const wer = t.quellen.find(q => q.was === 'Übersetzung'), stand = {}; let uhr;
+  const versucht = i => (st.ue[id + '#' + t.sek[i].ref]?.t || '').split(/\s+/).filter(Boolean).length >= Math.max(3, Math.ceil(t.sek[i].z.reduce((n, z) => n + z.w.length, 0) / 4));
+  const vergleich = i => stand[i] === 'da'
+    ? `<figure><blockquote lang="de">${t.sek[i].ue.map(esc).join('<br>')}</blockquote><figcaption><a href="${esc(wer.u)}" target="_blank" rel="noopener">${esc(wer.wer)}</a></figcaption></figure><button class="knopf still" data-ue-tat="zu">Verbergen</button>`
+    : stand[i] === 'frage'
+      ? `<p>Versuchen Sie es erst selbst. Eine holprige Fassung genügt, danach vergleicht es sich besser.</p><div class="reihe"><button class="knopf voll" data-ue-tat="selbst">Selbst versuchen</button><button class="knopf still" data-ue-tat="doch" disabled>Trotzdem zeigen</button></div>`
+      : `<button class="knopf still" data-ue-tat="auf">Mit Übersetzung vergleichen</button>`;
   return () => {
+    clearInterval(uhr);
     app.innerHTML = `<h1>${esc(t.titel)}</h1><p class="leise">${esc([t.autor, t.werk, t.datum].filter(Boolean).join(' · '))}</p>
 <div class="reihe" id="hilfen">${sp.hilfen.map(h => `<label class="klein"><input type="checkbox" data-h="${h.id}" ${hilfeAn(sp, t.lang, h) ? 'checked' : ''}> ${esc(h.name)}</label>`).join('')}</div>
 <div class="lesen"><div id="text"></div><aside aria-label="Worthilfe" aria-live="polite"></aside></div>
@@ -60,7 +69,7 @@ async function vLesen(id) {
       text.innerHTML = t.sek.map((s, si) => `<section class="abschnitt"><div lang="${t.lang}" dir="${sp.dir}">` + s.z.map((z, zi) =>
         `<div class="vers${t.vers ? " dicht" : ""}"><span class="nr" dir="ltr">${t.vers && z.nr % 5 && zi ? '' : esc(z.nr)}</span><span>` + z.w.map((w, wi) =>
           `${esc(w.v)}<button class="w" data-w="${si}.${zi}.${wi}">${esc(zeig(sp, t.lang, w.p.map(p => p.f).join('')))}</button>${esc(w.n)}`).join('') + '</span></div>').join('') +
-        `</div><label for="ue${si}">Ihre Übersetzung zu ${esc(s.ref)}</label><textarea id="ue${si}" data-ue="${si}" lang="de">${esc(st.ue[id + '#' + s.ref]?.t)}</textarea></section>`).join('');
+        `</div><label for="ue${si}">Ihre Übersetzung zu ${esc(s.ref)}</label><textarea id="ue${si}" data-ue="${si}" lang="de">${esc(st.ue[id + '#' + s.ref]?.t)}</textarea>${s.ue && wer ? `<div class="vergleich" data-v="${si}">${vergleich(si)}</div>` : ''}</section>`).join('');
       markiere();
     };
     const markiere = () => { for (const b of text.querySelectorAll('.w')) { const k = b.dataset.w; b.classList.toggle('auf', wort(k).p.some((_, i) => auf[k + '.' + i])); b.classList.toggle('an', k === wahl); } };
@@ -84,8 +93,18 @@ async function vLesen(id) {
       }
       seite.innerHTML = h; seite.scrollTop = 0;
     };
-    $('#hilfen').onchange = e => { st.hilfe[t.lang + '.' + e.target.dataset.h] = e.target.checked; sichern(); malText(); malSeite(); };
+    $('#hilfen').onchange = e => { st.hilfe[t.lang + '.' + e.target.dataset.h] = e.target.checked; sichern(); for (const k in stand) if (stand[k] === 'frage') delete stand[k]; clearInterval(uhr); malText(); malSeite(); };
+    const vergleichen = (kn) => {
+      const f = kn.closest('.vergleich'), i = +f.dataset.v, a = kn.dataset.ueTat;
+      const mal = s => { clearInterval(uhr); for (const k in stand) if (stand[k] === 'frage' && +k !== i) { delete stand[k]; $(`[data-v="${k}"]`, text).innerHTML = vergleich(k); } stand[i] = s; f.innerHTML = vergleich(i); };
+      if (a === 'auf' && !versucht(i)) {
+        mal('frage'); $('[data-ue-tat=selbst]', f).focus({ preventScroll: true });
+        const d = $('[data-ue-tat=doch]', f); let n = 10; const tick = () => { d.textContent = n ? `Trotzdem zeigen (${n})` : 'Trotzdem zeigen'; d.disabled = n > 0; if (!n--) clearInterval(uhr); }; tick(); uhr = setInterval(tick, 1000);
+      } else if (a === 'selbst') { mal(''); $('#ue' + i).focus(); }
+      else { mal(a === 'zu' ? '' : 'da'); $('button', f).focus({ preventScroll: true }); }
+    };
     text.onclick = e => {
+      const kn = e.target.closest('[data-ue-tat]'); if (kn) return vergleichen(kn);
       const b = e.target.closest('.w'); if (!b) return;
       wahl = b.dataset.w; ti = Math.max(0, wort(wahl).p.findIndex((_, i) => !auf[wahl + '.' + i]));
       if (wort(wahl).p.length > 1 && t.lang === 'la') ti = 0;

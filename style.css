@@ -70,3 +70,4 @@ textarea{width:100%;min-height:96px;padding:10px 12px;border:1px solid var(--lin
 }
 .mitte{justify-content:center}
 .dicht>span:last-child{padding-left:1em;text-indent:-1em}.w{text-indent:0}
+.vergleich{margin-top:10px}.vergleich p{margin:0}.vergleich figure{margin:6px 0 12px;padding-left:14px;border-left:2px solid var(--line)}.vergleich blockquote{margin:0;font-size:20px}figcaption{font-size:16px;margin-top:4px}.knopf:disabled{color:var(--mut);cursor:default}

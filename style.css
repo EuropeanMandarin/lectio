@@ -77,9 +77,12 @@ main::before,main::after,.seite::before{content:'';position:absolute;top:0;botto
 main::before{left:0}main::after{right:0}.seite::before{left:-6px;border-width:0 0 0 1px}.seite{margin:-28px 0 -60px;padding-top:28px;padding-bottom:60px}
 footer{height:88px;background:linear-gradient(var(--band) 0 9px,var(--bg) 9px 13px,var(--sockel) 13px 22px,var(--line) 22px 23px,var(--sockel) 23px)}
 html{--grund-tag:url(bilder/grund-stein.webp);--grund-nacht:url(bilder/grund.webp)}
-body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--grund-tag) center/cover;opacity:.1;transition:opacity .4s}
-[data-thema=nacht] body::before{background-image:var(--grund-nacht);opacity:.38}
-.halle::before{opacity:.28}[data-thema=nacht] .halle::before{opacity:.8}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:var(--grund-tag) center/cover;opacity:.06;transition:opacity .3s}
+[data-thema=nacht] body::before{background-image:var(--grund-nacht);opacity:.24}
+.halle::before{opacity:.16}[data-thema=nacht] .halle::before{opacity:.5}body.wechsel::before,[data-thema=nacht] body.wechsel::before{opacity:0}
+.eingang .texte,.ende{transition:opacity .3s}.wechsel .texte,.wechsel .ende{opacity:0}
+.sprachen{display:flex;flex-wrap:wrap;gap:4px 34px;margin:0 0 30px}.sprachen button{min-height:48px;padding:0 0 2px;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink);font-size:32px;line-height:1.2;opacity:.55;cursor:pointer}.sprachen button:hover{opacity:.85}.sprachen button[aria-pressed=true]{opacity:1;border-color:currentColor}
+.nurvorlesen{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 #thema{min-height:44px;margin-left:6px;padding:0 12px;border:0;border-left:1px solid var(--line);background:none;color:var(--mut)}
 .bild{margin:0}.bild img{display:block;width:100%;height:auto}.bild figcaption{color:var(--mut);margin-top:12px;font-size:15px;line-height:1.35}
 .bild button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}

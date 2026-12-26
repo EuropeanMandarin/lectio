@@ -48,10 +48,23 @@ let schub = 0, malEnde = null;
 addEventListener('thema', () => malEnde?.());
 async function vTexte() {
   const [ts, sp, bi] = await Promise.all([hole('texte.json'), hole('sprachen.json'), hole('bilder.json')]);
+  const da = Object.keys(sp).filter(l => ts.some(t => t.lang === l));      // nur Sprachen, zu denen es Texte gibt
   return () => {
-    app.innerHTML = `<div class="eingang"><div><h1>Texte</h1><ul class="texte">` + ts.map(t =>
-      `<li><a href="#/lesen/${esc(t.id)}"><b>${esc(t.titel)}</b><span class="probe" lang="${t.lang}" dir="${sp[t.lang].dir}">${esc(t.probe)}</span><span class="leise">${esc(sp[t.lang].name)} · ${esc(t.zeile)}</span></a></li>`).join('') + '</ul></div><button class="hinab" type="button">Zum Bild</button></div><section class="ende" id="ende"></section>';
-    const raum = (sp[st.zuletzt]?.raum ? sp[st.zuletzt] : sp.la), ende = $('#ende'); setzeRaum(raum); document.body.classList.add('halle');
+    let lang = da.includes(st.zuletzt) ? st.zuletzt : da[0], raum;
+    app.innerHTML = `<div class="eingang"><div><h1 class="nurvorlesen">Texte</h1><div class="sprachen" role="group" aria-label="Sprache">${da.map(l => `<button type="button" data-l="${l}">${esc(sp[l].name)}</button>`).join('')}</div><ul class="texte"></ul></div><button class="hinab" type="button">Zum Bild</button></div><section class="ende" id="ende"></section>`;
+    const ende = $('#ende'); document.body.classList.add('halle');
+    const waehle = l => {
+      lang = l; raum = sp[l].raum ? sp[l] : sp.la; setzeRaum(raum);
+      for (const k of app.querySelectorAll('.sprachen button')) k.setAttribute('aria-pressed', k.dataset.l === l);
+      $('.texte').innerHTML = ts.filter(t => t.lang === l).map(t =>
+        `<li><a href="#/lesen/${esc(t.id)}"><b>${esc(t.titel)}</b><span class="probe" lang="${t.lang}" dir="${sp[t.lang].dir}">${esc(t.probe)}</span><span class="leise">${esc(t.zeile)}</span></a></li>`).join('');
+    };
+    waehle(lang);
+    $('.sprachen').onclick = e => {
+      const l = e.target.dataset.l; if (!l || l === lang) return;
+      st.zuletzt = l; sichern(); lang = l; schub = 0; document.body.classList.add('wechsel');       // Wand kurz ausblenden, dann im neuen Raum wieder auftauchen lassen
+      setTimeout(() => { if (ende.isConnected && lang === l) { waehle(l); malEnde(); } document.body.classList.remove('wechsel'); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 280);
+    };
     malEnde = () => {
       if (!ende.isConnected) return; const l = raum.raum[nacht()].bilder, b = bi[l[(tagNr + schub) % l.length]];
       ende.innerHTML = `<figure class="fresko${raum.raum[nacht()].hell ? ' gedimmt' : ''}${b.h > 1.6 * b.b ? ' hoch' : ''}"><img src="bilder/${esc(b.datei)}" width="${b.b}" height="${b.h}" alt="${esc(b.alt)}"><figcaption><a href="${esc(b.u)}" target="_blank" rel="noopener">${esc(b.titel)}</a><br>${esc(b.angabe)}${l.length > 1 ? '<br><button type="button" class="knopf still">Anderes Bild</button>' : ''}</figcaption></figure>`;

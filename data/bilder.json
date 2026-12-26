@@ -79,5 +79,27 @@
   "angabe": "6. Jahrhundert, Brooklyn Museum, 05.27",
   "u": "https://www.brooklynmuseum.org/objects/17099",
   "liz": "laut Museum keine bekannten Einschränkungen"
+ },
+ "fruehling": {
+  "datei": "fruehling.webp",
+  "b": 1800,
+  "h": 1259,
+  "alt": "Wandmalerei: rote, gelbe und blaugraue Felsen, auf denen rote Lilien in Büscheln blühen; darüber fliegen Schwalben.",
+  "titel": "Frühlingsfresko, Akrotiri auf Thera (Santorin)",
+  "angabe": "Um 1550 v. Chr. (traditionelle Chronologie), Archäologisches Nationalmuseum, Athen. Foto: ArchaiOptix",
+  "u": "https://commons.wikimedia.org/wiki/File:Wall_painting_of_spring_landscape_from_Akrotiri_(shrine_D_2)_–_Athen_NAM_-_03.jpg",
+  "liz": "Foto CC BY-SA 4.0",
+  "lizu": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
+ },
+ "taucher": {
+  "datei": "taucher.webp",
+  "b": 1900,
+  "h": 1006,
+  "alt": "Wandmalerei auf hellem Putz: Ein Mann springt kopfüber von einem gemauerten Turm in ein gewölbtes Gewässer, links und rechts ein schmaler Baum.",
+  "titel": "Grab des Tauchers, Deckplatte, Paestum",
+  "angabe": "Um 480–470 v. Chr., Archäologisches Nationalmuseum, Paestum. Foto: PaestumPaestum",
+  "u": "https://commons.wikimedia.org/wiki/File:Tomb_of_the_diver_in_Paestum_-_Cover.jpg",
+  "liz": "Foto CC BY-SA 4.0",
+  "lizu": "https://creativecommons.org/licenses/by-sa/4.0/deed.de"
  }
 }

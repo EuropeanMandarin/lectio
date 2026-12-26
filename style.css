@@ -102,7 +102,7 @@ main{padding-bottom:40px}nav a{padding:0 6px}#thema{padding:0 0 0 8px;margin-lef
 .fresko img{display:block;width:min(100%,calc(92vh*var(--v)));height:auto;margin:0 auto;-webkit-mask:linear-gradient(transparent,#000 var(--o),#000 calc(100% - var(--o)),transparent),linear-gradient(90deg,transparent,#000 var(--r),#000 calc(100% - var(--r)),transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 var(--o),#000 calc(100% - var(--o)),transparent),linear-gradient(90deg,transparent,#000 var(--r),#000 calc(100% - var(--r)),transparent);mask-composite:intersect}
 [data-thema=nacht] .fresko img{width:min(100%,1700px)}.fresko figcaption a{color:var(--ink)}
 .fresko figcaption{text-align:center;padding:8px 20px 0;font-size:16px;line-height:1.45}.fresko .knopf{margin-top:14px;color:var(--ink);border-color:var(--punkt)}
-/* Hebräischer Raum: helles Mosaik, nachts gedimmt; hohe Bilder dürfen über den Bildschirm hinauswachsen */
+/* Hebräischer und griechischer Raum: helle Bilder, nachts gedimmt; hohe Bilder dürfen über den Bildschirm hinauswachsen */
 .fresko img{filter:brightness(var(--hell,1))}.fresko.hoch{--o:4%;--r:9%}.fresko.hoch img{width:min(100%,680px)}
 [data-thema=nacht] .fresko.gedimmt{--o:10%;--r:10%}[data-thema=nacht] .fresko.gedimmt img{width:min(100%,calc(92vh*var(--v)))}[data-thema=nacht] .fresko.gedimmt.hoch{--o:9%;--r:20%}[data-thema=nacht] .fresko.gedimmt.hoch img{width:min(100%,680px)}
 @media (max-width:800px){.eingang{padding:28px 16px 12px}.eingang::before,.eingang::after{display:none}[data-thema=nacht] .fresko{--r:0.1%;--o:14%}.fresko{--r:0.1%}}

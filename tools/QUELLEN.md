@@ -1,4 +1,4 @@
-# Quellen für baue_daten.py
+# Quellen für baue_daten.py und baue_griechisch_arabisch.py
 
 In einen gemeinsamen Ordner legen (Ordnername = Spalte 1):
 
@@ -11,7 +11,13 @@ In einen gemeinsamen Ordner legen (Ordnername = Spalte 1):
 | `morphhb` | https://github.com/openscriptures/morphhb | db6c5c9 | Text gemeinfrei, Annotation CC BY 4.0 |
 | `rbt-data/x` | https://github.com/matt1260/rbt-hebrew-lexicons, Release 2.0.0, jsonl | 2.0.0 | CC BY 4.0 |
 | `ssb` | https://github.com/shoptrackersupport/scripture-seek-bibles (Textbibel, nach eBible.org) | e204c65 | gemeinfrei |
+| `grc/il.grc2.xml` | https://github.com/PerseusDL/canonical-greekLit (tlg0012.tlg001.perseus-grc2) | Dez. 2026 | CC BY-SA 4.0 |
+| `ar/qm` | https://github.com/mustafa0x/quran-morphology, abgeleitet von https://corpus.quran.com (Quranic Arabic Corpus 0.4, © Kais Dukes) | Dez. 2026 | GNU-Lizenz; Nennung und Link verlangt |
+| `lane` | https://github.com/laneslexicon/lexicon_xml (nach Perseus) | Dez. 2026 | Werk gemeinfrei; Nennung verlangt |
 
+Pape kommt als eigene JSON-Datei (zweites Argument), Werk gemeinfrei.
+
+`voss_ilias_6_466.txt`: von https://projekt-gutenberg.org/authors/homer/books/ilias/chapter/20. `rueckert_24_35.txt`: von https://de.wikipedia.org/wiki/Lichtvers (Zeichensetzung dort modernisiert). `griechisch_lemmata.tsv`, `arabisch_lemmata.tsv`: Grundform, Stichwörter der Wörterbücher, Kurzbedeutung.
 `voss_met_1_548.txt`: von https://www.textlog.de/35322.html übernommen.
 
 Abgeleitete Daten stehen unter der Lizenz ihrer Quelle.

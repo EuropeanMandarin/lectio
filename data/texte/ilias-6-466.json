@@ -1,0 +1,2371 @@
+{
+ "id": "ilias-6-466",
+ "lang": "grc",
+ "titel": "Hektor und sein Sohn",
+ "autor": "Homer",
+ "werk": "Ilias 6,466–484",
+ "datum": null,
+ "annotiert": true,
+ "vers": true,
+ "pointe": null,
+ "bild": null,
+ "quellen": [
+  {
+   "was": "Text",
+   "name": "Homeri Opera, hg. von D. B. Monro und T. W. Allen (Oxford 1908–1920), nach Perseus",
+   "u": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml",
+   "liz": "CC BY-SA 4.0"
+  },
+  {
+   "was": "Grundformen und Bestimmungen",
+   "name": "Ancient Greek and Latin Dependency Treebank 2.0, von uns an einzelnen Stellen berichtigt (am Wort vermerkt)",
+   "u": "https://github.com/PerseusDL/treebank_data",
+   "liz": "CC BY-SA 3.0 US"
+  },
+  {
+   "was": "Übersetzung",
+   "wer": "Johann Heinrich Voß",
+   "name": "Johann Heinrich Voß, Ilias, nach Projekt Gutenberg-DE (Ausgabe Insel 1990)",
+   "u": "https://projekt-gutenberg.org/authors/homer/books/ilias/chapter/20",
+   "liz": "gemeinfrei"
+  }
+ ],
+ "sek": [
+  {
+   "ref": "6,466–470",
+   "ue": [
+    "Also der Held, und hin nach dem Knäblein streckt' er die Arme;",
+    "Aber zurück an den Busen der schöngegürteten Amme",
+    "Schmiegte sich schreiend das Kind, erschreckt von dem liebenden Vater,",
+    "Scheuend des Erzes Glanz, und die flatternde Mähne des Busches,",
+    "Welchen es fürchterlich sah von des Helmes Spitze herabwehn."
+   ],
+   "z": [
+    {
+     "nr": "466",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ὣς",
+         "l": "ὥς",
+         "m": [
+          "Adverb"
+         ],
+         "g": "so",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "εἰπὼν",
+         "l": "εἶπον",
+         "m": [
+          "Partizip Aorist, Aktiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "sagen, sprechen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "οὗ",
+         "l": "ὅς",
+         "m": [
+          "Possessivpronomen, Genitiv, Singular, maskulin"
+         ],
+         "g": "sein, ihr (besitzanzeigend)",
+         "s": "b",
+         "n": "Besitzanzeigendes ὅς, bezogen auf παιδός; die Baumbank lässt das Wort unbestimmt."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "παιδὸς",
+         "l": "παῖς",
+         "m": [
+          "Substantiv, Genitiv, Singular, maskulin"
+         ],
+         "g": "Kind, Sohn",
+         "s": "a",
+         "n": "Genitiv, weil ὀρέξασθαι bei Homer den Genitiv des Ziels regiert."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ὀρέξατο",
+         "l": "ὀρέγω",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Medium"
+         ],
+         "g": "Med. mit Gen.: die Arme ausstrecken nach",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "φαίδιμος",
+         "l": "φαίδιμος",
+         "m": [
+          "Adjektiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "strahlend, glänzend",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "·",
+       "p": [
+        {
+         "f": "Ἕκτωρ",
+         "l": "Ἕκτωρ",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "Hektor (Name)",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "467",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἂψ",
+         "l": "ἄψ",
+         "m": [
+          "Adverb"
+         ],
+         "g": "zurück",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "δ’",
+         "l": "δέ",
+         "m": [
+          "Partikel"
+         ],
+         "g": "und, aber",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ὃ",
+         "l": "ὁ",
+         "m": [
+          "Artikel, hier hinweisend, Nominativ, Singular, maskulin"
+         ],
+         "g": "der, die, das; bei Homer meist: dieser, er",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "πάϊς",
+         "l": "παῖς",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "Kind, Sohn",
+         "s": "a",
+         "n": "πάϊς ist die unkontrahierte epische Form von παῖς."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "πρὸς",
+         "l": "πρός",
+         "m": [
+          "Präposition"
+         ],
+         "g": "mit Akk.: an, zu … hin",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "κόλπον",
+         "l": "κόλπος",
+         "m": [
+          "Substantiv, Akkusativ, Singular, maskulin"
+         ],
+         "g": "Busen, Brust",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐϋζώνοιο",
+         "l": "εὔζωνος",
+         "m": [
+          "Adjektiv, Genitiv, Singular, feminin"
+         ],
+         "g": "schön gegürtet",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τιθήνης",
+         "l": "τιθήνη",
+         "m": [
+          "Substantiv, Genitiv, Singular, feminin"
+         ],
+         "g": "Amme",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "468",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐκλίνθη",
+         "l": "κλίνω",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Passiv"
+         ],
+         "g": "beugen; Pass.: sich zurücklehnen, sich schmiegen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἰάχων",
+         "l": "ἰάχω",
+         "m": [
+          "Partizip Präsens, Aktiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "schreien",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "πατρὸς",
+         "l": "πατήρ",
+         "m": [
+          "Substantiv, Genitiv, Singular, maskulin"
+         ],
+         "g": "Vater",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "φίλου",
+         "l": "φίλος",
+         "m": [
+          "Adjektiv, Genitiv, Singular, maskulin"
+         ],
+         "g": "lieb; sein eigener",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ὄψιν",
+         "l": "ὄψις",
+         "m": [
+          "Substantiv, Akkusativ, Singular, feminin"
+         ],
+         "g": "Anblick, Aussehen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἀτυχθεὶς",
+         "l": "ἀτύζω",
+         "m": [
+          "Partizip Aorist, Passiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "Pass.: erschrecken vor (Akk.)",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "469",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ταρβήσας",
+         "l": "ταρβέω",
+         "m": [
+          "Partizip Aorist, Aktiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "erschrecken, sich fürchten",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "χαλκόν",
+         "l": "χαλκός",
+         "m": [
+          "Substantiv, Akkusativ, Singular, maskulin"
+         ],
+         "g": "Erz, Bronze (der Rüstung)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τε",
+         "l": "τε",
+         "m": [
+          "Partikel"
+         ],
+         "g": "und; τε … τε, τε … καί: sowohl … als auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἰδὲ",
+         "l": "ἰδέ",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "λόφον",
+         "l": "λόφος",
+         "m": [
+          "Substantiv, Akkusativ, Singular, maskulin"
+         ],
+         "g": "Helmbusch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ",",
+       "p": [
+        {
+         "f": "ἱππιοχαίτην",
+         "l": "ἱππιοχαίτης",
+         "m": [
+          "Substantiv, Akkusativ, Singular, maskulin"
+         ],
+         "g": "aus Rosshaar",
+         "s": "a",
+         "n": "Steht wie ein Beiwort bei λόφον."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "470",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "δεινὸν",
+         "l": "δεινός",
+         "m": [
+          "Adjektiv, Akkusativ, Singular, neutrum"
+         ],
+         "g": "furchtbar",
+         "s": "a",
+         "n": "Adverbial gebraucht: „furchtbar“ (nicken)."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἀπ’",
+         "l": "ἀπό",
+         "m": [
+          "Präposition"
+         ],
+         "g": "mit Gen.: von … herab, von … weg",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἀκροτάτης",
+         "l": "ἄκρος",
+         "m": [
+          "Adjektiv, Genitiv, Singular, feminin, Superlativ"
+         ],
+         "g": "oberster, Spitze",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "κόρυθος",
+         "l": "κόρυς",
+         "m": [
+          "Substantiv, Genitiv, Singular, feminin"
+         ],
+         "g": "Helm",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "νεύοντα",
+         "l": "νεύω",
+         "m": [
+          "Partizip Präsens, Aktiv, Akkusativ, Singular, maskulin"
+         ],
+         "g": "nicken, sich herabneigen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ".",
+       "p": [
+        {
+         "f": "νοήσας",
+         "l": "νοέω",
+         "m": [
+          "Partizip Aorist, Aktiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "bemerken, wahrnehmen",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "6,471–475",
+   "ue": [
+    "Lächelnd schaute der Vater das Kind, und die zärtliche Mutter.",
+    "Schleunig nahm vom Haupte den Helm der strahlende Hektor,",
+    "Legete dann auf die Erde den schimmernden; aber er selber",
+    "Küßte sein liebes Kind, und wiegt' es sanft in den Armen;",
+    "Dann erhob er die Stimme zu Zeus und den anderen Göttern:"
+   ],
+   "z": [
+    {
+     "nr": "471",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐκ",
+         "l": "ἐκ",
+         "m": [
+          "Präposition"
+         ],
+         "g": "mit Gen.: aus",
+         "s": "a",
+         "n": "Gehört zu ἐγέλασσε (Tmesis): „lachte auf“."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "δ’",
+         "l": "δέ",
+         "m": [
+          "Partikel"
+         ],
+         "g": "und, aber",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐγέλασσε",
+         "l": "γελάω",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Aktiv"
+         ],
+         "g": "lachen",
+         "s": "a",
+         "n": "ἐκ … ἐγέλασσε gehört zusammen (Tmesis): „lachte auf“. Singular trotz zweier Subjekte."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "πατήρ",
+         "l": "πατήρ",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "Vater",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τε",
+         "l": "τε",
+         "m": [
+          "Partikel"
+         ],
+         "g": "und; τε … τε, τε … καί: sowohl … als auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "φίλος",
+         "l": "φίλος",
+         "m": [
+          "Adjektiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "lieb; sein eigener",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "καὶ",
+         "l": "καί",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und, auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "πότνια",
+         "l": "πότνια",
+         "m": [
+          "Substantiv, Nominativ, Singular, feminin"
+         ],
+         "g": "ehrwürdig, Herrin",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "·",
+       "p": [
+        {
+         "f": "μήτηρ",
+         "l": "μήτηρ",
+         "m": [
+          "Substantiv, Nominativ, Singular, feminin"
+         ],
+         "g": "Mutter",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "472",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "αὐτίκ’",
+         "l": "αὐτίκα",
+         "m": [
+          "Adverb"
+         ],
+         "g": "sogleich",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἀπὸ",
+         "l": "ἀπό",
+         "m": [
+          "Präposition"
+         ],
+         "g": "mit Gen.: von … herab, von … weg",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "κρατὸς",
+         "l": "κράς",
+         "m": [
+          "Substantiv, Genitiv, Singular"
+         ],
+         "g": "Kopf, Haupt",
+         "s": "b",
+         "n": "Das Genus ist bei diesem Wort meist nicht zu erkennen (Liddell-Scott-Jones), auch hier nicht; die Baumbank nennt feminin."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "κόρυθ’",
+         "l": "κόρυς",
+         "m": [
+          "Substantiv, Akkusativ, Singular, feminin"
+         ],
+         "g": "Helm",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "εἵλετο",
+         "l": "αἱρέω",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Medium"
+         ],
+         "g": "Med.: sich (den Helm) abnehmen",
+         "s": "b",
+         "n": "Medium: Hektor nimmt sich den Helm selbst ab. Die Baumbank lässt das Genus verbi offen."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "φαίδιμος",
+         "l": "φαίδιμος",
+         "m": [
+          "Adjektiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "strahlend, glänzend",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ",",
+       "p": [
+        {
+         "f": "Ἕκτωρ",
+         "l": "Ἕκτωρ",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "Hektor (Name)",
+         "s": "b",
+         "n": "Der Name ist maskulin; die Baumbank nennt feminin."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "473",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "καὶ",
+         "l": "καί",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und, auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τὴν",
+         "l": "ὁ",
+         "m": [
+          "Pronomen, Akkusativ, Singular, feminin"
+         ],
+         "g": "der, die, das; bei Homer meist: dieser, er",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "μὲν",
+         "l": "μέν",
+         "m": [
+          "Partikel"
+         ],
+         "g": "zwar; hebt hervor, oft unübersetzt",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "κατέθηκεν",
+         "l": "κατατίθημι",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Aktiv"
+         ],
+         "g": "hinlegen, niederlegen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐπὶ",
+         "l": "ἐπί",
+         "m": [
+          "Präposition"
+         ],
+         "g": "mit Dat.: auf",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "χθονὶ",
+         "l": "χθών",
+         "m": [
+          "Substantiv, Dativ, Singular, feminin"
+         ],
+         "g": "Erde, Boden",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "·",
+       "p": [
+        {
+         "f": "παμφανόωσαν",
+         "l": "παμφανόων",
+         "m": [
+          "Partizip Präsens, Aktiv, Akkusativ, Singular, feminin"
+         ],
+         "g": "hell strahlend",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "474",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "αὐτὰρ",
+         "l": "αὐτάρ",
+         "m": [
+          "Partikel"
+         ],
+         "g": "aber, doch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ὅ",
+         "l": "ὁ",
+         "m": [
+          "Pronomen, Nominativ, Singular, maskulin"
+         ],
+         "g": "der, die, das; bei Homer meist: dieser, er",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "γ’",
+         "l": "γε",
+         "m": [
+          "Partikel"
+         ],
+         "g": "hebt das Wort davor hervor, oft unübersetzt",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ὃν",
+         "l": "ὅς",
+         "m": [
+          "Possessivpronomen, Akkusativ, Singular, maskulin"
+         ],
+         "g": "sein, ihr (besitzanzeigend)",
+         "s": "b",
+         "n": "Besitzanzeigendes ὅς, wie οὗ in V. 466; die Baumbank führt es unter der Nebenform ἑός."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "φίλον",
+         "l": "φίλος",
+         "m": [
+          "Adjektiv, Akkusativ, Singular, maskulin"
+         ],
+         "g": "lieb; sein eigener",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "υἱὸν",
+         "l": "υἱός",
+         "m": [
+          "Substantiv, Akkusativ, Singular, maskulin"
+         ],
+         "g": "Sohn",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐπεὶ",
+         "l": "ἐπεί",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "nachdem, als",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "κύσε",
+         "l": "κυνέω",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Aktiv"
+         ],
+         "g": "küssen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "πῆλέ",
+         "l": "πάλλω",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Aktiv"
+         ],
+         "g": "schwingen, wiegen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τε",
+         "l": "τε",
+         "m": [
+          "Partikel"
+         ],
+         "g": "und; τε … τε, τε … καί: sowohl … als auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "χερσὶν",
+         "l": "χείρ",
+         "m": [
+          "Substantiv, Dativ, Plural, feminin"
+         ],
+         "g": "Hand, Arm",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "475",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "εἶπε",
+         "l": "εἶπον",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Aktiv"
+         ],
+         "g": "sagen, sprechen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "δ’",
+         "l": "δέ",
+         "m": [
+          "Partikel"
+         ],
+         "g": "und, aber",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐπευξάμενος",
+         "l": "ἐπεύχομαι",
+         "m": [
+          "Partizip Aorist, Medium, Nominativ, Singular, maskulin"
+         ],
+         "g": "beten zu (Dat.)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "Διί",
+         "l": "Ζεύς",
+         "m": [
+          "Substantiv, Dativ, Singular, maskulin"
+         ],
+         "g": "Zeus",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τ’",
+         "l": "τε",
+         "m": [
+          "Partikel"
+         ],
+         "g": "und; τε … τε, τε … καί: sowohl … als auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἄλλοισίν",
+         "l": "ἄλλος",
+         "m": [
+          "Adjektiv, Dativ, Plural, maskulin"
+         ],
+         "g": "anderer",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τε",
+         "l": "τε",
+         "m": [
+          "Partikel"
+         ],
+         "g": "und; τε … τε, τε … καί: sowohl … als auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "·",
+       "p": [
+        {
+         "f": "θεοῖσι",
+         "l": "θεός",
+         "m": [
+          "Substantiv, Dativ, Plural, maskulin"
+         ],
+         "g": "Gott",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "6,476–481",
+   "ue": [
+    "Zeus und ihr anderen Götter, o laßt doch dieses mein Knäblein",
+    "Werden dereinst, wie ich selbst, vorstrebend im Volk der Troer,",
+    "Auch so stark an Gewalt, und Ilios mächtig beherrschen!",
+    "Und man sage hinfort: Der ragt noch weit vor dem Vater!",
+    "Wann er vom Streit heimkehrt, mit der blutigen Beute beladen",
+    "Eines erschlagenen Feinds! Dann freue sich herzlich die Mutter!"
+   ],
+   "z": [
+    {
+     "nr": "476",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "Ζεῦ",
+         "l": "Ζεύς",
+         "m": [
+          "Substantiv, Vokativ, Singular, maskulin"
+         ],
+         "g": "Zeus",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἄλλοι",
+         "l": "ἄλλος",
+         "m": [
+          "Adjektiv, Vokativ, Plural, maskulin"
+         ],
+         "g": "anderer",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τε",
+         "l": "τε",
+         "m": [
+          "Partikel"
+         ],
+         "g": "und; τε … τε, τε … καί: sowohl … als auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "θεοὶ",
+         "l": "θεός",
+         "m": [
+          "Substantiv, Vokativ, Plural, maskulin"
+         ],
+         "g": "Gott",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "δότε",
+         "l": "δίδωμι",
+         "m": [
+          "2. Person Plural, Imperativ Aorist Aktiv"
+         ],
+         "g": "geben; hier: gewähren",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "δὴ",
+         "l": "δή",
+         "m": [
+          "Partikel"
+         ],
+         "g": "doch, nun (verstärkt)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "καὶ",
+         "l": "καί",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und, auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τόνδε",
+         "l": "ὅδε",
+         "m": [
+          "Pronomen, Akkusativ, Singular, maskulin"
+         ],
+         "g": "dieser hier",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "γενέσθαι",
+         "l": "γίγνομαι",
+         "m": [
+          "Infinitiv Aorist, Medium"
+         ],
+         "g": "werden",
+         "s": "b",
+         "n": "Aorist Medium; die Baumbank lässt das Genus verbi offen."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "477",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "παῖδ’",
+         "l": "παῖς",
+         "m": [
+          "Substantiv, Akkusativ, Singular, maskulin"
+         ],
+         "g": "Kind, Sohn",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐμὸν",
+         "l": "ἐμός",
+         "m": [
+          "Possessivpronomen, Akkusativ, Singular, maskulin"
+         ],
+         "g": "mein",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ὡς",
+         "l": "ὡς",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "wie",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "καὶ",
+         "l": "καί",
+         "m": [
+          "Adverb"
+         ],
+         "g": "und, auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐγώ",
+         "l": "ἐγώ",
+         "m": [
+          "Pronomen, Nominativ, Singular, maskulin"
+         ],
+         "g": "ich",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "περ",
+         "l": "περ",
+         "m": [
+          "Partikel"
+         ],
+         "g": "eben, gerade; oft unübersetzt",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἀριπρεπέα",
+         "l": "ἀριπρεπής",
+         "m": [
+          "Adjektiv, Akkusativ, Singular, maskulin"
+         ],
+         "g": "hervorragend, ausgezeichnet",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ",",
+       "p": [
+        {
+         "f": "Τρώεσσιν",
+         "l": "Τρώς",
+         "m": [
+          "Substantiv, Dativ, Plural, maskulin"
+         ],
+         "g": "Troer, Trojaner",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "478",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ὧδε",
+         "l": "ὧδε",
+         "m": [
+          "Adverb"
+         ],
+         "g": "so",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "βίην",
+         "l": "βία",
+         "m": [
+          "Substantiv, Akkusativ, Singular, feminin"
+         ],
+         "g": "Kraft, Stärke",
+         "s": "a",
+         "n": "Akkusativ der Beziehung: gut „an Kraft“."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τ’",
+         "l": "τε",
+         "m": [
+          "Partikel"
+         ],
+         "g": "und; τε … τε, τε … καί: sowohl … als auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ", ",
+       "p": [
+        {
+         "f": "ἀγαθόν",
+         "l": "ἀγαθός",
+         "m": [
+          "Adjektiv, Akkusativ, Singular, maskulin"
+         ],
+         "g": "gut, tüchtig",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "καὶ",
+         "l": "καί",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und, auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "Ἰλίου",
+         "l": "Ἴλιος",
+         "m": [
+          "Substantiv, Genitiv, Singular, feminin"
+         ],
+         "g": "Ilios, Troja",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἶφι",
+         "l": "ἶφι",
+         "m": [
+          "Adverb"
+         ],
+         "g": "mit Kraft, mächtig",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "·",
+       "p": [
+        {
+         "f": "ἀνάσσειν",
+         "l": "ἀνάσσω",
+         "m": [
+          "Infinitiv Präsens, Aktiv"
+         ],
+         "g": "mit Gen.: herrschen über",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "479",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "καί",
+         "l": "καί",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und, auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ποτέ",
+         "l": "ποτέ",
+         "m": [
+          "Partikel"
+         ],
+         "g": "einst, einmal",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τις",
+         "l": "τις",
+         "m": [
+          "Pronomen, Nominativ, Singular, maskulin"
+         ],
+         "g": "irgendeiner, man",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "εἴποι",
+         "l": "εἶπον",
+         "m": [
+          "3. Person Singular, Optativ Aorist Aktiv"
+         ],
+         "g": "sagen, sprechen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "πατρός",
+         "l": "πατήρ",
+         "m": [
+          "Substantiv, Genitiv, Singular, maskulin"
+         ],
+         "g": "Vater",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "γ’",
+         "l": "γε",
+         "m": [
+          "Partikel"
+         ],
+         "g": "hebt das Wort davor hervor, oft unübersetzt",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ὅδε",
+         "l": "ὅδε",
+         "m": [
+          "Pronomen, Nominativ, Singular, maskulin"
+         ],
+         "g": "dieser hier",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "πολλὸν",
+         "l": "πολύς",
+         "m": [
+          "Adjektiv, Akkusativ, Singular, neutrum"
+         ],
+         "g": "viel; πολλόν: um vieles, bei weitem",
+         "s": "a",
+         "n": "Adverbial beim Komparativ: „um vieles“."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἀμείνων",
+         "l": "ἀμείνων",
+         "m": [
+          "Adjektiv, Nominativ, Singular, maskulin, Komparativ"
+         ],
+         "g": "besser, tapferer",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "480",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐκ",
+         "l": "ἐκ",
+         "m": [
+          "Präposition"
+         ],
+         "g": "mit Gen.: aus",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "πολέμου",
+         "l": "πόλεμος",
+         "m": [
+          "Substantiv, Genitiv, Singular, maskulin"
+         ],
+         "g": "Krieg, Kampf",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "· ",
+       "p": [
+        {
+         "f": "ἀνιόντα",
+         "l": "ἄνειμι",
+         "m": [
+          "Partizip Präsens, Aktiv, Akkusativ, Singular, maskulin"
+         ],
+         "g": "zurückkehren",
+         "s": "a",
+         "n": "Akkusativ: gemeint ist der Heimkehrende, von dem man so spricht."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "φέροι",
+         "l": "φέρω",
+         "m": [
+          "3. Person Singular, Optativ Präsens Aktiv"
+         ],
+         "g": "tragen, heimbringen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "δ’",
+         "l": "δέ",
+         "m": [
+          "Partikel"
+         ],
+         "g": "und, aber",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἔναρα",
+         "l": "ἔναρα",
+         "m": [
+          "Substantiv, Akkusativ, Plural, neutrum"
+         ],
+         "g": "erbeutete Rüstung",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "βροτόεντα",
+         "l": "βροτόεις",
+         "m": [
+          "Adjektiv, Akkusativ, Plural, neutrum"
+         ],
+         "g": "blutig",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "481",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "κτείνας",
+         "l": "κτείνω",
+         "m": [
+          "Partizip Aorist, Aktiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "töten",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "δήϊον",
+         "l": "δήιος",
+         "m": [
+          "Adjektiv, Akkusativ, Singular, maskulin"
+         ],
+         "g": "feindlich",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ", ",
+       "p": [
+        {
+         "f": "ἄνδρα",
+         "l": "ἀνήρ",
+         "m": [
+          "Substantiv, Akkusativ, Singular, maskulin"
+         ],
+         "g": "Mann",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "χαρείη",
+         "l": "χαίρω",
+         "m": [
+          "3. Person Singular, Optativ Aorist Passiv"
+         ],
+         "g": "sich freuen",
+         "s": "a",
+         "n": "Der Form nach Passiv, der Bedeutung nach „sich freuen“."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "δὲ",
+         "l": "δέ",
+         "m": [
+          "Partikel"
+         ],
+         "g": "und, aber",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "φρένα",
+         "l": "φρήν",
+         "m": [
+          "Substantiv, Akkusativ, Singular, feminin"
+         ],
+         "g": "Herz, Sinn",
+         "s": "b",
+         "n": "Akkusativ Singular von φρήν, ἡ; die Baumbank nennt Plural neutrum."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ".",
+       "p": [
+        {
+         "f": "μήτηρ",
+         "l": "μήτηρ",
+         "m": [
+          "Substantiv, Nominativ, Singular, feminin"
+         ],
+         "g": "Mutter",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "6,482–484",
+   "ue": [
+    "Jener sprach's, und reicht' in die Arme der liebenden Gattin",
+    "Seinen Sohn; und sie drückt' ihn an ihren duftenden Busen,",
+    "Lächelnd mit Tränen im Blick; und ihr Mann voll inniger Wehmut"
+   ],
+   "z": [
+    {
+     "nr": "482",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ὣς",
+         "l": "ὥς",
+         "m": [
+          "Adverb"
+         ],
+         "g": "so",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "εἰπὼν",
+         "l": "εἶπον",
+         "m": [
+          "Partizip Aorist, Aktiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "sagen, sprechen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἀλόχοιο",
+         "l": "ἄλοχος",
+         "m": [
+          "Substantiv, Genitiv, Singular, feminin"
+         ],
+         "g": "Gattin",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "φίλης",
+         "l": "φίλος",
+         "m": [
+          "Adjektiv, Genitiv, Singular, feminin"
+         ],
+         "g": "lieb; sein eigener",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐν",
+         "l": "ἐν",
+         "m": [
+          "Präposition"
+         ],
+         "g": "mit Dat.: in",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "χερσὶν",
+         "l": "χείρ",
+         "m": [
+          "Substantiv, Dativ, Plural, feminin"
+         ],
+         "g": "Hand, Arm",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἔθηκε",
+         "l": "τίθημι",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Aktiv"
+         ],
+         "g": "setzen, legen",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "483",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "παῖδ’",
+         "l": "παῖς",
+         "m": [
+          "Substantiv, Akkusativ, Singular, maskulin"
+         ],
+         "g": "Kind, Sohn",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "· ",
+       "p": [
+        {
+         "f": "ἑόν",
+         "l": "ἑός",
+         "m": [
+          "Possessivpronomen, Akkusativ, Singular, maskulin"
+         ],
+         "g": "sein, ihr (besitzanzeigend)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἣ",
+         "l": "ὁ",
+         "m": [
+          "Pronomen, Nominativ, Singular, feminin"
+         ],
+         "g": "der, die, das; bei Homer meist: dieser, er",
+         "s": "b",
+         "n": "Hier das hinweisende ἡ („sie“); die Baumbank führt es unter ὅς."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "δ’",
+         "l": "δέ",
+         "m": [
+          "Partikel"
+         ],
+         "g": "und, aber",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἄρα",
+         "l": "ἄρα",
+         "m": [
+          "Partikel"
+         ],
+         "g": "nun, da; oft unübersetzt",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "μιν",
+         "l": "μιν",
+         "m": [
+          "Pronomen, Akkusativ, Singular, maskulin"
+         ],
+         "g": "ihn, sie (Akkusativ)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "κηώδεϊ",
+         "l": "κηώδης",
+         "m": [
+          "Adjektiv, Dativ, Singular, maskulin"
+         ],
+         "g": "duftend",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "δέξατο",
+         "l": "δέχομαι",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Medium"
+         ],
+         "g": "annehmen, aufnehmen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "κόλπῳ",
+         "l": "κόλπος",
+         "m": [
+          "Substantiv, Dativ, Singular, maskulin"
+         ],
+         "g": "Busen, Brust",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "484",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "δακρυόεν",
+         "l": "δακρυόεις",
+         "m": [
+          "Adjektiv, Akkusativ, Singular, neutrum"
+         ],
+         "g": "tränenreich; δακρυόεν: unter Tränen",
+         "s": "a",
+         "n": "Adverbial bei γελάσασα: „unter Tränen“."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "· ",
+       "p": [
+        {
+         "f": "γελάσασα",
+         "l": "γελάω",
+         "m": [
+          "Partizip Aorist, Aktiv, Nominativ, Singular, feminin"
+         ],
+         "g": "lachen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "πόσις",
+         "l": "πόσις",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "Gatte",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "δ’",
+         "l": "δέ",
+         "m": [
+          "Partikel"
+         ],
+         "g": "und, aber",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐλέησε",
+         "l": "ἐλεέω",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Aktiv"
+         ],
+         "g": "Mitleid haben mit",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ",",
+       "p": [
+        {
+         "f": "νοήσας",
+         "l": "νοέω",
+         "m": [
+          "Partizip Aorist, Aktiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "bemerken, wahrnehmen",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

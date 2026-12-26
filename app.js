@@ -77,8 +77,9 @@ async function vTexte() {
 
 const hilfeAn = (sp, lang, h) => st.hilfe[lang + '.' + h.id] ?? h.an;
 function zeig(sp, lang, s) { for (const h of sp.hilfen) if (!hilfeAn(sp, lang, h)) s = s.replace(new RegExp(h.weg, 'g'), ''); return s; }
-const HEB = /([\u0590-\u05FF\uFB1D-\uFB4F]+(?:[ \u05BE]+[\u0590-\u05FF\uFB1D-\uFB4F]+)*)/g;
-const mitHeb = s => esc(s).replace(HEB, '<span class="he" lang="he" dir="rtl">$1</span>');
+const zeichenlauf = z => new RegExp(`([${z}]+(?:[ \\u05BE]+[${z}]+)*)`, 'g'), HEB = zeichenlauf('\\u0590-\\u05FF\\uFB1D-\\uFB4F'), ARA = zeichenlauf('\\u0600-\\u06FF');
+const mitSchrift = s => esc(s).replace(HEB, '<span class="he" lang="he" dir="rtl">$1</span>').replace(ARA, '<span class="ar" lang="ar" dir="rtl">$1</span>');
+const bedLang = sp => sp.bed ? ` lang="${sp.bed}"` : '';   // Sprache der Kurzbedeutungen, sonst Deutsch
 
 async function vLesen(id) {
   const ts = await hole('texte.json'); if (!ts.some(t => t.id === id)) return vFehlt;
@@ -116,15 +117,15 @@ async function vLesen(id) {
       let h = `<button class="zu" aria-label="Worthilfe schließen">✕</button><p class="form" lang="${t.lang}" dir="${sp.dir}">${esc(zeig(sp, t.lang, w.p.map(x => x.f).join('')))}</p>`;
       if (w.p.length > 1) h += `<div class="teile" dir="${sp.dir}" role="group" aria-label="Bestandteile">${w.p.map((x, i) => `<button data-teil="${i}" aria-pressed="${i === ti}" lang="${t.lang}">${esc(zeig(sp, t.lang, x.f))}</button>`).join('')}</div>`;
       h += '<dl>';
-      if (s >= 1) h += `<dt>Grundform</dt><dd class="gross" lang="${t.lang}"><bdi>${esc(e.h)}</bdi></dd>`;
+      if (s >= 1) h += `<dt>Grundform</dt><dd class="gross" lang="${t.lang}"><bdi>${esc(e.h)}</bdi></dd>${e.wz ? `<dt>Wurzel</dt><dd class="gross" lang="${t.lang}"><bdi>${esc(e.wz)}</bdi></dd>` : ''}`;
       if (s >= 2) h += `<dt>Bestimmung</dt><dd>${p.m.map(esc).join('<br>')}</dd>`;
-      if (s >= 3) h += `<dt>Bedeutung hier</dt><dd class="gross">${esc(p.g)}</dd>`;
+      if (s >= 3) h += `<dt>Bedeutung hier${sp.bed === 'en' ? ' (englisch)' : ''}</dt><dd class="gross"${bedLang(sp)}>${mitSchrift(p.g)}</dd>`;
       h += '</dl>';
-      if (s >= 2 && p.n) h += `<p class="vermerk">${p.s === 'b' ? 'Von uns berichtigt: ' : ''}${esc(p.n)}</p>`;
+      if (s >= 2 && p.n) h += `<p class="vermerk">${p.s === 'b' ? 'Von uns berichtigt: ' : ''}${mitSchrift(p.n)}</p>`;
       if (s < 3) h += `<button class="knopf voll" data-mehr>${['Grundform zeigen', 'Bestimmung zeigen', 'Bedeutung zeigen'][s]}</button>`;
       else {
         h += `<p class="leise klein">Kurzbedeutung einmalig von KI erstellt, ${esc(sp.geprueft)}.</p>`;
-        h += e.d.map(d => d.t ? `<details><summary>${esc(wb[d.q].name)}</summary><p class="artikel">${mitHeb(d.t)}</p><p class="klein"><a href="${esc(d.u)}" target="_blank" rel="noopener">${d.seite ? 'Druckseite ' + esc(d.seite) : d.k ? 'Ganzer Artikel' : 'Artikel im Netz'}</a></p></details>`
+        h += e.d.map(d => d.t ? `<details><summary>${esc(wb[d.q].name)}</summary><p class="artikel">${mitSchrift(d.t)}</p><p class="klein"><a href="${esc(d.u)}" target="_blank" rel="noopener">${d.seite ? 'Druckseite ' + esc(d.seite) : d.k ? 'Ganzer Artikel' : 'Artikel im Netz'}</a></p></details>`
           : `<details open><summary>${esc(wb[d.q].name)}</summary><p class="klein"><a href="${esc(d.u)}" target="_blank" rel="noopener">Artikel im Netz</a></p></details>`).join('');
       }
       seite.innerHTML = h; seite.scrollTop = 0;
@@ -167,7 +168,7 @@ async function vVokabeln(lang) {
     const w = wochenliste(lang), alle = aktiv(lang), dran = w.k.filter(k => st.w[k].bed.length && st.w[k].faellig <= Date.now());
     setzeRaum(sp); app.innerHTML = `<h1>Vokabeln</h1><div class="reihe">${langs.map(l => `<a class="klein" href="#/vokabeln/${l}" ${l === lang ? 'aria-current="page"' : ''}>${esc(sps[l].name)}</a>`).join('')}</div>` +
       (alle.length ? `<h2>Diese Woche</h2><p class="leise">Die Wörter, bei denen Sie am meisten Hilfe brauchten. Neue Auswahl ab ${new Date(w.s + 7 * TAG).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })}.</p><div id="ueben"></div>
-<ul class="liste">${w.k.filter(k => st.w[k].bed.length).map(k => `<li><span lang="${lang}"><bdi>${esc(kopf(k))}</bdi></span><span>${esc(st.w[k].bed.join('; '))}</span><button class="weg" data-weg="${esc(k)}" aria-label="${esc(kopf(k))} entfernen">✕</button></li>`).join('')}</ul>`
+<ul class="liste">${w.k.filter(k => st.w[k].bed.length).map(k => `<li><span lang="${lang}"><bdi>${esc(kopf(k))}</bdi></span><span${bedLang(sp)}>${mitSchrift(st.w[k].bed.join('; '))}</span><button class="weg" data-weg="${esc(k)}" aria-label="${esc(kopf(k))} entfernen">✕</button></li>`).join('')}</ul>`
         : '<p class="leise">Noch leer. Wörter, deren Bedeutung Sie beim Lesen aufdecken, sammeln sich hier.</p>') +
       `<h2>Lernstand sichern</h2><p class="leise klein">Der Lernstand liegt nur auf diesem Gerät. Als Datei können Sie ihn aufbewahren oder auf ein anderes Gerät übertragen.</p><div class="reihe"><button class="knopf still" id="raus">Datei speichern</button><button class="knopf still" id="rein">Datei einlesen</button><input type="file" id="datei" accept=".json,application/json" hidden></div>`;
     const ue = $('#ueben');
@@ -177,7 +178,7 @@ async function vVokabeln(lang) {
         if (!k) { ue.innerHTML = '<p>Für heute ist nichts mehr zu wiederholen.</p>'; return; }
         ue.innerHTML = `<div class="karte"><p class="form" lang="${lang}"><bdi>${esc(kopf(k))}</bdi></p><div id="antwort"><button class="knopf voll">Bedeutung zeigen</button></div></div>`;
         $('#antwort button').onclick = () => {
-          $('#antwort').innerHTML = `<p>${esc(st.w[k].bed.join('; '))}</p><div class="reihe mitte"><button class="knopf" data-j="0">Noch nicht</button><button class="knopf voll" data-j="1">Gewusst</button></div>`;
+          $('#antwort').innerHTML = `<p${bedLang(sp)}>${mitSchrift(st.w[k].bed.join('; '))}</p><div class="reihe mitte"><button class="knopf" data-j="0">Noch nicht</button><button class="knopf voll" data-j="1">Gewusst</button></div>`;
           $('#antwort').onclick = ev => {
             const j = ev.target.dataset.j; if (!j) return; const e = st.w[k]; dran.shift();
             if (+j) { e.fach = Math.min(e.fach + 1, ABSTAND.length - 1); e.faellig = Date.now() + ABSTAND[e.fach] * TAG; e.schwer = Math.max(0, e.schwer - 1); } else { e.fach = 0; e.faellig = 0; e.schwer += 2; dran.push(k); }
@@ -209,7 +210,7 @@ async function vQuellen() {
   const li = (n, u, l, h) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a> (${esc(l)})${h ? `<br><span class="leise klein">${esc(h)}</span>` : ''}</li>`;
   return () => { app.innerHTML = `<h1>Quellen</h1><h2>Wörterbücher</h2><ul>${Object.values(wb).map(w => li(w.voll, w.u, w.liz, w.hinweis)).join('')}</ul>` + tx.map(t => `<h2>${esc(t.werk)}</h2><ul>${t.quellen.map(q => li(`${q.was}: ${q.name}`, q.u, q.liz)).join('')}</ul>`).join('') +
     `<h2>Bilder</h2><ul>${Object.values(bi).map(b => li(b.titel, b.u, b.liz, b.angabe)).join('')}</ul><p class="leise klein">Die Bilder sind beschnitten und verkleinert, nicht retuschiert; die Dattelpalme ist außerdem entzerrt, weil sie schräg fotografiert wurde. Lateinisch: Der Nachtgrund ist ein Stück der Wand aus Boscotrecase, der Taggrund ist aus bildfreien Stellen des Esel-Mosaiks zusammengesetzt. Hebräisch: Der Grund ist aus bildfreien Stellen der Dattelpalme zusammengesetzt; nachts erscheinen er und die Bilder abgedunkelt.</p>` +
-    `<h2>Was von KI stammt</h2><p>Die Kurzbedeutungen („Bedeutung hier“), einmalig vorab erstellt und im Wörterbuch nachgeschlagen, sowie die gekennzeichneten Berichtigungen der Annotation. Beim Lesen arbeitet keine KI.</p><h2>Schriften</h2><p>EB Garamond und Noto Serif Hebrew (SIL Open Font License).</p>`; };
+    `<h2>Was von KI stammt</h2><p>Die Kurzbedeutungen („Bedeutung hier“), einmalig vorab erstellt und im Wörterbuch nachgeschlagen, sowie die gekennzeichneten Berichtigungen der Annotation. Beim Lesen arbeitet keine KI.</p><h2>Schriften</h2><p>EB Garamond, Noto Serif Hebrew und Amiri (SIL Open Font License).</p>`; };
 }
 const vFehlt = () => { app.innerHTML = '<h1>Nicht gefunden</h1><p><a href="#/">Zu den Texten</a></p>'; };
 

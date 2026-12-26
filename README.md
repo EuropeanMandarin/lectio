@@ -25,4 +25,4 @@ Ein Wort besteht aus Teilen `p`. Jeder Teil hat Form `f`, Grundform `l`, Bestimm
 
 ## Ändern
 
-`tools/baue_daten.py` erzeugt `data/lexikon` und `data/texte` aus den Quellen (siehe `tools/QUELLEN.md`). Bei jeder Änderung `VERSION` in `sw.js` erhöhen, sonst behalten Geräte die alte Fassung.
+`tools/baue_daten.py` (Latein, Hebräisch) und `tools/baue_griechisch_arabisch.py` erzeugen `data/lexikon` und `data/texte` aus den Quellen (siehe `tools/QUELLEN.md`). Bei jeder Änderung `VERSION` in `sw.js` erhöhen, sonst behalten Geräte die alte Fassung.

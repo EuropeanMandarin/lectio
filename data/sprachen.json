@@ -1,7 +1,10 @@
 {
  "la": {"name": "Latein", "dir": "ltr", "lexikon": "lexikon/la.json", "hilfen": [], "geprueft": "am Georges nachgeschlagen",
   "raum": {"tag": {"grund": "grund-stein.webp", "bilder": ["medusa", "loewe", "esel"]}, "nacht": {"grund": "grund.webp", "bilder": ["landschaft", "aegyptisch"]}}},
+ "grc": {"name": "Griechisch", "dir": "ltr", "lexikon": "lexikon/grc.json", "hilfen": [], "geprueft": "im Pape oder im Liddell-Scott-Jones nachgeschlagen"},
  "he": {"name": "Hebräisch", "dir": "rtl", "lexikon": "lexikon/he.json", "geprueft": "am Gesenius-Buhl nachgeschlagen",
   "raum": {"tag": {"grund": "grund-naro.webp", "bilder": ["palme", "menora"]}, "nacht": {"grund": "grund-naro-nacht.webp", "bilder": ["palme", "menora"], "hell": 0.5}},
-  "hilfen": [{"id": "akzente", "name": "Akzente", "an": false, "weg": "[\\u0591-\\u05AF\\u05BD]"}, {"id": "vokale", "name": "Vokalzeichen", "an": true, "weg": "[\\u05B0-\\u05BC\\u05C1\\u05C2\\u05C7]"}]}
+  "hilfen": [{"id": "akzente", "name": "Akzente", "an": false, "weg": "[\\u0591-\\u05AF\\u05BD]"}, {"id": "vokale", "name": "Vokalzeichen", "an": true, "weg": "[\\u05B0-\\u05BC\\u05C1\\u05C2\\u05C7]"}]},
+ "ar": {"name": "Arabisch", "dir": "rtl", "lexikon": "lexikon/ar.json", "bed": "en", "geprueft": "in Lanes Lexikon nachgeschlagen",
+  "hilfen": [{"id": "vokale", "name": "Vokalzeichen", "an": true, "weg": "[\\u064B-\\u0653\\u0670\\u06D6-\\u06DC\\u06DF-\\u06E8\\u06EA-\\u06ED]"}]}
 }

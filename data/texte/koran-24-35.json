@@ -1,0 +1,1022 @@
+{
+ "id": "koran-24-35",
+ "lang": "ar",
+ "titel": "Der Lichtvers",
+ "autor": "Koran",
+ "werk": "Sure 24 (an-Nūr), Vers 35",
+ "datum": null,
+ "annotiert": true,
+ "vers": false,
+ "pointe": null,
+ "bild": null,
+ "quellen": [
+  {
+   "was": "Text, Grundformen und Bestimmungen",
+   "name": "Quranic Arabic Corpus 0.4 (© 2011 Kais Dukes)",
+   "u": "https://corpus.quran.com",
+   "liz": "GNU-Lizenz, Nennung und Link verlangt"
+  },
+  {
+   "was": "Bearbeitung",
+   "name": "überarbeitete Fassung von mustafa0x; von uns an drei Wörtern berichtigt (am Wort vermerkt)",
+   "u": "https://github.com/mustafa0x/quran-morphology",
+   "liz": "abgeleitet vom Corpus"
+  },
+  {
+   "was": "Übersetzung",
+   "wer": "Friedrich Rückert, 1888 (postum)",
+   "name": "Friedrich Rückert, Der Koran (1888), nach Wikipedia",
+   "u": "https://de.wikipedia.org/wiki/Lichtvers",
+   "liz": "gemeinfrei"
+  }
+ ],
+ "sek": [
+  {
+   "ref": "24,35 (1)",
+   "ue": [
+    "Gott ist das Licht des Himmels und der Erde,",
+    "Das Gleichnis seines Lichtes ist",
+    "Wie eine Nisch’, in welcher eine Leuchte,"
+   ],
+   "z": [
+    {
+     "nr": "35",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ٱللَّهُ",
+         "l": "اللَّه",
+         "m": [
+          "Eigenname, Nominativ"
+         ],
+         "g": "God",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "نُورُ",
+         "l": "نُور",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin, status constructus"
+         ],
+         "g": "light",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ٱل",
+         "l": "ال",
+         "m": [
+          "bestimmter Artikel"
+         ],
+         "g": "the (article)",
+         "s": "a"
+        },
+        {
+         "f": "سَّمَٰوَٰتِ",
+         "l": "سَماء",
+         "m": [
+          "Substantiv, Genitiv, Plural, feminin, determiniert (Artikel)"
+         ],
+         "g": "heaven, sky; plural: the heavens",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "وَ",
+         "l": "و",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "and",
+         "s": "a"
+        },
+        {
+         "f": "ٱلْ",
+         "l": "ال",
+         "m": [
+          "bestimmter Artikel"
+         ],
+         "g": "the (article)",
+         "s": "a"
+        },
+        {
+         "f": "أَرْضِ",
+         "l": "أَرْض",
+         "m": [
+          "Substantiv, Genitiv, Singular, feminin, determiniert (Artikel)"
+         ],
+         "g": "earth",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "مَثَلُ",
+         "l": "مَثَل",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin, status constructus"
+         ],
+         "g": "likeness, similitude, parable",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "نُورِ",
+         "l": "نُور",
+         "m": [
+          "Substantiv, Genitiv, Singular, maskulin, status constructus"
+         ],
+         "g": "light",
+         "s": "a"
+        },
+        {
+         "f": "هِۦ",
+         "l": "ه",
+         "m": [
+          "Suffixpronomen, 3. Person maskulin Singular"
+         ],
+         "g": "his, her, its; him, her, it",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "كَ",
+         "l": "ك",
+         "m": [
+          "Präposition, danach Genitiv"
+         ],
+         "g": "like, as",
+         "s": "a"
+        },
+        {
+         "f": "مِشْكَوٰةٍ",
+         "l": "مِشْكاة",
+         "m": [
+          "Substantiv, Genitiv, Singular, feminin, indeterminiert"
+         ],
+         "g": "niche (in a wall, for a lamp)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "فِي",
+         "l": "فِي",
+         "m": [
+          "Präposition, danach Genitiv"
+         ],
+         "g": "in",
+         "s": "a"
+        },
+        {
+         "f": "هَا",
+         "l": "ه",
+         "m": [
+          "Suffixpronomen, 3. Person feminin Singular"
+         ],
+         "g": "his, her, its; him, her, it",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "مِصْبَاحٌ",
+         "l": "مِصْباح",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin, indeterminiert"
+         ],
+         "g": "lamp",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "24,35 (2)",
+   "ue": [
+    "Die Leuchte ist in einem Glas,",
+    "Das Glas ist wie ein funkelnder Stern,"
+   ],
+   "z": [
+    {
+     "nr": "",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ٱلْ",
+         "l": "ال",
+         "m": [
+          "bestimmter Artikel"
+         ],
+         "g": "the (article)",
+         "s": "a"
+        },
+        {
+         "f": "مِصْبَاحُ",
+         "l": "مِصْباح",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin, determiniert (Artikel)"
+         ],
+         "g": "lamp",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "فِى",
+         "l": "فِي",
+         "m": [
+          "Präposition, danach Genitiv"
+         ],
+         "g": "in",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "زُجَاجَةٍ",
+         "l": "زُجاجَة",
+         "m": [
+          "Substantiv, Genitiv, Singular, feminin, indeterminiert"
+         ],
+         "g": "glass, glass vessel",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ٱل",
+         "l": "ال",
+         "m": [
+          "bestimmter Artikel"
+         ],
+         "g": "the (article)",
+         "s": "a"
+        },
+        {
+         "f": "زُّجَاجَةُ",
+         "l": "زُجاجَة",
+         "m": [
+          "Substantiv, Nominativ, Singular, feminin, determiniert (Artikel)"
+         ],
+         "g": "glass, glass vessel",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "كَأَنَّ",
+         "l": "كَأَنّ",
+         "m": [
+          "Partikel, danach Akkusativ"
+         ],
+         "g": "as though, as if",
+         "s": "a"
+        },
+        {
+         "f": "هَا",
+         "l": "ه",
+         "m": [
+          "Suffixpronomen, 3. Person feminin Singular"
+         ],
+         "g": "his, her, its; him, her, it",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "كَوْكَبٌ",
+         "l": "كَوْكَب",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin, indeterminiert"
+         ],
+         "g": "star",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "دُرِّىٌّ",
+         "l": "دُرِّيّ",
+         "m": [
+          "Adjektiv, Nominativ, Singular, maskulin, indeterminiert"
+         ],
+         "g": "brightly shining, like a pearl",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "24,35 (3)",
+   "ue": [
+    "Die angezündet ist vom Segensbaume,",
+    "Dem Oelbaum nicht aus Osten noch aus Westen;"
+   ],
+   "z": [
+    {
+     "nr": "",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "يُوقَدُ",
+         "l": "أَوْقَدَ",
+         "m": [
+          "Verb, IV. Stamm, Indikativ Imperfekt Passiv, 3. Person maskulin Singular"
+         ],
+         "g": "to kindle, light; passive: to be lit",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "مِن",
+         "l": "مِن",
+         "m": [
+          "Präposition, danach Genitiv"
+         ],
+         "g": "from",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "شَجَرَةٍ",
+         "l": "شَجَرَة",
+         "m": [
+          "Substantiv, Genitiv, Singular, feminin, indeterminiert"
+         ],
+         "g": "tree",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "مُّبَٰرَكَةٍ",
+         "l": "مُبارَك",
+         "m": [
+          "Partizip Passiv (III. Stamm) als Adjektiv, Genitiv, Singular, feminin, indeterminiert"
+         ],
+         "g": "blessed",
+         "s": "b",
+         "n": "Beiwort zu شَجَرَةٍ; die Annotation nennt nur ein Substantiv."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "زَيْتُونَةٍ",
+         "l": "زَيْتُونَة",
+         "m": [
+          "Substantiv, Genitiv, Singular, feminin, indeterminiert"
+         ],
+         "g": "olive tree",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "لَّا",
+         "l": "لا",
+         "m": [
+          "Verneinungspartikel"
+         ],
+         "g": "not, neither … nor",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "شَرْقِيَّةٍ",
+         "l": "شَرْقِيّ",
+         "m": [
+          "Adjektiv, Genitiv, Singular, feminin, indeterminiert"
+         ],
+         "g": "eastern",
+         "s": "b",
+         "n": "Beiwort, bezogen auf den Ölbaum; die Annotation nennt nur ein Substantiv."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "وَ",
+         "l": "و",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "and",
+         "s": "a"
+        },
+        {
+         "f": "لَا",
+         "l": "لا",
+         "m": [
+          "Verneinungspartikel"
+         ],
+         "g": "not, neither … nor",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "غَرْبِيَّةٍ",
+         "l": "غَرْبِيّ",
+         "m": [
+          "Adjektiv, Genitiv, Singular, feminin, indeterminiert"
+         ],
+         "g": "western",
+         "s": "b",
+         "n": "Beiwort, bezogen auf den Ölbaum; die Annotation nennt nur ein Substantiv."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "24,35 (4)",
+   "ue": [
+    "Das Oel fast selber leuchtet, wenns",
+    "Auch nicht berührt die Flamme;",
+    "Licht über Licht – Gott leitet",
+    "Zu seinem Lichte, wen er will:"
+   ],
+   "z": [
+    {
+     "nr": "",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "يَكَادُ",
+         "l": "كادَ",
+         "m": [
+          "Verb, I. Stamm, Indikativ Imperfekt Aktiv, 3. Person maskulin Singular"
+         ],
+         "g": "to be on the point of, almost do",
+         "s": "a",
+         "n": "كَادَ steht mit einem zweiten Verb im Indikativ: „fast (leuchtet es)“."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "زَيْتُ",
+         "l": "زَيْت",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin, status constructus"
+         ],
+         "g": "oil",
+         "s": "a"
+        },
+        {
+         "f": "هَا",
+         "l": "ه",
+         "m": [
+          "Suffixpronomen, 3. Person feminin Singular"
+         ],
+         "g": "his, her, its; him, her, it",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "يُضِىٓءُ",
+         "l": "أَضاءَ",
+         "m": [
+          "Verb, IV. Stamm, Indikativ Imperfekt Aktiv, 3. Person maskulin Singular"
+         ],
+         "g": "to shine, give light",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "وَ",
+         "l": "و",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "and",
+         "s": "a"
+        },
+        {
+         "f": "لَوْ",
+         "l": "لَو",
+         "m": [
+          "Konjunktion, irreale Bedingung"
+         ],
+         "g": "if; وَلَوْ: even if",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "لَمْ",
+         "l": "لَم",
+         "m": [
+          "Verneinungspartikel"
+         ],
+         "g": "not (with jussive: past)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "تَمْسَسْ",
+         "l": "مَسَّ",
+         "m": [
+          "Verb, I. Stamm, Apokopat (Jussiv) Imperfekt Aktiv, 3. Person feminin Singular"
+         ],
+         "g": "to touch",
+         "s": "a",
+         "n": "Nach لَمْ steht der Apokopat; die Bedeutung ist Vergangenheit."
+        },
+        {
+         "f": "هُ",
+         "l": "ه",
+         "m": [
+          "Suffixpronomen, 3. Person maskulin Singular"
+         ],
+         "g": "his, her, its; him, her, it",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "نَارٌ",
+         "l": "نار",
+         "m": [
+          "Substantiv, Nominativ, Singular, feminin, indeterminiert"
+         ],
+         "g": "fire",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "نُّورٌ",
+         "l": "نُور",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin, indeterminiert"
+         ],
+         "g": "light",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "عَلَىٰ",
+         "l": "عَلَى",
+         "m": [
+          "Präposition, danach Genitiv"
+         ],
+         "g": "upon",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "نُورٍ",
+         "l": "نُور",
+         "m": [
+          "Substantiv, Genitiv, Singular, maskulin, indeterminiert"
+         ],
+         "g": "light",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "يَهْدِى",
+         "l": "هَدَى",
+         "m": [
+          "Verb, I. Stamm, Indikativ Imperfekt Aktiv, 3. Person maskulin Singular"
+         ],
+         "g": "to guide",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ٱللَّهُ",
+         "l": "اللَّه",
+         "m": [
+          "Eigenname, Nominativ"
+         ],
+         "g": "God",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "لِ",
+         "l": "ل",
+         "m": [
+          "Präposition, danach Genitiv"
+         ],
+         "g": "to, for",
+         "s": "a"
+        },
+        {
+         "f": "نُورِ",
+         "l": "نُور",
+         "m": [
+          "Substantiv, Genitiv, Singular, maskulin, status constructus"
+         ],
+         "g": "light",
+         "s": "a"
+        },
+        {
+         "f": "هِۦ",
+         "l": "ه",
+         "m": [
+          "Suffixpronomen, 3. Person maskulin Singular"
+         ],
+         "g": "his, her, its; him, her, it",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "مَن",
+         "l": "مَن",
+         "m": [
+          "Relativpronomen"
+         ],
+         "g": "whom, whoever",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "يَشَآءُ",
+         "l": "شاءَ",
+         "m": [
+          "Verb, I. Stamm, Indikativ Imperfekt Aktiv, 3. Person maskulin Singular"
+         ],
+         "g": "to will, wish",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "24,35 (5)",
+   "ue": [
+    "Gott aber prägt die Gleichnisse den Menschen,",
+    "Und Gott ist jedes Dings bewusst."
+   ],
+   "z": [
+    {
+     "nr": "",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "وَ",
+         "l": "و",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "and",
+         "s": "a"
+        },
+        {
+         "f": "يَضْرِبُ",
+         "l": "ضَرَبَ",
+         "m": [
+          "Verb, I. Stamm, Indikativ Imperfekt Aktiv, 3. Person maskulin Singular"
+         ],
+         "g": "to strike; ضَرَبَ مَثَلًا: to set forth a parable",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ٱللَّهُ",
+         "l": "اللَّه",
+         "m": [
+          "Eigenname, Nominativ"
+         ],
+         "g": "God",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ٱلْ",
+         "l": "ال",
+         "m": [
+          "bestimmter Artikel"
+         ],
+         "g": "the (article)",
+         "s": "a"
+        },
+        {
+         "f": "أَمْثَٰلَ",
+         "l": "مَثَل",
+         "m": [
+          "Substantiv, Akkusativ, Plural, maskulin, determiniert (Artikel)"
+         ],
+         "g": "likeness, similitude, parable",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "لِ",
+         "l": "ل",
+         "m": [
+          "Präposition, danach Genitiv"
+         ],
+         "g": "to, for",
+         "s": "a"
+        },
+        {
+         "f": "ل",
+         "l": "ال",
+         "m": [
+          "bestimmter Artikel"
+         ],
+         "g": "the (article)",
+         "s": "a"
+        },
+        {
+         "f": "نَّاسِ",
+         "l": "ناس",
+         "m": [
+          "Substantiv, Genitiv, Plural, maskulin, determiniert (Artikel)"
+         ],
+         "g": "people, mankind",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "وَ",
+         "l": "و",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "and",
+         "s": "a"
+        },
+        {
+         "f": "ٱللَّهُ",
+         "l": "اللَّه",
+         "m": [
+          "Eigenname, Nominativ"
+         ],
+         "g": "God",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "بِ",
+         "l": "ب",
+         "m": [
+          "Präposition, danach Genitiv"
+         ],
+         "g": "with, about; here with عَلِيم: of",
+         "s": "a"
+        },
+        {
+         "f": "كُلِّ",
+         "l": "كُلّ",
+         "m": [
+          "Substantiv, Genitiv, Singular, maskulin, status constructus"
+         ],
+         "g": "every, all",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "شَىْءٍ",
+         "l": "شَىْء",
+         "m": [
+          "Substantiv, Genitiv, Singular, maskulin, indeterminiert"
+         ],
+         "g": "thing",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "عَلِيمٌ",
+         "l": "عَلِيم",
+         "m": [
+          "Adjektiv, Nominativ, Singular, maskulin, indeterminiert"
+         ],
+         "g": "all-knowing",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

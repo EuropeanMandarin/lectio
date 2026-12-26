@@ -1,0 +1,2275 @@
+{
+ "id": "ovid-met-1-548",
+ "lang": "la",
+ "titel": "Daphnes Verwandlung",
+ "autor": "Ovid",
+ "werk": "Metamorphosen 1,548–567",
+ "datum": "um 8 n. Chr.",
+ "annotiert": true,
+ "vers": true,
+ "pointe": null,
+ "bild": null,
+ "quellen": [
+  {
+   "was": "Text",
+   "name": "Metamorphosen, hg. von Hugo Magnus (Gotha 1892), nach Perseus",
+   "u": "https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi0959/phi006/phi0959.phi006.perseus-lat2.xml",
+   "liz": "CC BY-SA 4.0"
+  },
+  {
+   "was": "Grundformen und Bestimmungen",
+   "name": "Ancient Greek and Latin Dependency Treebank 2.1, von uns an einzelnen Stellen berichtigt (am Wort vermerkt)",
+   "u": "https://github.com/PerseusDL/treebank_data",
+   "liz": "CC BY-SA 3.0 US"
+  }
+ ],
+ "sek": [
+  {
+   "ref": "1,548–552",
+   "z": [
+    {
+     "nr": "548",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "Vix",
+         "l": "vix",
+         "m": [
+          "Adverb"
+         ],
+         "g": "kaum",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "prece",
+         "l": "prex",
+         "m": [
+          "Substantiv, Ablativ, Singular, feminin"
+         ],
+         "g": "die Bitte, das Gebet",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "finita",
+         "l": "finio",
+         "m": [
+          "Partizip Perfekt, Passiv, Ablativ, Singular, feminin"
+         ],
+         "g": "beenden",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "torpor",
+         "l": "torpor",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "die Erstarrung",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "gravis",
+         "l": "gravis",
+         "m": [
+          "Adjektiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "schwer",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "occupat",
+         "l": "occupo",
+         "m": [
+          "3. Person Singular, Indikativ Präsens Aktiv"
+         ],
+         "g": "überfallen, in Besitz nehmen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ":",
+       "p": [
+        {
+         "f": "artus",
+         "l": "artus",
+         "m": [
+          "Substantiv, Akkusativ, Plural, maskulin"
+         ],
+         "g": "die Glieder",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "549",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "mollia",
+         "l": "mollis",
+         "m": [
+          "Adjektiv, Nominativ, Plural, neutrum"
+         ],
+         "g": "weich, zart",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "cinguntur",
+         "l": "cingo",
+         "m": [
+          "3. Person Plural, Indikativ Präsens Passiv"
+         ],
+         "g": "umgeben, umschließen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "tenui",
+         "l": "tenuis",
+         "m": [
+          "Adjektiv, Ablativ, Singular, maskulin"
+         ],
+         "g": "dünn",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "praecordia",
+         "l": "praecordia",
+         "m": [
+          "Substantiv, Nominativ, Plural, neutrum"
+         ],
+         "g": "die Brust",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ",",
+       "p": [
+        {
+         "f": "libro",
+         "l": "liber",
+         "m": [
+          "Substantiv, Ablativ, Singular, maskulin"
+         ],
+         "g": "der Bast, die Rinde",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "550",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "in",
+         "l": "in",
+         "m": [
+          "Präposition"
+         ],
+         "g": "in … hinein, zu",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "frondem",
+         "l": "frons",
+         "m": [
+          "Substantiv, Akkusativ, Singular, feminin"
+         ],
+         "g": "das Laub",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ", ",
+       "p": [
+        {
+         "f": "crines",
+         "l": "crinis",
+         "m": [
+          "Substantiv, Nominativ, Plural, maskulin"
+         ],
+         "g": "das Haar",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "in",
+         "l": "in",
+         "m": [
+          "Präposition"
+         ],
+         "g": "in … hinein, zu",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ramos",
+         "l": "ramus",
+         "m": [
+          "Substantiv, Akkusativ, Plural, maskulin"
+         ],
+         "g": "der Ast, der Zweig",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "bracchia",
+         "l": "brachium",
+         "m": [
+          "Substantiv, Nominativ, Plural, neutrum"
+         ],
+         "g": "der Arm",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ",",
+       "p": [
+        {
+         "f": "crescunt",
+         "l": "cresco",
+         "m": [
+          "3. Person Plural, Indikativ Präsens Aktiv"
+         ],
+         "g": "wachsen",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "551",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "pes",
+         "l": "pes",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "der Fuß",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "modo",
+         "l": "modo",
+         "m": [
+          "Adverb"
+         ],
+         "g": "eben noch, soeben",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "tam",
+         "l": "tam",
+         "m": [
+          "Adverb"
+         ],
+         "g": "so",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "velox",
+         "l": "velox",
+         "m": [
+          "Adjektiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "schnell",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "pigris",
+         "l": "piger",
+         "m": [
+          "Adjektiv, Ablativ, Plural, feminin"
+         ],
+         "g": "träge",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "radicibus",
+         "l": "radix",
+         "m": [
+          "Substantiv, Ablativ, Plural, feminin"
+         ],
+         "g": "die Wurzel",
+         "s": "a",
+         "n": "Der Form nach auch Dativ möglich."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ",",
+       "p": [
+        {
+         "f": "haeret",
+         "l": "haereo",
+         "m": [
+          "3. Person Singular, Indikativ Präsens Aktiv"
+         ],
+         "g": "festsitzen, haften",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "552",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ora",
+         "l": "os",
+         "m": [
+          "Substantiv, Akkusativ, Plural, neutrum"
+         ],
+         "g": "das Gesicht",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "cacumen",
+         "l": "cacumen",
+         "m": [
+          "Substantiv, Nominativ, Singular, neutrum"
+         ],
+         "g": "der Gipfel, die Spitze (des Baumes)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "; ",
+       "p": [
+        {
+         "f": "habet",
+         "l": "habeo",
+         "m": [
+          "3. Person Singular, Indikativ Präsens Aktiv"
+         ],
+         "g": "innehaben",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "remanet",
+         "l": "remaneo",
+         "m": [
+          "3. Person Singular, Indikativ Präsens Aktiv"
+         ],
+         "g": "bleiben, zurückbleiben",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "nitor",
+         "l": "nitor",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "der Glanz",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "unus",
+         "l": "unus",
+         "m": [
+          "Adjektiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "einzig, allein",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "in",
+         "l": "in",
+         "m": [
+          "Präposition"
+         ],
+         "g": "in, an",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ".",
+       "p": [
+        {
+         "f": "illa",
+         "l": "ille",
+         "m": [
+          "Pronomen, Ablativ, Singular, feminin"
+         ],
+         "g": "jene",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "1,553–556",
+   "z": [
+    {
+     "nr": "553",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "Hanc",
+         "l": "hic",
+         "m": [
+          "Pronomen, Akkusativ, Singular, feminin"
+         ],
+         "g": "diese",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "quoque",
+         "l": "quoque",
+         "m": [
+          "Adverb"
+         ],
+         "g": "auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "Phoebus",
+         "l": "Phoebus",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "Phöbus (Beiname Apollos)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ", ",
+       "p": [
+        {
+         "f": "amat",
+         "l": "amo",
+         "m": [
+          "3. Person Singular, Indikativ Präsens Aktiv"
+         ],
+         "g": "lieben",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "posita",
+         "l": "pono",
+         "m": [
+          "Partizip Perfekt, Passiv, Ablativ, Singular, feminin"
+         ],
+         "g": "legen",
+         "s": "a"
+        },
+        {
+         "f": "que",
+         "l": "que",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "in",
+         "l": "in",
+         "m": [
+          "Präposition"
+         ],
+         "g": "in, an",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "stipite",
+         "l": "stipes",
+         "m": [
+          "Substantiv, Ablativ, Singular, maskulin"
+         ],
+         "g": "der Stamm",
+         "s": "b",
+         "n": "stipes ist maskulin (Georges); die Baumbank nennt feminin."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "",
+       "p": [
+        {
+         "f": "dextra",
+         "l": "dextera",
+         "m": [
+          "Substantiv, Ablativ, Singular, feminin"
+         ],
+         "g": "die Rechte, die rechte Hand",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "554",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "sentit",
+         "l": "sentio",
+         "m": [
+          "3. Person Singular, Indikativ Präsens Aktiv"
+         ],
+         "g": "fühlen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "adhuc",
+         "l": "adhuc",
+         "m": [
+          "Adverb"
+         ],
+         "g": "noch immer",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "trepidare",
+         "l": "trepido",
+         "m": [
+          "Infinitiv Präsens, Aktiv"
+         ],
+         "g": "zittern, beben",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "novo",
+         "l": "novus",
+         "m": [
+          "Adjektiv, Ablativ, Singular, maskulin"
+         ],
+         "g": "neu",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "sub",
+         "l": "sub",
+         "m": [
+          "Präposition"
+         ],
+         "g": "unter",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "cortice",
+         "l": "cortex",
+         "m": [
+          "Substantiv, Ablativ, Singular, maskulin"
+         ],
+         "g": "die Rinde",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "",
+       "p": [
+        {
+         "f": "pectus",
+         "l": "pectus",
+         "m": [
+          "Substantiv, Akkusativ, Singular, neutrum"
+         ],
+         "g": "die Brust, das Herz",
+         "s": "b",
+         "n": "Subjekt des AcI (sentit … trepidare pectus), daher Akkusativ; die Baumbank nennt Nominativ."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "555",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "conplexus",
+         "l": "complector",
+         "m": [
+          "Partizip Perfekt, Deponens, Nominativ, Singular, maskulin"
+         ],
+         "g": "umschlingen, umfassen",
+         "s": "a"
+        },
+        {
+         "f": "que",
+         "l": "que",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "suis",
+         "l": "suus",
+         "m": [
+          "Possessivpronomen, Ablativ, Plural, maskulin"
+         ],
+         "g": "sein",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ", ",
+       "p": [
+        {
+         "f": "ramos",
+         "l": "ramus",
+         "m": [
+          "Substantiv, Akkusativ, Plural, maskulin"
+         ],
+         "g": "der Ast, der Zweig",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ut",
+         "l": "ut",
+         "m": [
+          "Adverb"
+         ],
+         "g": "wie",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ", ",
+       "p": [
+        {
+         "f": "membra",
+         "l": "membrum",
+         "m": [
+          "Substantiv, Akkusativ, Plural, neutrum"
+         ],
+         "g": "das Glied",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "",
+       "p": [
+        {
+         "f": "lacertis",
+         "l": "lacertus",
+         "m": [
+          "Substantiv, Ablativ, Plural, maskulin"
+         ],
+         "g": "der Arm, der Oberarm",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "556",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "oscula",
+         "l": "osculum",
+         "m": [
+          "Substantiv, Akkusativ, Plural, neutrum"
+         ],
+         "g": "der Kuss",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "dat",
+         "l": "do",
+         "m": [
+          "3. Person Singular, Indikativ Präsens Aktiv"
+         ],
+         "g": "geben",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ": ",
+       "p": [
+        {
+         "f": "ligno",
+         "l": "lignum",
+         "m": [
+          "Substantiv, Dativ, Singular, neutrum"
+         ],
+         "g": "das Holz",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "refugit",
+         "l": "refugio",
+         "m": [
+          "3. Person Singular, Indikativ Präsens Aktiv"
+         ],
+         "g": "zurückweichen, fliehen vor",
+         "s": "b",
+         "n": "Der Vers verlangt kurzes u (refŭgit), also Präsens; das Perfekt hieße refūgit. Die Baumbank nennt Perfekt."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "tamen",
+         "l": "tamen",
+         "m": [
+          "Adverb"
+         ],
+         "g": "dennoch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "oscula",
+         "l": "osculum",
+         "m": [
+          "Substantiv, Akkusativ, Plural, neutrum"
+         ],
+         "g": "der Kuss",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ".",
+       "p": [
+        {
+         "f": "lignum",
+         "l": "lignum",
+         "m": [
+          "Substantiv, Nominativ, Singular, neutrum"
+         ],
+         "g": "das Holz",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "1,557–565",
+   "z": [
+    {
+     "nr": "557",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "Cui",
+         "l": "qui",
+         "m": [
+          "Pronomen, Dativ, Singular, feminin"
+         ],
+         "g": "ihr (relativer Anschluss)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " “",
+       "p": [
+        {
+         "f": "deus",
+         "l": "deus",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "der Gott",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "at",
+         "l": "at",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "aber, doch wenigstens",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "quoniam",
+         "l": "quoniam",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "weil, da ja",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "coniunx",
+         "l": "coniunx",
+         "m": [
+          "Substantiv, Nominativ, Singular, feminin"
+         ],
+         "g": "die Gattin",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "mea",
+         "l": "meus",
+         "m": [
+          "Possessivpronomen, Nominativ, Singular, feminin"
+         ],
+         "g": "mein",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "non",
+         "l": "non",
+         "m": [
+          "Adverb"
+         ],
+         "g": "nicht",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "potes",
+         "l": "possum",
+         "m": [
+          "2. Person Singular, Indikativ Präsens Aktiv"
+         ],
+         "g": "können",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ",",
+       "p": [
+        {
+         "f": "esse",
+         "l": "sum",
+         "m": [
+          "Infinitiv Präsens, Aktiv"
+         ],
+         "g": "sein",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "558",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "arbor",
+         "l": "arbor",
+         "m": [
+          "Substantiv, Nominativ, Singular, feminin"
+         ],
+         "g": "der Baum",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "eris",
+         "l": "sum",
+         "m": [
+          "2. Person Singular, Indikativ Futur Aktiv"
+         ],
+         "g": "sein",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "” ",
+       "p": [
+        {
+         "f": "certe",
+         "l": "certe",
+         "m": [
+          "Adverb"
+         ],
+         "g": "gewiss, wenigstens",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " “",
+       "p": [
+        {
+         "f": "dixit",
+         "l": "dico",
+         "m": [
+          "3. Person Singular, Indikativ Perfekt Aktiv"
+         ],
+         "g": "sagen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ". ",
+       "p": [
+        {
+         "f": "mea",
+         "l": "meus",
+         "m": [
+          "Possessivpronomen, Nominativ, Singular, feminin"
+         ],
+         "g": "mein",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "Semper",
+         "l": "semper",
+         "m": [
+          "Adverb"
+         ],
+         "g": "immer",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "",
+       "p": [
+        {
+         "f": "habebunt",
+         "l": "habeo",
+         "m": [
+          "3. Person Plural, Indikativ Futur Aktiv"
+         ],
+         "g": "haben",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "559",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "te",
+         "l": "tu",
+         "m": [
+          "Pronomen, Akkusativ, Singular, feminin"
+         ],
+         "g": "du",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ", ",
+       "p": [
+        {
+         "f": "coma",
+         "l": "coma",
+         "m": [
+          "Substantiv, Nominativ, Singular, feminin"
+         ],
+         "g": "das Haar",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "te",
+         "l": "tu",
+         "m": [
+          "Pronomen, Akkusativ, Singular, feminin"
+         ],
+         "g": "du",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ", ",
+       "p": [
+        {
+         "f": "citharae",
+         "l": "cithara",
+         "m": [
+          "Substantiv, Nominativ, Plural, feminin"
+         ],
+         "g": "die Zither",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "te",
+         "l": "tu",
+         "m": [
+          "Pronomen, Akkusativ, Singular, feminin"
+         ],
+         "g": "du",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ", ",
+       "p": [
+        {
+         "f": "nostrae",
+         "l": "noster",
+         "m": [
+          "Possessivpronomen, Nominativ, Plural, feminin"
+         ],
+         "g": "unser (= mein)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ", ",
+       "p": [
+        {
+         "f": "laure",
+         "l": "laurus",
+         "m": [
+          "Substantiv, Vokativ, Singular, feminin"
+         ],
+         "g": "der Lorbeer",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ":",
+       "p": [
+        {
+         "f": "pharetrae",
+         "l": "pharetra",
+         "m": [
+          "Substantiv, Nominativ, Plural, feminin"
+         ],
+         "g": "der Köcher",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "560",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "tu",
+         "l": "tu",
+         "m": [
+          "Pronomen, Nominativ, Singular, feminin"
+         ],
+         "g": "du",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ducibus",
+         "l": "dux",
+         "m": [
+          "Substantiv, Dativ, Plural, maskulin"
+         ],
+         "g": "der Feldherr",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "Latiis",
+         "l": "Latius",
+         "m": [
+          "Adjektiv, Dativ, Plural, maskulin"
+         ],
+         "g": "latinisch, römisch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ", ",
+       "p": [
+        {
+         "f": "aderis",
+         "l": "assum",
+         "m": [
+          "2. Person Singular, Indikativ Futur Aktiv"
+         ],
+         "g": "zugegen sein, dabei sein",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "cum",
+         "l": "cum",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "wenn",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "laeta",
+         "l": "laetus",
+         "m": [
+          "Adjektiv, Nominativ, Singular, feminin"
+         ],
+         "g": "fröhlich",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "",
+       "p": [
+        {
+         "f": "triumphum",
+         "l": "triumphus",
+         "m": [
+          "Substantiv, Akkusativ, Singular, maskulin"
+         ],
+         "g": "der Triumph (Siegesruf und Siegeszug)",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "561",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "vox",
+         "l": "vox",
+         "m": [
+          "Substantiv, Nominativ, Singular, feminin"
+         ],
+         "g": "die Stimme",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "canet",
+         "l": "cano",
+         "m": [
+          "3. Person Singular, Indikativ Futur Aktiv"
+         ],
+         "g": "singen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "et",
+         "l": "et",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "visent",
+         "l": "viso",
+         "m": [
+          "3. Person Plural, Indikativ Futur Aktiv"
+         ],
+         "g": "genau ansehen, besuchen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "longas",
+         "l": "longus",
+         "m": [
+          "Adjektiv, Akkusativ, Plural, feminin"
+         ],
+         "g": "lang",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "Capitolia",
+         "l": "Capitolium",
+         "m": [
+          "Substantiv, Nominativ, Plural, neutrum"
+         ],
+         "g": "das Kapitol",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ":",
+       "p": [
+        {
+         "f": "pompas",
+         "l": "pompa",
+         "m": [
+          "Substantiv, Akkusativ, Plural, feminin"
+         ],
+         "g": "der feierliche Umzug",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "562",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "postibus",
+         "l": "postis",
+         "m": [
+          "Substantiv, Dativ, Plural, maskulin"
+         ],
+         "g": "der Türpfosten",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "Augustis",
+         "l": "Augustus",
+         "m": [
+          "Adjektiv, Dativ, Plural, maskulin"
+         ],
+         "g": "des Augustus, augustisch",
+         "s": "b",
+         "n": "Hier Adjektiv zu postibus; die Baumbank nennt ein Substantiv."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "eadem",
+         "l": "idem",
+         "m": [
+          "Pronomen, Nominativ, Singular, feminin"
+         ],
+         "g": "zugleich, ebenso (wörtlich: dieselbe)",
+         "s": "b",
+         "n": "Nominativ feminin von idem, bezogen auf laurus; die Baumbank nennt ein Adverb."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "fidissima",
+         "l": "fidus",
+         "m": [
+          "Adjektiv, Nominativ, Singular, feminin, Superlativ"
+         ],
+         "g": "treu",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "",
+       "p": [
+        {
+         "f": "custos",
+         "l": "custos",
+         "m": [
+          "Substantiv, Nominativ, Singular, feminin"
+         ],
+         "g": "die Wächterin",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "563",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ante",
+         "l": "ante",
+         "m": [
+          "Präposition"
+         ],
+         "g": "vor",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "fores",
+         "l": "foris",
+         "m": [
+          "Substantiv, Akkusativ, Plural, feminin"
+         ],
+         "g": "die Tür (meist Plural: Türflügel)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "stabis",
+         "l": "sto",
+         "m": [
+          "2. Person Singular, Indikativ Futur Aktiv"
+         ],
+         "g": "stehen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "mediam",
+         "l": "medius",
+         "m": [
+          "Adjektiv, Akkusativ, Singular, feminin"
+         ],
+         "g": "in der Mitte befindlich",
+         "s": "a"
+        },
+        {
+         "f": "que",
+         "l": "que",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "tuebere",
+         "l": "tueor",
+         "m": [
+          "2. Person Singular, Indikativ Futur Deponens"
+         ],
+         "g": "schützen, bewahren",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ",",
+       "p": [
+        {
+         "f": "quercum",
+         "l": "quercus",
+         "m": [
+          "Substantiv, Akkusativ, Singular, feminin"
+         ],
+         "g": "die Eiche; hier wohl der Kranz aus Eichenlaub",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "564",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ut",
+         "l": "ut",
+         "m": [
+          "Adverb"
+         ],
+         "g": "wie",
+         "s": "a"
+        },
+        {
+         "f": "que",
+         "l": "que",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "meum",
+         "l": "meus",
+         "m": [
+          "Possessivpronomen, Nominativ, Singular, neutrum"
+         ],
+         "g": "mein",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "intonsis",
+         "l": "intonsus",
+         "m": [
+          "Adjektiv, Ablativ, Plural, maskulin"
+         ],
+         "g": "ungeschoren",
+         "s": "b",
+         "n": "Adjektiv intonsus (Georges); die Baumbank leitet es als Partizip von intondeo ab."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "caput",
+         "l": "caput",
+         "m": [
+          "Substantiv, Nominativ, Singular, neutrum"
+         ],
+         "g": "der Kopf, das Haupt",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "est",
+         "l": "sum",
+         "m": [
+          "3. Person Singular, Indikativ Präsens Aktiv"
+         ],
+         "g": "sein",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "iuvenale",
+         "l": "iuvenalis",
+         "m": [
+          "Adjektiv, Nominativ, Singular, neutrum"
+         ],
+         "g": "jugendlich",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ",",
+       "p": [
+        {
+         "f": "capillis",
+         "l": "capillus",
+         "m": [
+          "Substantiv, Ablativ, Plural, maskulin"
+         ],
+         "g": "das Haar",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "565",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "tu",
+         "l": "tu",
+         "m": [
+          "Pronomen, Nominativ, Singular, feminin"
+         ],
+         "g": "du",
+         "s": "b",
+         "n": "Angeredet ist der Lorbeer (laurus, feminin); die Baumbank nennt maskulin."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "quoque",
+         "l": "quoque",
+         "m": [
+          "Adverb"
+         ],
+         "g": "auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "perpetuos",
+         "l": "perpetuus",
+         "m": [
+          "Adjektiv, Akkusativ, Plural, maskulin"
+         ],
+         "g": "beständig, immerwährend",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "semper",
+         "l": "semper",
+         "m": [
+          "Adverb"
+         ],
+         "g": "immer",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "gere",
+         "l": "gero",
+         "m": [
+          "2. Person Singular, Imperativ Präsens Aktiv"
+         ],
+         "g": "tragen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "frondis",
+         "l": "frons",
+         "m": [
+          "Substantiv, Genitiv, Singular, feminin"
+         ],
+         "g": "das Laub",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ".”",
+       "p": [
+        {
+         "f": "honores",
+         "l": "honor",
+         "m": [
+          "Substantiv, Akkusativ, Plural, maskulin"
+         ],
+         "g": "die Zierde, der Schmuck",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "1,566–567",
+   "z": [
+    {
+     "nr": "566",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "Finierat",
+         "l": "finio",
+         "m": [
+          "3. Person Singular, Indikativ Plusquamperfekt Aktiv"
+         ],
+         "g": "enden, aufhören",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ": ",
+       "p": [
+        {
+         "f": "Paean",
+         "l": "Paean",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "Päan (Beiname Apollos)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "factis",
+         "l": "facio",
+         "m": [
+          "Partizip Perfekt, Passiv, Ablativ, Plural, maskulin"
+         ],
+         "g": "machen, hervorbringen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "modo",
+         "l": "modo",
+         "m": [
+          "Adverb"
+         ],
+         "g": "eben noch, soeben",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "laurea",
+         "l": "laurea",
+         "m": [
+          "Substantiv, Nominativ, Singular, feminin"
+         ],
+         "g": "der Lorbeerbaum",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "",
+       "p": [
+        {
+         "f": "ramis",
+         "l": "ramus",
+         "m": [
+          "Substantiv, Ablativ, Plural, maskulin"
+         ],
+         "g": "der Ast, der Zweig",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "nr": "567",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "adnuit",
+         "l": "annuo",
+         "m": [
+          "3. Person Singular, Indikativ Perfekt Aktiv"
+         ],
+         "g": "zunicken",
+         "s": "a",
+         "n": "Der Form nach auch Präsens möglich."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ut",
+         "l": "ut",
+         "m": [
+          "Adverb"
+         ],
+         "g": "wie",
+         "s": "b",
+         "n": "Vergleichendes ut (wie), von der Baumbank in V. 555 und 564 als Adverb, hier aber als Konjunktion geführt."
+        },
+        {
+         "f": "que",
+         "l": "que",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "caput",
+         "l": "caput",
+         "m": [
+          "Substantiv, Akkusativ, Singular, neutrum"
+         ],
+         "g": "der Kopf, das Haupt",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "visa",
+         "l": "video",
+         "m": [
+          "Partizip Perfekt, Passiv, Nominativ, Singular, feminin"
+         ],
+         "g": "scheinen (im Passiv)",
+         "s": "a",
+         "n": "visa est gehört zusammen: 3. Person Singular, Indikativ Perfekt Passiv."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "est",
+         "l": "sum",
+         "m": [
+          "3. Person Singular, Indikativ Präsens Aktiv"
+         ],
+         "g": "sein",
+         "s": "a",
+         "n": "visa est gehört zusammen: 3. Person Singular, Indikativ Perfekt Passiv."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "agitasse",
+         "l": "agito",
+         "m": [
+          "Infinitiv Perfekt, Aktiv"
+         ],
+         "g": "bewegen, schütteln",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ".",
+       "p": [
+        {
+         "f": "cacumen",
+         "l": "cacumen",
+         "m": [
+          "Substantiv, Akkusativ, Singular, neutrum"
+         ],
+         "g": "der Gipfel, die Spitze (des Baumes)",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

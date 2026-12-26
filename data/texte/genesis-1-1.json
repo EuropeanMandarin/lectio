@@ -1,0 +1,1074 @@
+{
+ "id": "genesis-1-1",
+ "lang": "he",
+ "titel": "Der erste Tag",
+ "autor": "Hebräische Bibel",
+ "werk": "Genesis 1,1–5",
+ "datum": null,
+ "annotiert": true,
+ "vers": false,
+ "pointe": null,
+ "bild": null,
+ "quellen": [
+  {
+   "was": "Text",
+   "name": "Westminster Leningrad Codex, nach Open Scriptures",
+   "u": "https://github.com/openscriptures/morphhb/blob/master/wlc/Gen.xml",
+   "liz": "gemeinfrei"
+  },
+  {
+   "was": "Grundformen und Bestimmungen",
+   "name": "Open Scriptures Hebrew Bible",
+   "u": "https://github.com/openscriptures/morphhb",
+   "liz": "CC BY 4.0"
+  }
+ ],
+ "sek": [
+  {
+   "ref": "1,1",
+   "z": [
+    {
+     "nr": "1",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "בְּ",
+         "l": "בְּ",
+         "m": [
+          "Präposition"
+         ],
+         "g": "in, an",
+         "s": "a"
+        },
+        {
+         "f": "רֵאשִׁ֖ית",
+         "l": "רֵאשִׁית",
+         "m": [
+          "Substantiv, feminin, Singular, status absolutus"
+         ],
+         "g": "der Anfang",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "בָּרָ֣א",
+         "l": "ברא",
+         "m": [
+          "Qal, Perfekt (qatal), 3. Person maskulin Singular"
+         ],
+         "g": "schaffen (nur von Gott gesagt)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "אֱלֹהִ֑ים",
+         "l": "אֱלֹהִים",
+         "m": [
+          "Substantiv, maskulin, Plural, status absolutus"
+         ],
+         "g": "Gott (der Form nach Plural)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "אֵ֥ת",
+         "l": "אֵת",
+         "m": [
+          "Partikel: Zeichen des bestimmten Akkusativs"
+         ],
+         "g": "zeigt das bestimmte Akkusativobjekt an (unübersetzt)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "הַ",
+         "l": "הַ",
+         "m": [
+          "bestimmter Artikel"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        },
+        {
+         "f": "שָּׁמַ֖יִם",
+         "l": "שָׁמַיִם",
+         "m": [
+          "Substantiv, maskulin, Plural, status absolutus"
+         ],
+         "g": "der Himmel",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "וְ",
+         "l": "וְ",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        },
+        {
+         "f": "אֵ֥ת",
+         "l": "אֵת",
+         "m": [
+          "Partikel: Zeichen des bestimmten Akkusativs"
+         ],
+         "g": "zeigt das bestimmte Akkusativobjekt an (unübersetzt)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "׃ ",
+       "p": [
+        {
+         "f": "הָ",
+         "l": "הַ",
+         "m": [
+          "bestimmter Artikel"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        },
+        {
+         "f": "אָֽרֶץ",
+         "l": "אֶרֶץ",
+         "m": [
+          "Substantiv, maskulin oder feminin, Singular, status absolutus"
+         ],
+         "g": "die Erde",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "1,2",
+   "z": [
+    {
+     "nr": "2",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "וְ",
+         "l": "וְ",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        },
+        {
+         "f": "הָ",
+         "l": "הַ",
+         "m": [
+          "bestimmter Artikel"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        },
+        {
+         "f": "אָ֗רֶץ",
+         "l": "אֶרֶץ",
+         "m": [
+          "Substantiv, maskulin oder feminin, Singular, status absolutus"
+         ],
+         "g": "die Erde",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "הָיְתָ֥ה",
+         "l": "היה",
+         "m": [
+          "Qal, Perfekt (qatal), 3. Person feminin Singular"
+         ],
+         "g": "sein, werden",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "תֹ֨הוּ֙",
+         "l": "תֹּהוּ",
+         "m": [
+          "Substantiv, maskulin, Singular, status absolutus"
+         ],
+         "g": "etwas Wüstes, Einöde",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "וָ",
+         "l": "וְ",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        },
+        {
+         "f": "בֹ֔הוּ",
+         "l": "בֹּהוּ",
+         "m": [
+          "Substantiv, maskulin, Singular, status absolutus"
+         ],
+         "g": "die Leere",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "וְ",
+         "l": "וְ",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        },
+        {
+         "f": "חֹ֖שֶׁךְ",
+         "l": "חֹשֶׁךְ",
+         "m": [
+          "Substantiv, maskulin, Singular, status absolutus"
+         ],
+         "g": "die Finsternis",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "־",
+       "p": [
+        {
+         "f": "עַל",
+         "l": "עַל",
+         "m": [
+          "Präposition"
+         ],
+         "g": "auf, über",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "פְּנֵ֣י",
+         "l": "פָּנִים",
+         "m": [
+          "Substantiv, maskulin oder feminin, Plural, status constructus"
+         ],
+         "g": "das Gesicht; hier: die Oberfläche",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "תְה֑וֹם",
+         "l": "תְּהוֹם",
+         "m": [
+          "Substantiv, maskulin oder feminin, Singular, status absolutus"
+         ],
+         "g": "das Urwasser, das Chaos",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "וְ",
+         "l": "וְ",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        },
+        {
+         "f": "ר֣וּחַ",
+         "l": "רוּחַ",
+         "m": [
+          "Substantiv, maskulin oder feminin, Singular, status constructus"
+         ],
+         "g": "der Geist; auch: Hauch, Wind",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "אֱלֹהִ֔ים",
+         "l": "אֱלֹהִים",
+         "m": [
+          "Substantiv, maskulin, Plural, status absolutus"
+         ],
+         "g": "Gott (der Form nach Plural)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "מְרַחֶ֖פֶת",
+         "l": "רחף",
+         "m": [
+          "Piel, Partizip aktiv, feminin, Singular, status absolutus"
+         ],
+         "g": "schweben (Piel)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "־",
+       "p": [
+        {
+         "f": "עַל",
+         "l": "עַל",
+         "m": [
+          "Präposition"
+         ],
+         "g": "auf, über",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "פְּנֵ֥י",
+         "l": "פָּנִים",
+         "m": [
+          "Substantiv, maskulin oder feminin, Plural, status constructus"
+         ],
+         "g": "das Gesicht; hier: die Oberfläche",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "׃ ",
+       "p": [
+        {
+         "f": "הַ",
+         "l": "הַ",
+         "m": [
+          "bestimmter Artikel"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        },
+        {
+         "f": "מָּֽיִם",
+         "l": "מַיִם",
+         "m": [
+          "Substantiv, maskulin, Plural, status absolutus"
+         ],
+         "g": "das Wasser",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "1,3",
+   "z": [
+    {
+     "nr": "3",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "וַ",
+         "l": "וְ",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        },
+        {
+         "f": "יֹּ֥אמֶר",
+         "l": "אמר",
+         "m": [
+          "Qal, Imperfekt consecutivum (wajjiqtol), 3. Person maskulin Singular"
+         ],
+         "g": "sprechen, sagen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "אֱלֹהִ֖ים",
+         "l": "אֱלֹהִים",
+         "m": [
+          "Substantiv, maskulin, Plural, status absolutus"
+         ],
+         "g": "Gott (der Form nach Plural)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "יְהִ֣י",
+         "l": "היה",
+         "m": [
+          "Qal, Jussiv, 3. Person maskulin Singular"
+         ],
+         "g": "sein, werden",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "א֑וֹר",
+         "l": "אוֹר",
+         "m": [
+          "Substantiv, maskulin oder feminin, Singular, status absolutus"
+         ],
+         "g": "das Licht",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "־",
+       "p": [
+        {
+         "f": "וַֽ",
+         "l": "וְ",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        },
+        {
+         "f": "יְהִי",
+         "l": "היה",
+         "m": [
+          "Qal, Imperfekt consecutivum (wajjiqtol), 3. Person maskulin Singular"
+         ],
+         "g": "sein, werden",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "׃ ",
+       "p": [
+        {
+         "f": "אֽוֹר",
+         "l": "אוֹר",
+         "m": [
+          "Substantiv, maskulin oder feminin, Singular, status absolutus"
+         ],
+         "g": "das Licht",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "1,4",
+   "z": [
+    {
+     "nr": "4",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "וַ",
+         "l": "וְ",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        },
+        {
+         "f": "יַּ֧רְא",
+         "l": "ראה",
+         "m": [
+          "Qal, Imperfekt consecutivum (wajjiqtol), 3. Person maskulin Singular"
+         ],
+         "g": "sehen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "אֱלֹהִ֛ים",
+         "l": "אֱלֹהִים",
+         "m": [
+          "Substantiv, maskulin, Plural, status absolutus"
+         ],
+         "g": "Gott (der Form nach Plural)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "־",
+       "p": [
+        {
+         "f": "אֶת",
+         "l": "אֵת",
+         "m": [
+          "Partikel: Zeichen des bestimmten Akkusativs"
+         ],
+         "g": "zeigt das bestimmte Akkusativobjekt an (unübersetzt)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "הָ",
+         "l": "הַ",
+         "m": [
+          "bestimmter Artikel"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        },
+        {
+         "f": "א֖וֹר",
+         "l": "אוֹר",
+         "m": [
+          "Substantiv, maskulin oder feminin, Singular, status absolutus"
+         ],
+         "g": "das Licht",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "־",
+       "p": [
+        {
+         "f": "כִּי",
+         "l": "כִּי",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "dass",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ט֑וֹב",
+         "l": "טוֹב",
+         "m": [
+          "Adjektiv, maskulin, Singular, status absolutus"
+         ],
+         "g": "gut",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "וַ",
+         "l": "וְ",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        },
+        {
+         "f": "יַּבְדֵּ֣ל",
+         "l": "בדל",
+         "m": [
+          "Hifil, Imperfekt consecutivum (wajjiqtol), 3. Person maskulin Singular"
+         ],
+         "g": "trennen, scheiden (Hifil)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "אֱלֹהִ֔ים",
+         "l": "אֱלֹהִים",
+         "m": [
+          "Substantiv, maskulin, Plural, status absolutus"
+         ],
+         "g": "Gott (der Form nach Plural)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "בֵּ֥ין",
+         "l": "בֵּין",
+         "m": [
+          "Präposition"
+         ],
+         "g": "zwischen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "הָ",
+         "l": "הַ",
+         "m": [
+          "bestimmter Artikel"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        },
+        {
+         "f": "א֖וֹר",
+         "l": "אוֹר",
+         "m": [
+          "Substantiv, maskulin oder feminin, Singular, status absolutus"
+         ],
+         "g": "das Licht",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "וּ",
+         "l": "וְ",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        },
+        {
+         "f": "בֵ֥ין",
+         "l": "בֵּין",
+         "m": [
+          "Präposition"
+         ],
+         "g": "zwischen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "׃ ",
+       "p": [
+        {
+         "f": "הַ",
+         "l": "הַ",
+         "m": [
+          "bestimmter Artikel"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        },
+        {
+         "f": "חֹֽשֶׁךְ",
+         "l": "חֹשֶׁךְ",
+         "m": [
+          "Substantiv, maskulin, Singular, status absolutus"
+         ],
+         "g": "die Finsternis",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "1,5",
+   "z": [
+    {
+     "nr": "5",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "וַ",
+         "l": "וְ",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        },
+        {
+         "f": "יִּקְרָ֨א",
+         "l": "קרא",
+         "m": [
+          "Qal, Imperfekt consecutivum (wajjiqtol), 3. Person maskulin Singular"
+         ],
+         "g": "rufen; mit לְ: nennen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ׀ ",
+       "p": [
+        {
+         "f": "אֱלֹהִ֤ים",
+         "l": "אֱלֹהִים",
+         "m": [
+          "Substantiv, maskulin, Plural, status absolutus"
+         ],
+         "g": "Gott (der Form nach Plural)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "לָ",
+         "l": "לְ",
+         "m": [
+          "Präposition mit verschmolzenem Artikel"
+         ],
+         "g": "zu, für (hier Dativ)",
+         "s": "a"
+        },
+        {
+         "f": "אוֹר֙",
+         "l": "אוֹר",
+         "m": [
+          "Substantiv, maskulin oder feminin, Singular, status absolutus"
+         ],
+         "g": "das Licht",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "י֔וֹם",
+         "l": "יוֹם",
+         "m": [
+          "Substantiv, maskulin, Singular, status absolutus"
+         ],
+         "g": "der Tag",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "וְ",
+         "l": "וְ",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        },
+        {
+         "f": "לַ",
+         "l": "לְ",
+         "m": [
+          "Präposition mit verschmolzenem Artikel"
+         ],
+         "g": "zu, für (hier Dativ)",
+         "s": "a"
+        },
+        {
+         "f": "חֹ֖שֶׁךְ",
+         "l": "חֹשֶׁךְ",
+         "m": [
+          "Substantiv, maskulin, Singular, status absolutus"
+         ],
+         "g": "die Finsternis",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "קָ֣רָא",
+         "l": "קרא",
+         "m": [
+          "Qal, Perfekt (qatal), 3. Person maskulin Singular"
+         ],
+         "g": "rufen; mit לְ: nennen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "לָ֑יְלָה",
+         "l": "לַיְלָה",
+         "m": [
+          "Substantiv, maskulin, Singular, status absolutus"
+         ],
+         "g": "die Nacht",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "־",
+       "p": [
+        {
+         "f": "וַֽ",
+         "l": "וְ",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        },
+        {
+         "f": "יְהִי",
+         "l": "היה",
+         "m": [
+          "Qal, Imperfekt consecutivum (wajjiqtol), 3. Person maskulin Singular"
+         ],
+         "g": "sein, werden",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "עֶ֥רֶב",
+         "l": "עֶרֶב",
+         "m": [
+          "Substantiv, maskulin, Singular, status absolutus"
+         ],
+         "g": "der Abend",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "־",
+       "p": [
+        {
+         "f": "וַֽ",
+         "l": "וְ",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und",
+         "s": "a"
+        },
+        {
+         "f": "יְהִי",
+         "l": "היה",
+         "m": [
+          "Qal, Imperfekt consecutivum (wajjiqtol), 3. Person maskulin Singular"
+         ],
+         "g": "sein, werden",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "בֹ֖קֶר",
+         "l": "בֹּקֶר",
+         "m": [
+          "Substantiv, maskulin, Singular, status absolutus"
+         ],
+         "g": "der Morgen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "י֥וֹם",
+         "l": "יוֹם",
+         "m": [
+          "Substantiv, maskulin, Singular, status absolutus"
+         ],
+         "g": "der Tag",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "׃ ",
+       "p": [
+        {
+         "f": "אֶחָֽד",
+         "l": "אֶחָד",
+         "m": [
+          "Zahlwort, maskulin, Singular, status absolutus"
+         ],
+         "g": "eins; hier: der erste",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

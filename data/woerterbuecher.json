@@ -1,0 +1,5 @@
+{
+ "georges": {"name": "Georges", "voll": "Karl Ernst Georges, Ausführliches lateinisch-deutsches Handwörterbuch, 8. Aufl. (1913–1918)", "u": "http://www.zeno.org/georges-1913", "liz": "gemeinfrei (Angabe von Zeno.org)", "hinweis": "Digitale Fassung von Dritten; einzelne Übertragungsfehler sind möglich."},
+ "ls": {"name": "Lewis & Short (englisch)", "voll": "Lewis & Short, A Latin Dictionary (1879), Perseus Digital Library", "u": "https://github.com/PerseusDL/lexica", "liz": "CC BY-SA 4.0", "hinweis": "Artikel sind gekürzt."},
+ "gb": {"name": "Gesenius-Buhl", "voll": "Gesenius, Hebräisches und aramäisches Handwörterbuch, bearb. von F. Buhl (1915); Abschrift: Real Bible Translation Project, realbible.tech", "u": "https://github.com/matt1260/rbt-hebrew-lexicons", "liz": "CC BY 4.0", "hinweis": "Die Abschrift stammt von einer KI. In unserer Stichprobe war der deutsche Text richtig, einzelne hebräische Vokale waren falsch. Maßgeblich ist die verlinkte Druckseite."}
+}

@@ -1,0 +1,170 @@
+// Lectio – ohne Fremdbibliotheken. Texte, Wörterbücher und Lernstand sind getrennt (siehe README).
+const $ = (s, e = document) => e.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const TAG = 864e5, ABSTAND = [0, 1, 3, 7, 16, 35], WOCHE = 15;
+const app = $('#app');
+const cache = {};
+const hole = p => cache[p] ??= fetch('data/' + p).then(r => { if (!r.ok) throw Error(p); return r.json(); }).catch(e => { delete cache[p]; throw e; });
+
+// ---------- Lernstand (nur auf diesem Gerät) ----------
+const LEER = () => ({ v: 1, w: {}, ue: {}, woche: {}, hilfe: {} });
+let st = LEER();
+try { const x = JSON.parse(localStorage.getItem('lectio')); if (x?.v === 1) st = { ...LEER(), ...x }; } catch { }
+function sichern() { try { localStorage.setItem('lectio', JSON.stringify(st)); return true; } catch { melde('Der Lernstand konnte nicht gespeichert werden.'); return false; } }
+let mt; function melde(t) { $('#meldung')?.remove(); const d = document.createElement('div'); d.id = 'meldung'; d.role = 'status'; d.textContent = t; document.body.append(d); clearTimeout(mt); mt = setTimeout(() => d.remove(), 4000); }
+
+function merke(lang, l, stufe, bed) {
+  const k = lang + ':' + l, heute = new Date().toDateString();
+  const e = st.w[k] ??= { n: 0, schwer: 0, fach: 0, faellig: 0, ts: 0, tag: '', stufe: 0, bed: [] };
+  if (e.tag !== heute) { e.tag = heute; e.stufe = 0; e.n++; }
+  if (stufe > e.stufe) { e.schwer += stufe - e.stufe; e.stufe = stufe; }
+  if (stufe === 3) { if (!e.bed.includes(bed)) e.bed = [...e.bed, bed].slice(-3); if (e.fach > 0) { e.fach = 0; e.faellig = 0; } }
+  e.aus = false; e.ts = Date.now(); sichern();
+}
+const aktiv = lang => Object.entries(st.w).filter(([k, e]) => k.startsWith(lang + ':') && !e.aus && e.bed.length);
+function wochenliste(lang) {
+  let w = st.woche[lang];
+  if (!w || Date.now() - w.s > 7 * TAG) w = st.woche[lang] = { s: Date.now(), k: [] };
+  w.k = w.k.filter(k => st.w[k] && !st.w[k].aus);
+  for (const [k] of aktiv(lang).sort((a, b) => b[1].schwer - a[1].schwer || b[1].ts - a[1].ts)) { if (w.k.length >= WOCHE) break; if (!w.k.includes(k)) w.k.push(k); }
+  sichern(); return w;
+}
+
+// ---------- Texte ----------
+async function vTexte() {
+  const [ts, sp] = await Promise.all([hole('texte.json'), hole('sprachen.json')]);
+  return () => {
+    app.innerHTML = `<h1>Texte</h1><p class="leise">Zwei Proben zum Erproben der App.</p><ul class="texte">` + ts.map(t =>
+      `<li><a href="#/lesen/${esc(t.id)}"><b>${esc(t.titel)}</b><span class="probe" lang="${t.lang}" dir="${sp[t.lang].dir}">${esc(t.probe)}</span><span class="leise">${esc(sp[t.lang].name)} · ${esc(t.zeile)}</span></a></li>`).join('') + '</ul>';
+  };
+}
+
+const hilfeAn = (sp, lang, h) => st.hilfe[lang + '.' + h.id] ?? h.an;
+function zeig(sp, lang, s) { for (const h of sp.hilfen) if (!hilfeAn(sp, lang, h)) s = s.replace(new RegExp(h.weg, 'g'), ''); return s; }
+const HEB = /([\u0590-\u05FF\uFB1D-\uFB4F]+(?:[ \u05BE]+[\u0590-\u05FF\uFB1D-\uFB4F]+)*)/g;
+const mitHeb = s => esc(s).replace(HEB, '<span class="he" lang="he" dir="rtl">$1</span>');
+
+async function vLesen(id) {
+  const ts = await hole('texte.json'); if (!ts.some(t => t.id === id)) return vFehlt;
+  const t = await hole(`texte/${id}.json`); const [sps, wb] = await Promise.all([hole('sprachen.json'), hole('woerterbuecher.json')]);
+  const sp = sps[t.lang], lex = await hole(sp.lexikon);
+  const auf = {}; let wahl = null, ti = 0;   // auf[Wort.Teil] = aufgedeckte Stufe
+  const wort = k => { const [s, z, w] = k.split('.').map(Number); return t.sek[s].z[z].w[w]; };
+  return () => {
+    app.innerHTML = `<h1>${esc(t.titel)}</h1><p class="leise">${esc([t.autor, t.werk, t.datum].filter(Boolean).join(' · '))}</p>
+<div class="reihe" id="hilfen">${sp.hilfen.map(h => `<label class="klein"><input type="checkbox" data-h="${h.id}" ${hilfeAn(sp, t.lang, h) ? 'checked' : ''}> ${esc(h.name)}</label>`).join('')}</div>
+<div class="lesen"><div id="text"></div><aside aria-label="Worthilfe" aria-live="polite"></aside></div>
+<h2>Quellen</h2><ul class="klein">${t.quellen.map(q => `<li>${esc(q.was)}: <a href="${esc(q.u)}" target="_blank" rel="noopener">${esc(q.name)}</a> (${esc(q.liz)})</li>`).join('')}</ul>`;
+    const text = $('#text'), seite = $('aside');
+    const malText = () => {
+      text.innerHTML = t.sek.map((s, si) => `<section class="abschnitt"><div lang="${t.lang}" dir="${sp.dir}">` + s.z.map((z, zi) =>
+        `<div class="vers${t.vers ? " dicht" : ""}"><span class="nr" dir="ltr">${t.vers && z.nr % 5 && zi ? '' : esc(z.nr)}</span><span>` + z.w.map((w, wi) =>
+          `${esc(w.v)}<button class="w" data-w="${si}.${zi}.${wi}">${esc(zeig(sp, t.lang, w.p.map(p => p.f).join('')))}</button>${esc(w.n)}`).join('') + '</span></div>').join('') +
+        `</div><label for="ue${si}">Ihre Übersetzung zu ${esc(s.ref)}</label><textarea id="ue${si}" data-ue="${si}" lang="de">${esc(st.ue[id + '#' + s.ref]?.t)}</textarea></section>`).join('');
+      markiere();
+    };
+    const markiere = () => { for (const b of text.querySelectorAll('.w')) { const k = b.dataset.w; b.classList.toggle('auf', wort(k).p.some((_, i) => auf[k + '.' + i])); b.classList.toggle('an', k === wahl); } };
+    const malSeite = () => {
+      $('.lesen').classList.toggle('offen', !!wahl);
+      if (!wahl) { seite.innerHTML = '<p class="leise">Tippen Sie ein Wort an. Die Hilfe kommt in drei Schritten: Grundform, Bestimmung, Bedeutung.</p>'; return; }
+      const w = wort(wahl), p = w.p[ti], s = auf[wahl + '.' + ti] || 0, e = lex[p.l];
+      let h = `<button class="zu" aria-label="Worthilfe schließen">✕</button><p class="form" lang="${t.lang}" dir="${sp.dir}">${esc(zeig(sp, t.lang, w.p.map(x => x.f).join('')))}</p>`;
+      if (w.p.length > 1) h += `<div class="teile" dir="${sp.dir}" role="group" aria-label="Bestandteile">${w.p.map((x, i) => `<button data-teil="${i}" aria-pressed="${i === ti}" lang="${t.lang}">${esc(zeig(sp, t.lang, x.f))}</button>`).join('')}</div>`;
+      h += '<dl>';
+      if (s >= 1) h += `<dt>Grundform</dt><dd class="gross" lang="${t.lang}"><bdi>${esc(e.h)}</bdi></dd>`;
+      if (s >= 2) h += `<dt>Bestimmung</dt><dd>${p.m.map(esc).join('<br>')}</dd>`;
+      if (s >= 3) h += `<dt>Bedeutung hier</dt><dd class="gross">${esc(p.g)}</dd>`;
+      h += '</dl>';
+      if (s >= 2 && p.n) h += `<p class="vermerk">${p.s === 'b' ? 'Von uns berichtigt: ' : ''}${esc(p.n)}</p>`;
+      if (s < 3) h += `<button class="knopf voll" data-mehr>${['Grundform zeigen', 'Bestimmung zeigen', 'Bedeutung zeigen'][s]}</button>`;
+      else {
+        h += `<p class="leise klein">Kurzbedeutung einmalig von KI erstellt, ${esc(sp.geprueft)}.</p>`;
+        h += e.d.map(d => d.t ? `<details><summary>${esc(wb[d.q].name)}</summary><p class="artikel">${mitHeb(d.t)}</p><p class="klein"><a href="${esc(d.u)}" target="_blank" rel="noopener">${d.seite ? 'Druckseite ' + esc(d.seite) : d.k ? 'Ganzer Artikel' : 'Artikel im Netz'}</a></p></details>`
+          : `<details open><summary>${esc(wb[d.q].name)}</summary><p class="klein"><a href="${esc(d.u)}" target="_blank" rel="noopener">Artikel im Netz</a></p></details>`).join('');
+      }
+      seite.innerHTML = h; seite.scrollTop = 0;
+    };
+    $('#hilfen').onchange = e => { st.hilfe[t.lang + '.' + e.target.dataset.h] = e.target.checked; sichern(); malText(); malSeite(); };
+    text.onclick = e => {
+      const b = e.target.closest('.w'); if (!b) return;
+      wahl = b.dataset.w; ti = Math.max(0, wort(wahl).p.findIndex((_, i) => !auf[wahl + '.' + i]));
+      if (wort(wahl).p.length > 1 && t.lang === 'la') ti = 0;
+      markiere(); malSeite();
+      if (matchMedia('(max-width:800px)').matches) { const r = b.getBoundingClientRect(), g = innerHeight - seite.offsetHeight - 20; if (r.bottom > g) scrollBy({ top: r.bottom - g + 30, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+    };
+    text.oninput = e => { const i = e.target.dataset.ue; if (i === undefined) return; st.ue[id + '#' + t.sek[i].ref] = { t: e.target.value, ts: Date.now() }; sichern(); };
+    seite.onclick = e => {
+      if (e.target.closest('.zu')) { const k = wahl; wahl = null; markiere(); malSeite(); $(`[data-w="${k}"]`)?.focus(); return; }
+      const b = e.target.closest('[data-teil]'); if (b) { ti = +b.dataset.teil; malSeite(); $(`[data-teil="${ti}"]`, seite).focus(); return; }
+      if (e.target.closest('[data-mehr]')) { const k = wahl + '.' + ti, p = wort(wahl).p[ti]; auf[k] = (auf[k] || 0) + 1; merke(t.lang, p.l, auf[k], p.g); markiere(); malSeite(); $('[data-mehr],summary', seite)?.focus({ preventScroll: true }); }
+    };
+    malText(); malSeite();
+  };
+}
+
+// ---------- Vokabeln ----------
+async function vVokabeln(lang) {
+  const sps = await hole('sprachen.json'); const langs = Object.keys(sps);
+  lang = langs.includes(lang) ? lang : langs.find(l => aktiv(l).length) || langs[0];
+  const sp = sps[lang], lex = await hole(sp.lexikon);
+  const kopf = k => lex[k.slice(lang.length + 1)]?.h || k.slice(lang.length + 1);
+  return function mal() {
+    const w = wochenliste(lang), alle = aktiv(lang), dran = w.k.filter(k => st.w[k].bed.length && st.w[k].faellig <= Date.now());
+    app.innerHTML = `<h1>Vokabeln</h1><div class="reihe">${langs.map(l => `<a class="klein" href="#/vokabeln/${l}" ${l === lang ? 'aria-current="page"' : ''}>${esc(sps[l].name)}</a>`).join('')}</div>` +
+      (alle.length ? `<h2>Diese Woche</h2><p class="leise">Die Wörter, bei denen Sie am meisten Hilfe brauchten. Neue Auswahl ab ${new Date(w.s + 7 * TAG).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })}.</p><div id="ueben"></div>
+<ul class="liste">${w.k.filter(k => st.w[k].bed.length).map(k => `<li><span lang="${lang}"><bdi>${esc(kopf(k))}</bdi></span><span>${esc(st.w[k].bed.join('; '))}</span><button class="weg" data-weg="${esc(k)}" aria-label="${esc(kopf(k))} entfernen">✕</button></li>`).join('')}</ul>`
+        : '<p class="leise">Noch leer. Wörter, deren Bedeutung Sie beim Lesen aufdecken, sammeln sich hier.</p>') +
+      `<h2>Lernstand sichern</h2><p class="leise klein">Der Lernstand liegt nur auf diesem Gerät. Als Datei können Sie ihn aufbewahren oder auf ein anderes Gerät übertragen.</p><div class="reihe"><button class="knopf still" id="raus">Datei speichern</button><button class="knopf still" id="rein">Datei einlesen</button><input type="file" id="datei" accept=".json,application/json" hidden></div>`;
+    const ue = $('#ueben');
+    if (ue) {
+      const frage = () => {
+        const k = dran[0];
+        if (!k) { ue.innerHTML = '<p>Für heute ist nichts mehr zu wiederholen.</p>'; return; }
+        ue.innerHTML = `<div class="karte"><p class="form" lang="${lang}"><bdi>${esc(kopf(k))}</bdi></p><div id="antwort"><button class="knopf voll">Bedeutung zeigen</button></div></div>`;
+        $('#antwort button').onclick = () => {
+          $('#antwort').innerHTML = `<p>${esc(st.w[k].bed.join('; '))}</p><div class="reihe mitte"><button class="knopf" data-j="0">Noch nicht</button><button class="knopf voll" data-j="1">Gewusst</button></div>`;
+          $('#antwort').onclick = ev => {
+            const j = ev.target.dataset.j; if (!j) return; const e = st.w[k]; dran.shift();
+            if (+j) { e.fach = Math.min(e.fach + 1, ABSTAND.length - 1); e.faellig = Date.now() + ABSTAND[e.fach] * TAG; e.schwer = Math.max(0, e.schwer - 1); } else { e.fach = 0; e.faellig = 0; e.schwer += 2; dran.push(k); }
+            e.ts = Date.now(); sichern(); frage(); $('#antwort button')?.focus();
+          };
+        };
+      };
+      frage();
+    }
+    app.onclick = e => { const b = e.target.closest('[data-weg]'); if (b) { st.w[b.dataset.weg].aus = true; st.w[b.dataset.weg].ts = Date.now(); sichern(); mal(); } };
+    $('#raus').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(st)], { type: 'application/json' })); a.download = 'lectio-lernstand.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+    $('#rein').onclick = () => $('#datei').click();
+    $('#datei').onchange = async e => {
+      try { const x = JSON.parse(await e.target.files[0].text()); vereine(x); sichern(); mal(); melde('Lernstand eingelesen.'); } catch { melde('Diese Datei ist kein Lernstand von Lectio.'); }
+    };
+  };
+}
+// Zusammenführen: je Eintrag gilt der jüngere Stand
+function vereine(x) {
+  if (x?.v !== 1 || typeof x.w !== 'object' || typeof x.ue !== 'object') throw Error();
+  const zahl = v => Number.isFinite(v) ? v : 0;
+  for (const [k, e] of Object.entries(x.w)) if (/^[a-z]{2,3}:/.test(k) && e && zahl(e.ts) > (st.w[k]?.ts || 0)) st.w[k] = { n: zahl(e.n), schwer: zahl(e.schwer), fach: Math.min(Math.max(0, Math.trunc(zahl(e.fach))), ABSTAND.length - 1), faellig: zahl(e.faellig), ts: zahl(e.ts), tag: String(e.tag || ''), stufe: zahl(e.stufe), bed: Array.isArray(e.bed) ? e.bed.map(String).slice(0, 3) : [], aus: !!e.aus };
+  for (const [k, e] of Object.entries(x.ue)) if (e && typeof e.t === 'string' && zahl(e.ts) > (st.ue[k]?.ts || 0)) st.ue[k] = { t: e.t, ts: e.ts };
+}
+
+// ---------- Quellen ----------
+async function vQuellen() {
+  const [wb, ts] = await Promise.all([hole('woerterbuecher.json'), hole('texte.json')]); const tx = await Promise.all(ts.map(t => hole(`texte/${t.id}.json`)));
+  const li = (n, u, l, h) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a> (${esc(l)})${h ? `<br><span class="leise klein">${esc(h)}</span>` : ''}</li>`;
+  return () => { app.innerHTML = `<h1>Quellen</h1><h2>Wörterbücher</h2><ul>${Object.values(wb).map(w => li(w.voll, w.u, w.liz, w.hinweis)).join('')}</ul>` + tx.map(t => `<h2>${esc(t.werk)}</h2><ul>${t.quellen.map(q => li(`${q.was}: ${q.name}`, q.u, q.liz)).join('')}</ul>`).join('') +
+    `<h2>Was von KI stammt</h2><p>Die Kurzbedeutungen („Bedeutung hier“), einmalig vorab erstellt und im Wörterbuch nachgeschlagen, sowie die gekennzeichneten Berichtigungen der Annotation. Beim Lesen arbeitet keine KI.</p><h2>Schriften</h2><p>EB Garamond und Noto Serif Hebrew (SIL Open Font License).</p>`; };
+}
+const vFehlt = () => { app.innerHTML = '<h1>Nicht gefunden</h1><p><a href="#/">Zu den Texten</a></p>'; };
+
+let lauf = 0;
+async function weg() {
+  const [, a = '', b] = location.hash.replace(/^#/, '').split('/').map(x => { try { return decodeURIComponent(x); } catch { return ''; } }), n = ++lauf;
+  for (const l of document.querySelectorAll('nav a')) { const z = l.getAttribute('href').slice(2); z === a || (!z && a === 'lesen') ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'); }
+  let mal;
+  try { mal = a === '' ? await vTexte() : a === 'lesen' ? await vLesen(b) : a === 'vokabeln' ? await vVokabeln(b) : a === 'quellen' ? await vQuellen() : vFehlt; }
+  catch { mal = () => { app.innerHTML = '<h1>Nicht erreichbar</h1><p>Die Daten ließen sich nicht laden. Bitte prüfen Sie die Verbindung.</p><button class="knopf">Noch einmal versuchen</button>'; $('button', app).onclick = weg; }; }
+  if (n !== lauf) return; app.onclick = null; mal(); scrollTo(0, 0);
+}
+addEventListener('hashchange', () => weg().then(() => app.focus({ preventScroll: true }))); weg();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });

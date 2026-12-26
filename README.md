@@ -1,0 +1,25 @@
+# Lectio
+
+Web-App (PWA), um klassische Sprachen an Originaltexten zu lesen. Kein Bauschritt, keine Fremdbibliotheken: Der Ordner wird so veröffentlicht, wie er ist.
+
+## Aufbau
+
+| Teil | Ort |
+| --- | --- |
+| Sprachpaket (Schreibrichtung, Lesehilfen, Wörterbuch) | `data/sprachen.json` |
+| Texte | `data/texte.json` (Liste), `data/texte/*.json` |
+| Wörterbuchartikel | `data/lexikon/*.json`, Angaben zu den Werken in `data/woerterbuecher.json` |
+| Lernstand | nur im Browser (`localStorage`, Schlüssel `lectio`), nie im Repository |
+
+Ein Wort besteht aus Teilen `p`. Jeder Teil hat Form `f`, Grundform `l`, Bestimmungen `m`, Bedeutung `g`, Herkunft `s` (`a` = annotierte Quelle, `b` = von uns berichtigt) und wahlweise einen Vermerk `n`.
+
+## Regeln
+
+- Jeder Text nennt Quelle und Lizenz.
+- `pointe` und `bild` bleiben `null`, solange es keinen Beleg gibt. Pointen werden nie von KI verfasst.
+- Kurzbedeutungen sind als KI-erstellt gekennzeichnet und im Wörterbuch nachgeschlagen.
+- Uni-Material, Essays und Schlüssel gehören nicht in dieses öffentliche Repository.
+
+## Ändern
+
+`tools/baue_daten.py` erzeugt `data/lexikon` und `data/texte` aus den Quellen (siehe `tools/QUELLEN.md`). Bei jeder Änderung `VERSION` in `sw.js` erhöhen, sonst behalten Geräte die alte Fassung.

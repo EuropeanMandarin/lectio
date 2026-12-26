@@ -30,12 +30,21 @@ function wochenliste(lang) {
   sichern(); return w;
 }
 
+// Bild mit Nachweis; der Klick öffnet die große Fassung, wenn es eine gibt
+const bild = (b, art) => !b ? '' : `<figure class="bild ${art}">${b.gross ? `<button data-gross="${esc(b.gross)}" aria-label="Bild vergrößern">` : ''}<img src="bilder/${esc(b.datei)}" width="${b.b}" height="${b.h}" alt="${esc(b.alt)}">${b.gross ? '</button>' : ''}<figcaption><a href="${esc(b.u)}" target="_blank" rel="noopener">${esc(b.titel)}</a><br>${esc(b.angabe)}</figcaption></figure>`;
+document.addEventListener('click', e => {
+  const k = e.target.closest('[data-gross]'); if (!k) return;
+  const d = document.createElement('dialog'), i = new Image(), z = document.createElement('button');
+  i.src = 'bilder/' + k.dataset.gross; i.alt = $('img', k).alt; z.textContent = 'Schließen'; z.className = 'knopf'; d.append(z, i); document.body.append(d);
+  d.onclick = () => d.close(); d.onclose = () => { d.remove(); k.focus(); }; d.showModal();
+});
+
 // ---------- Texte ----------
 async function vTexte() {
-  const [ts, sp] = await Promise.all([hole('texte.json'), hole('sprachen.json')]);
+  const [ts, sp, bi] = await Promise.all([hole('texte.json'), hole('sprachen.json'), hole('bilder.json')]);
   return () => {
-    app.innerHTML = `<h1>Texte</h1><p class="leise">Zwei Proben zum Erproben der App.</p><ul class="texte">` + ts.map(t =>
-      `<li><a href="#/lesen/${esc(t.id)}"><b>${esc(t.titel)}</b><span class="probe" lang="${t.lang}" dir="${sp[t.lang].dir}">${esc(t.probe)}</span><span class="leise">${esc(sp[t.lang].name)} · ${esc(t.zeile)}</span></a></li>`).join('') + '</ul>';
+    app.innerHTML = `<div class="start"><div><h1>Texte</h1><ul class="texte">` + ts.map(t =>
+      `<li><a href="#/lesen/${esc(t.id)}"><b>${esc(t.titel)}</b><span class="probe" lang="${t.lang}" dir="${sp[t.lang].dir}">${esc(t.probe)}</span><span class="leise">${esc(sp[t.lang].name)} · ${esc(t.zeile)}</span></a></li>`).join('') + '</ul></div>' + bild(bi.landschaft, 'wand') + '</div>';
   };
 }
 
@@ -46,7 +55,7 @@ const mitHeb = s => esc(s).replace(HEB, '<span class="he" lang="he" dir="rtl">$1
 
 async function vLesen(id) {
   const ts = await hole('texte.json'); if (!ts.some(t => t.id === id)) return vFehlt;
-  const t = await hole(`texte/${id}.json`); const [sps, wb] = await Promise.all([hole('sprachen.json'), hole('woerterbuecher.json')]);
+  const t = await hole(`texte/${id}.json`); const [sps, wb, bi] = await Promise.all([hole('sprachen.json'), hole('woerterbuecher.json'), hole('bilder.json')]);
   const sp = sps[t.lang], lex = await hole(sp.lexikon);
   const auf = {}; let wahl = null, ti = 0;   // auf[Wort.Teil] = aufgedeckte Stufe
   const wort = k => { const [s, z, w] = k.split('.').map(Number); return t.sek[s].z[z].w[w]; };
@@ -60,9 +69,9 @@ async function vLesen(id) {
       : `<button class="knopf still" data-ue-tat="auf">Mit Übersetzung vergleichen</button>`;
   return () => {
     clearInterval(uhr);
-    app.innerHTML = `<h1>${esc(t.titel)}</h1><p class="leise">${esc([t.autor, t.werk, t.datum].filter(Boolean).join(' · '))}</p>
-<div class="reihe" id="hilfen">${sp.hilfen.map(h => `<label class="klein"><input type="checkbox" data-h="${h.id}" ${hilfeAn(sp, t.lang, h) ? 'checked' : ''}> ${esc(h.name)}</label>`).join('')}</div>
-<div class="lesen"><div id="text"></div><aside aria-label="Worthilfe" aria-live="polite"></aside></div>
+    app.innerHTML = `<div class="lesen${t.bild ? ' mitbild' : ''}"><div class="kopf"><h1>${esc(t.titel)}</h1><p class="leise">${esc([t.autor, t.werk, t.datum].filter(Boolean).join(' · '))}</p>
+<div class="reihe" id="hilfen">${sp.hilfen.map(h => `<label class="klein"><input type="checkbox" data-h="${h.id}" ${hilfeAn(sp, t.lang, h) ? 'checked' : ''}> ${esc(h.name)}</label>`).join('')}</div></div>
+<div id="text"></div><div class="seite">${bild(bi[t.bild], 'stich')}<aside aria-label="Worthilfe" aria-live="polite"></aside></div></div>
 <h2>Quellen</h2><ul class="klein">${t.quellen.map(q => `<li>${esc(q.was)}: <a href="${esc(q.u)}" target="_blank" rel="noopener">${esc(q.name)}</a> (${esc(q.liz)})</li>`).join('')}</ul>`;
     const text = $('#text'), seite = $('aside');
     const malText = () => {
@@ -108,7 +117,7 @@ async function vLesen(id) {
       const b = e.target.closest('.w'); if (!b) return;
       wahl = b.dataset.w; ti = Math.max(0, wort(wahl).p.findIndex((_, i) => !auf[wahl + '.' + i]));
       if (wort(wahl).p.length > 1 && t.lang === 'la') ti = 0;
-      markiere(); malSeite();
+      markiere(); malSeite(); if (!matchMedia('(max-width:800px)').matches) seite.scrollIntoView({ block: 'nearest' });
       if (matchMedia('(max-width:800px)').matches) { const r = b.getBoundingClientRect(), g = innerHeight - seite.offsetHeight - 20; if (r.bottom > g) scrollBy({ top: r.bottom - g + 30, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
     };
     text.oninput = e => { const i = e.target.dataset.ue; if (i === undefined) return; st.ue[id + '#' + t.sek[i].ref] = { t: e.target.value, ts: Date.now() }; sichern(); };
@@ -123,17 +132,17 @@ async function vLesen(id) {
 
 // ---------- Vokabeln ----------
 async function vVokabeln(lang) {
-  const sps = await hole('sprachen.json'); const langs = Object.keys(sps);
+  const [sps, bi] = await Promise.all([hole('sprachen.json'), hole('bilder.json')]); const langs = Object.keys(sps);
   lang = langs.includes(lang) ? lang : langs.find(l => aktiv(l).length) || langs[0];
   const sp = sps[lang], lex = await hole(sp.lexikon);
   const kopf = k => lex[k.slice(lang.length + 1)]?.h || k.slice(lang.length + 1);
   return function mal() {
     const w = wochenliste(lang), alle = aktiv(lang), dran = w.k.filter(k => st.w[k].bed.length && st.w[k].faellig <= Date.now());
-    app.innerHTML = `<h1>Vokabeln</h1><div class="reihe">${langs.map(l => `<a class="klein" href="#/vokabeln/${l}" ${l === lang ? 'aria-current="page"' : ''}>${esc(sps[l].name)}</a>`).join('')}</div>` +
+    app.innerHTML = `<div class="start"><div><h1>Vokabeln</h1><div class="reihe">${langs.map(l => `<a class="klein" href="#/vokabeln/${l}" ${l === lang ? 'aria-current="page"' : ''}>${esc(sps[l].name)}</a>`).join('')}</div>` +
       (alle.length ? `<h2>Diese Woche</h2><p class="leise">Die Wörter, bei denen Sie am meisten Hilfe brauchten. Neue Auswahl ab ${new Date(w.s + 7 * TAG).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })}.</p><div id="ueben"></div>
 <ul class="liste">${w.k.filter(k => st.w[k].bed.length).map(k => `<li><span lang="${lang}"><bdi>${esc(kopf(k))}</bdi></span><span>${esc(st.w[k].bed.join('; '))}</span><button class="weg" data-weg="${esc(k)}" aria-label="${esc(kopf(k))} entfernen">✕</button></li>`).join('')}</ul>`
         : '<p class="leise">Noch leer. Wörter, deren Bedeutung Sie beim Lesen aufdecken, sammeln sich hier.</p>') +
-      `<h2>Lernstand sichern</h2><p class="leise klein">Der Lernstand liegt nur auf diesem Gerät. Als Datei können Sie ihn aufbewahren oder auf ein anderes Gerät übertragen.</p><div class="reihe"><button class="knopf still" id="raus">Datei speichern</button><button class="knopf still" id="rein">Datei einlesen</button><input type="file" id="datei" accept=".json,application/json" hidden></div>`;
+      `<h2>Lernstand sichern</h2><p class="leise klein">Der Lernstand liegt nur auf diesem Gerät. Als Datei können Sie ihn aufbewahren oder auf ein anderes Gerät übertragen.</p><div class="reihe"><button class="knopf still" id="raus">Datei speichern</button><button class="knopf still" id="rein">Datei einlesen</button><input type="file" id="datei" accept=".json,application/json" hidden></div></div>${bild(bi.aegyptisch, 'wand')}</div>`;
     const ue = $('#ueben');
     if (ue) {
       const frage = () => {
@@ -169,9 +178,10 @@ function vereine(x) {
 
 // ---------- Quellen ----------
 async function vQuellen() {
-  const [wb, ts] = await Promise.all([hole('woerterbuecher.json'), hole('texte.json')]); const tx = await Promise.all(ts.map(t => hole(`texte/${t.id}.json`)));
+  const [wb, ts, bi] = await Promise.all([hole('woerterbuecher.json'), hole('texte.json'), hole('bilder.json')]); const tx = await Promise.all(ts.map(t => hole(`texte/${t.id}.json`)));
   const li = (n, u, l, h) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a> (${esc(l)})${h ? `<br><span class="leise klein">${esc(h)}</span>` : ''}</li>`;
   return () => { app.innerHTML = `<h1>Quellen</h1><h2>Wörterbücher</h2><ul>${Object.values(wb).map(w => li(w.voll, w.u, w.liz, w.hinweis)).join('')}</ul>` + tx.map(t => `<h2>${esc(t.werk)}</h2><ul>${t.quellen.map(q => li(`${q.was}: ${q.name}`, q.u, q.liz)).join('')}</ul>`).join('') +
+    `<h2>Bilder</h2><ul>${Object.values(bi).map(b => li(b.titel, b.u, b.liz, b.angabe)).join('')}</ul><p class="leise klein">Die Bilder sind beschnitten und verkleinert, nicht retuschiert. Der Nachtgrund ist ein Stück derselben Wand aus Boscotrecase.</p>` +
     `<h2>Was von KI stammt</h2><p>Die Kurzbedeutungen („Bedeutung hier“), einmalig vorab erstellt und im Wörterbuch nachgeschlagen, sowie die gekennzeichneten Berichtigungen der Annotation. Beim Lesen arbeitet keine KI.</p><h2>Schriften</h2><p>EB Garamond und Noto Serif Hebrew (SIL Open Font License).</p>`; };
 }
 const vFehlt = () => { app.innerHTML = '<h1>Nicht gefunden</h1><p><a href="#/">Zu den Texten</a></p>'; };

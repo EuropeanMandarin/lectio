@@ -155,7 +155,7 @@ def latein():
         lex[lem] = {'h': KOPF_FEST.get(lem) or KOPF[lem], 'd': d}
     schreibe('lexikon/la.json', lex)
     schreibe('texte/ovid-met-1-548.json', {'id': 'ovid-met-1-548', 'lang': 'la', 'titel': 'Daphnes Verwandlung', 'autor': 'Ovid', 'werk': 'Metamorphosen 1,548–567', 'datum': 'um 8 n. Chr.',
-      'annotiert': True, 'vers': True, 'pointe': None, 'bild': None, 'quellen': [
+      'annotiert': True, 'vers': True, 'pointe': None, 'bild': 'daphne', 'quellen': [
        {'was': 'Text', 'name': 'Metamorphosen, hg. von Hugo Magnus (Gotha 1892), nach Perseus', 'u': 'https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi0959/phi006/phi0959.phi006.perseus-lat2.xml', 'liz': 'CC BY-SA 4.0'},
        {'was': 'Grundformen und Bestimmungen', 'name': 'Ancient Greek and Latin Dependency Treebank 2.1, von uns an einzelnen Stellen berichtigt (am Wort vermerkt)', 'u': 'https://github.com/PerseusDL/treebank_data', 'liz': 'CC BY-SA 3.0 US'},
        {'was': 'Übersetzung', 'wer': 'Johann Heinrich Voß, 1798', 'name': 'Johann Heinrich Voß, Verwandlungen nach Ovid (1798), nach textlog.de', 'u': 'https://www.textlog.de/35322.html', 'liz': 'gemeinfrei'}],

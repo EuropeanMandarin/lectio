@@ -9,6 +9,7 @@ Web-App (PWA), um klassische Sprachen an Originaltexten zu lesen. Kein Bauschrit
 | Sprachpaket (Schreibrichtung, Lesehilfen, Wörterbuch) | `data/sprachen.json` |
 | Texte | `data/texte.json` (Liste), `data/texte/*.json` |
 | Wörterbuchartikel | `data/lexikon/*.json`, Angaben zu den Werken in `data/woerterbuecher.json` |
+| Bilder | `bilder/`, Nachweise in `data/bilder.json`, Zuschnitt mit `tools/baue_bilder.py` |
 | Lernstand | nur im Browser (`localStorage`, Schlüssel `lectio`), nie im Repository |
 
 Ein Wort besteht aus Teilen `p`. Jeder Teil hat Form `f`, Grundform `l`, Bestimmungen `m`, Bedeutung `g`, Herkunft `s` (`a` = annotierte Quelle, `b` = von uns berichtigt) und wahlweise einen Vermerk `n`.

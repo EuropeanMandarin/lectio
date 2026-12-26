@@ -51,25 +51,32 @@ function setzeRaum(sp) {
   $('meta[name=theme-color]').content = r?.farben?.bg || (nacht() === 'nacht' ? '#1d1312' : '#f7f3e9');
 }
 const tagNr = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / TAG);
-let schub = 0, malEnde = null;
+let schub = 0, malEnde = null, blende;
 addEventListener('thema', () => { setzeRaum(raumJetzt); malEnde?.(); });
+// Zeichen vor dem Text: die Form, in der er überliefert wurde (`form` in texte.json)
+const FORM = {
+  rolle: '<rect x="4.5" y="5" width="5" height="22" rx="2.5"/><path d="M9.5 8H27c-1.6 2.6-1.6 5.4 0 8s1.6 5.4 0 8H9.5M13.5 13h8.5M13.5 16.5h9.5M13.5 20h7"/>',
+  tora: '<rect x="5" y="7.5" width="4.5" height="17" rx="1"/><rect x="22.5" y="7.5" width="4.5" height="17" rx="1"/><path d="M7.25 3.5v4M7.25 24.5v4M24.75 3.5v4M24.75 24.5v4M9.5 10h13M9.5 22h13M12.5 14h7M12.5 18h7"/>',
+  buch: '<path d="M16 9C13 7 8.5 6.8 4.5 8v16c4-1.2 8.5-1 11.5 1 3-2 7.5-2.2 11.5-1V8c-4-1.2-8.5-1-11.5 1zM16 9v16"/>',
+};
+const zeichen = f => `<svg class="zeichen" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${FORM[f] || FORM.buch}</svg>`;
 async function vTexte() {
   const [ts, sp, bi] = await Promise.all([hole('texte.json'), hole('sprachen.json'), hole('bilder.json')]);
   const da = Object.keys(sp).filter(l => ts.some(t => t.lang === l));      // nur Sprachen, zu denen es Texte gibt
   return () => {
     let lang = da.includes(st.zuletzt) ? st.zuletzt : da[0], raum;
-    app.innerHTML = `<div class="eingang"><div><h1 class="nurvorlesen">Texte</h1><div class="sprachen" role="group" aria-label="Sprache">${da.map(l => `<button type="button" data-l="${l}">${esc(sp[l].name)}</button>`).join('')}</div><ul class="texte"></ul></div><button class="hinab" type="button">Zum Bild</button></div><section class="ende" id="ende"></section>`;
+    app.innerHTML = `<div class="eingang"><div class="wahl"><h1 class="nurvorlesen">Texte</h1><div class="sprachen" role="group" aria-label="Sprache">${da.map(l => `<button type="button" data-l="${l}">${esc(sp[l].name)}</button>`).join('')}</div><ul class="texte"></ul></div><button class="hinab" type="button">Zum Bild</button></div><section class="ende" id="ende"></section>`;
     const ende = $('#ende'); document.body.classList.add('halle');
     const waehle = l => {
       lang = l; raum = sp[l].raum ? sp[l] : sp.la; setzeRaum(raum);
       for (const k of app.querySelectorAll('.sprachen button')) k.setAttribute('aria-pressed', k.dataset.l === l);
       $('.texte').innerHTML = ts.filter(t => t.lang === l).map(t =>
-        `<li><a href="#/lesen/${esc(t.id)}"><b>${esc(t.titel)}</b><span class="probe" lang="${t.lang}" dir="${sp[t.lang].dir}">${esc(t.probe)}</span><span class="leise">${esc(t.zeile)}</span></a></li>`).join('');
+        `<li><a href="#/lesen/${esc(t.id)}">${zeichen(t.form)}<b>${esc(t.titel)}</b><span class="probe" lang="${t.lang}" dir="${sp[t.lang].dir}">${esc(t.probe)}</span><span class="leise">${esc(t.zeile)}</span></a></li>`).join('');
     };
     waehle(lang);
     $('.sprachen').onclick = e => {
       const l = e.target.dataset.l; if (!l || l === lang) return;
-      st.zuletzt = l; sichern(); lang = l; schub = 0; document.body.classList.add('wechsel');       // Wand kurz ausblenden, dann im neuen Raum wieder auftauchen lassen
+      st.zuletzt = l; sichern(); lang = l; schub = 0; document.body.classList.add('blende', 'wechsel'); clearTimeout(blende); blende = setTimeout(() => document.body.classList.remove('blende'), 700);       // Wand kurz ausblenden, dann im neuen Raum wieder auftauchen lassen
       setTimeout(() => { if (ende.isConnected && lang === l) { waehle(l); malEnde(); } document.body.classList.remove('wechsel'); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 280);
     };
     malEnde = () => {
@@ -166,33 +173,82 @@ async function vLesen(id) {
 }
 
 // ---------- Vokabeln ----------
+// Prüfung ohne KI: Eingabe gegen die Kurzbedeutungen, danach gegen die Wörterbuchartikel. Im Zweifel entscheidet der Lernende.
+const FUELL = new Set('der die das den dem des ein eine einen einem einer the a an to sich etwas etw jmd jmdn'.split(' '));
+const glatt = s => s.toLowerCase().normalize('NFC').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const kern = s => { const w = glatt(s).split(' ').filter(Boolean), k = w.filter(x => !FUELL.has(x)); return (k.length ? k : w).join(' '); };
+const stamm = w => w.length > 4 ? w.replace(/(en|er|es|em|e|n|s)$/, '') : w;
+function abstand(a, b) {
+  let v = [...Array(b.length + 1).keys()];
+  for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(v[j] + 1, n[j - 1] + 1, v[j - 1] + (a[i - 1] !== b[j - 1])); v = n; }
+  return v[b.length];
+}
+// „mit Dat.: auf“ → auf; „in … hinein“ → in hinein, in; Hinweise wie „oft unübersetzt“ zählen nicht als Bedeutung
+function loesungen(bed) {
+  const r = new Set();
+  for (const t of bed.join(';').replace(/\([^)]*\)/g, ' ').split(/[;,]/)) {
+    const x = t.slice(t.lastIndexOf(':') + 1); if (/unübersetzt|^\s*(hebt|zeigt|hier wohl) /.test(x)) continue;
+    for (const y of [x, ...(x.includes('…') ? x.split('…').slice(0, 1) : [])]) if (kern(y)) r.add(kern(y));
+  }
+  return [...r];
+}
+function pruefe(eingabe, bed, artikel) {
+  const lsg = loesungen(bed), teile = eingabe.replace(/\([^)]*\)/g, ' ').split(/[,;\/]/).map(kern).filter(Boolean);
+  if (!lsg.length) return { u: 'selbst' };
+  const treffer = teile.filter(t => lsg.includes(t)).length;
+  if (treffer && treffer === teile.length) return { u: 'richtig' };
+  const nah = t => lsg.some(l => stamm(t) === stamm(l) || (Math.min(t.length, l.length) > 4 && abstand(t, l) <= (l.length > 8 ? 2 : 1)) || t.split(' ').some(w => w.length > 3 && l.split(' ').includes(w)));
+  if (treffer || teile.some(nah)) return { u: 'fast' };
+  for (const d of artikel) for (const t of teile) {
+    if (t.length < 3) continue;
+    const m = [...d.t.matchAll(/[\p{L}\p{M}]+/gu)].find(m => stamm(glatt(m[0])) === stamm(t)); if (!m) continue;
+    const von = Math.max(0, m.index - 45), bis = m.index + m[0].length + 45;
+    return { u: 'belegt', q: d.q, vor: (von ? '… ' : '') + d.t.slice(von, m.index).replace(/^\S*\s/, von ? '' : '$&'), wort: m[0], nach: d.t.slice(m.index + m[0].length, bis).replace(/\s\S*$/, '') + ' …' };
+  }
+  return { u: 'falsch' };
+}
 async function vVokabeln(lang) {
-  const sps = await hole('sprachen.json'); const langs = Object.keys(sps);
-  lang = langs.includes(lang) ? lang : langs.find(l => aktiv(l).length) || langs[0];
-  const sp = sps[lang], lex = await hole(sp.lexikon);
-  const kopf = k => lex[k.slice(lang.length + 1)]?.h || k.slice(lang.length + 1);
+  const [sps, wb] = await Promise.all([hole('sprachen.json'), hole('woerterbuecher.json')]); const langs = Object.keys(sps);
+  lang = langs.includes(lang) ? lang : langs.find(l => l === st.zuletzt && aktiv(l).length) || langs.find(l => aktiv(l).length) || langs[0];
+  const sp = sps[lang], lex = await hole(sp.lexikon), eintrag = k => lex[k.slice(lang.length + 1)];
+  const kopf = k => eintrag(k)?.h || k.slice(lang.length + 1), deutung = k => `<span${bedLang(sp)}>${mitSchrift(st.w[k].bed.join('; '))}</span>`;
   return function mal() {
-    const w = wochenliste(lang), alle = aktiv(lang), dran = w.k.filter(k => st.w[k].bed.length && st.w[k].faellig <= Date.now());
-    setzeRaum(sp); app.innerHTML = `<h1>Vokabeln</h1><div class="reihe">${langs.map(l => `<a class="klein" href="#/vokabeln/${l}" ${l === lang ? 'aria-current="page"' : ''}>${esc(sps[l].name)}</a>`).join('')}</div>` +
-      (alle.length ? `<h2>Diese Woche</h2><p class="leise">Die Wörter, bei denen Sie am meisten Hilfe brauchten. Neue Auswahl ab ${new Date(w.s + 7 * TAG).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })}.</p><div id="ueben"></div>
-<ul class="liste">${w.k.filter(k => st.w[k].bed.length).map(k => `<li><span lang="${lang}"><bdi>${esc(kopf(k))}</bdi></span><span${bedLang(sp)}>${mitSchrift(st.w[k].bed.join('; '))}</span><button class="weg" data-weg="${esc(k)}" aria-label="${esc(kopf(k))} entfernen">✕</button></li>`).join('')}</ul>`
+    const w = wochenliste(lang), alle = aktiv(lang), woche = w.k.filter(k => st.w[k].bed.length);
+    let dran = woche.filter(k => st.w[k].faellig <= Date.now()), frei = false;      // frei: Zusatzrunde, ändert den Lernstand nicht
+    setzeRaum(sp); app.innerHTML = `<h1>Vokabeln</h1><div class="wahl"><div class="sprachen" role="group" aria-label="Sprache">${langs.map(l => `<a href="#/vokabeln/${l}" ${l === lang ? 'aria-current="page"' : ''}>${esc(sps[l].name)}</a>`).join('')}</div><div>` +
+      (alle.length ? `<div id="ueben"></div><h2>Wörter dieser Woche</h2><p class="leise">Die Wörter, bei denen Sie am meisten Hilfe brauchten. Neue Auswahl ab ${new Date(w.s + 7 * TAG).toLocaleDateString('de-DE', { day: 'numeric', month: 'long' })}.</p>
+<ul class="liste">${woche.map(k => `<li><span lang="${lang}"><bdi>${esc(kopf(k))}</bdi></span><button class="auf" data-auf="${esc(k)}" aria-label="Bedeutung von ${esc(kopf(k))} zeigen">Bedeutung zeigen</button><button class="weg" data-weg="${esc(k)}" aria-label="${esc(kopf(k))} entfernen">✕</button></li>`).join('')}</ul>`
         : '<p class="leise">Noch leer. Wörter, deren Bedeutung Sie beim Lesen aufdecken, sammeln sich hier.</p>') +
-      `<h2>Lernstand sichern</h2><p class="leise klein">Der Lernstand liegt nur auf diesem Gerät. Als Datei können Sie ihn aufbewahren oder auf ein anderes Gerät übertragen.</p><div class="reihe"><button class="knopf still" id="raus">Datei speichern</button><button class="knopf still" id="rein">Datei einlesen</button><input type="file" id="datei" accept=".json,application/json" hidden></div>`;
+      `<h2>Lernstand sichern</h2><p class="leise klein">Der Lernstand liegt nur auf diesem Gerät. Als Datei können Sie ihn aufbewahren oder auf ein anderes Gerät übertragen.</p><div class="reihe"><button class="knopf still" id="raus">Datei speichern</button><button class="knopf still" id="rein">Datei einlesen</button><input type="file" id="datei" accept=".json,application/json" hidden></div></div></div>`;
     const ue = $('#ueben');
     if (ue) {
-      const frage = () => {
-        const k = dran[0];
-        if (!k) { ue.innerHTML = '<p>Für heute ist nichts mehr zu wiederholen.</p>'; return; }
-        ue.innerHTML = `<div class="karte"><p class="form" lang="${lang}"><bdi>${esc(kopf(k))}</bdi></p><div id="antwort"><button class="knopf voll">Bedeutung zeigen</button></div></div>`;
-        $('#antwort button').onclick = () => {
-          $('#antwort').innerHTML = `<p${bedLang(sp)}>${mitSchrift(st.w[k].bed.join('; '))}</p><div class="reihe mitte"><button class="knopf" data-j="0">Noch nicht</button><button class="knopf voll" data-j="1">Gewusst</button></div>`;
-          $('#antwort').onclick = ev => {
-            const j = ev.target.dataset.j; if (!j) return; const e = st.w[k]; dran.shift();
-            if (+j) { e.fach = Math.min(e.fach + 1, ABSTAND.length - 1); e.faellig = Date.now() + ABSTAND[e.fach] * TAG; e.schwer = Math.max(0, e.schwer - 1); } else { e.fach = 0; e.faellig = 0; e.schwer += 2; dran.push(k); }
-            e.ts = Date.now(); sichern(); frage(); $('#antwort button')?.focus();
-          };
-        };
+      const werte = (k, ok) => {
+        dran.shift(); if (!ok) dran.push(k);
+        if (!frei) { const e = st.w[k]; if (ok) { e.fach = Math.min(e.fach + 1, ABSTAND.length - 1); e.faellig = Date.now() + ABSTAND[e.fach] * TAG; e.schwer = Math.max(0, e.schwer - 1); } else { e.fach = 0; e.faellig = 0; e.schwer += 2; } e.ts = Date.now(); sichern(); }
+        frage(true);
       };
+      const urteil = (k, ein) => {
+        const e = eintrag(k), r = ein ? pruefe(ein, st.w[k].bed, (e?.d || []).filter(d => d.t && (sp.bed === 'en' || !/englisch/.test(wb[d.q].name)))) : { u: 'offen' };
+        const satz = { richtig: 'Richtig.', fast: 'Fast richtig. Lassen Sie es gelten?', selbst: 'Dieses Wort lässt sich nicht automatisch prüfen. Haben Sie es gewusst?', belegt: `Nicht die Bedeutung aus Ihrem Text, aber Ihr Wort steht im Artikel des Wörterbuchs (${esc(wb[r.q]?.name)}). Passt es?`, falsch: 'Das stimmt nicht mit dem Wörterbuch überein.', offen: '' }[r.u];
+        const d = e?.d?.[0], wahl = ['fast', 'selbst', 'belegt'].includes(r.u);
+        $('#antwort').innerHTML = `<div role="status">${satz ? `<p class="urteil ${r.u}">${satz}</p>` : ''}${ein && r.u !== 'richtig' ? `<p class="leise">Ihre Antwort: ${esc(ein)}</p>` : ''}${r.q ? `<p class="stelle">${mitSchrift(r.vor)}<b>${esc(r.wort)}</b>${mitSchrift(r.nach)}</p>` : ''}<p class="loesung">${deutung(k)}</p></div>
+${d ? `<p class="klein"><a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(wb[d.q].name)}</a></p>` : ''}<div class="reihe mitte">${wahl ? '<button class="knopf" data-j="0">Noch einmal üben</button><button class="knopf voll" data-j="1">Gelten lassen</button>' : `${r.u === 'falsch' ? '<button class="knopf still" data-j="1">Meine Antwort passt doch</button>' : ''}<button class="knopf voll" data-j="${r.u === 'richtig' ? 1 : 0}">Weiter</button>`}</div>`;
+        $('#antwort').onclick = ev => { const j = ev.target.dataset.j; if (j) werte(k, +j === 1); };
+        $('#antwort .voll').focus({ preventScroll: true });
+      };
+      const frage = fokus => {
+        const k = dran[0];
+        if (!k) {
+          ue.innerHTML = `<p>${frei ? 'Die Zusatzrunde ist geschafft.' : 'Für heute ist nichts mehr zu wiederholen.'}</p>${woche.length ? '<button class="knopf still">Zusatzrunde üben</button>' : ''}`;
+          const b = $('button', ue); if (b) { b.onclick = () => { frei = true; dran = woche.map(k => [Math.random(), k]).sort((a, b) => a[0] - b[0]).map(x => x[1]); frage(true); }; if (fokus) b.focus({ preventScroll: true }); } return;
+        }
+        ue.innerHTML = `<div class="karte"><p class="leise klein">${frei ? 'Zusatzrunde, ' : ''}${dran.length === 1 ? 'noch 1 Wort' : `noch ${dran.length} Wörter`}</p><p class="form" lang="${lang}"><bdi>${esc(kopf(k))}</bdi></p><div id="antwort"><form><label for="ein">Ihre Übersetzung${sp.bed === 'en' ? ' (englisch)' : ''}</label><input id="ein" lang="${sp.bed || 'de'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><div class="reihe mitte"><button type="button" class="knopf still">Weiß ich nicht</button><button class="knopf voll">Prüfen</button></div></form></div></div>`;
+        for (const b of app.querySelectorAll(`.liste [data-auf="${CSS.escape(k)}"][data-da]`)) verdecke(b);
+        const ein = $('#ein'); $('form', ue).onsubmit = ev => { ev.preventDefault(); const t = ein.value.trim(); if (t && kern(t)) urteil(k, t); else ein.focus(); };
+        $('form .still', ue).onclick = () => urteil(k, ''); if (fokus) ein.focus({ preventScroll: true });
+      };
+      const verdecke = b => { delete b.dataset.da; b.textContent = 'Bedeutung zeigen'; b.setAttribute('aria-label', `Bedeutung von ${kopf(b.dataset.auf)} zeigen`); };
+      $('.liste').onclick = e => { const b = e.target.closest('[data-auf]'); if (!b) return; if ('da' in b.dataset) verdecke(b); else { b.dataset.da = ''; b.removeAttribute('aria-label'); b.innerHTML = deutung(b.dataset.auf); } };
       frage();
     }
     app.onclick = e => { const b = e.target.closest('[data-weg]'); if (b) { st.w[b.dataset.weg].aus = true; st.w[b.dataset.weg].ts = Date.now(); sichern(); mal(); } };
@@ -217,7 +273,7 @@ async function vQuellen() {
   const li = (n, u, l, h, lu) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a> (${lu ? `<a href="${esc(lu)}" target="_blank" rel="noopener">${esc(l)}</a>` : esc(l)})${h ? `<br><span class="leise klein">${esc(h)}</span>` : ''}</li>`;
   return () => { app.innerHTML = `<h1>Quellen</h1><h2>Wörterbücher</h2><ul>${Object.values(wb).map(w => li(w.voll, w.u, w.liz, w.hinweis)).join('')}</ul>` + tx.map(t => `<h2>${esc(t.werk)}</h2><ul>${t.quellen.map(q => li(`${q.was}: ${q.name}`, q.u, q.liz)).join('')}</ul>`).join('') +
     `<h2>Bilder</h2><ul>${Object.values(bi).map(b => li(b.titel, b.u, b.liz, b.angabe, b.lizu)).join('')}</ul><p class="leise klein">Die Bilder sind beschnitten und verkleinert, nicht retuschiert. Ausnahmen in der Aufbereitung: Die Dattelpalme und das Mosaik aus Pella sind entzerrt, weil sie schräg fotografiert wurden; beim Mosaik ist außerdem der Farbstich ausgeglichen, der Kontrast erhöht und der äußere Wellenrand weggelassen; beim Taucher von Paestum sind Licht, Kontrast und Farbe kräftiger als auf dem Foto. Die Kuppel aus Samarkand ist kreisrund freigestellt und aufgehellt, das Fliesenmosaik für die Nacht abgedunkelt; die Bilder aus Naro erscheinen nachts dunkler. Gründe: Der lateinische Nachtgrund ist ein Stück der Wand aus Boscotrecase, der lateinische Taggrund ist aus bildfreien Stellen des Esel-Mosaiks zusammengesetzt. Die Gründe der anderen Sprachen sind einfarbige Flächen im Ton des Werks; ihr feines Korn ist rechnerisch aus der Oberfläche des Bildes abgeleitet, kein Ausschnitt daraus.</p>` +
-    `<h2>Was von KI stammt</h2><p>Die Kurzbedeutungen („Bedeutung hier“), einmalig vorab erstellt und im Wörterbuch nachgeschlagen, sowie die gekennzeichneten Berichtigungen der Annotation. Beim Lesen arbeitet keine KI.</p><h2>Schriften</h2><p>EB Garamond, Noto Serif Hebrew und Amiri (SIL Open Font License).</p>`; };
+    `<h2>Was von KI stammt</h2><p>Die Kurzbedeutungen („Bedeutung hier“), einmalig vorab erstellt und im Wörterbuch nachgeschlagen, sowie die gekennzeichneten Berichtigungen der Annotation. Beim Lesen arbeitet keine KI, ebenso wenig beim Prüfen der Vokabeln: Ihre Eingabe wird mit den Kurzbedeutungen und den mitgelieferten Wörterbuchartikeln verglichen.</p><h2>Schriften</h2><p>EB Garamond, Noto Serif Hebrew und Amiri (SIL Open Font License).</p>`; };
 }
 const vFehlt = () => { app.innerHTML = '<h1>Nicht gefunden</h1><p><a href="#/">Zu den Texten</a></p>'; };
 
@@ -228,7 +284,7 @@ async function weg() {
   let mal;
   try { mal = a === '' ? await vTexte() : a === 'lesen' ? await vLesen(b) : a === 'vokabeln' ? await vVokabeln(b) : a === 'quellen' ? await vQuellen() : vFehlt; }
   catch { mal = () => { app.innerHTML = '<h1>Nicht erreichbar</h1><p>Die Daten ließen sich nicht laden. Bitte prüfen Sie die Verbindung.</p><button class="knopf">Noch einmal versuchen</button>'; $('button', app).onclick = weg; }; }
-  if (n !== lauf) return; app.onclick = null; document.body.classList.remove('halle'); malEnde = null; mal(); scrollTo(0, 0);
+  if (n !== lauf) return; app.onclick = null; document.body.classList.remove('halle', 'blende', 'wechsel'); malEnde = null; mal(); scrollTo(0, 0);
 }
 addEventListener('hashchange', () => weg().then(() => app.focus({ preventScroll: true }))); weg();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });

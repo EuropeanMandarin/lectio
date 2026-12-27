@@ -63,12 +63,15 @@ def beta(t):
             if i < len(t): o.append(BU.get(t[i], t[i]).upper() + vor); i += 1
             continue
         if c in BU: o.append(BU[c])
-        elif c in DI and o and unicodedata.normalize('NFD', o[-1])[0].isalpha(): o.append(DI[c])
+        elif c in DI and o and (o[-1][0].isalpha() or o[-1][-1] in DI.values()): o.append(DI[c])
         elif c in '_^': pass
         elif c == "'": o.append('ʼ')
         else: o.append(c)
         i += 1
     return re.sub(r'σ(?![\u0300-\u0345]*[α-ωʼ])', 'ς', unicodedata.normalize('NFC', ''.join(o)))
+def pape_adresse(schluessel, text):   # Zeno benennt die Seiten nach dem gedruckten Stichwort (ἀ-όρᾱτος, ΚΑΛός), Zeichen für Zeichen
+    w = text.split(); nr = re.search(r'\[(\d)\]', schluessel); w = [x for x in w if not re.fullmatch(r'\[\d\]', x)]
+    k = (w[1] if len(w) > 1 and nk(w[1]) == nk(w[0]) else w[0]).rstrip(',.;:'); return 'http://www.zeno.org/Pape-1880/A/' + quote(k + (f'+[{nr[1]}]' if nr else ''), safe='+')
 def lsj_text(x):
     x = re.sub(r'(<[^>]*lang="greek"[^>]*>)([^<]*)', lambda m: m[1] + beta(m[2]), x); return klar(x)
 
@@ -107,7 +110,7 @@ def griechisch():
         if pk != '-':
             k = pn.get(unicodedata.normalize('NFC', pk)) or pn[nk(pk)]; t = re.sub(r'\s+', ' ', pape[k]).strip(); t = re.sub(r' ([,.;:)])', r'\1', t.replace('ϑ', 'θ'))
             e = t.split(' ')[0]; t = t[len(e):].strip() if t[len(e):].strip().startswith(e[:1]) or '-' in t[:40] or nk(t.split(' ')[1] if ' ' in t else '') == nk(e) else t
-            t, ab = kurz(t); d.append({'q': 'pape', 'u': 'http://www.zeno.org/Pape-1880/A/' + quote(re.sub(r'\s*\[(\d)\]', r'+[\1]', unicodedata.normalize('NFC', lem if '[' not in pk else pk)), safe='+'), 't': t, 'k': ab})
+            t, ab = kurz(t); d.append({'q': 'pape', 'u': pape_adresse(k, pape[k]), 't': t, 'k': ab})
         t, ab = kurz(lsj_text(lsj[lk])); d.append({'q': 'lsj', 'u': 'http://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.04.0057:entry=' + quote(lk), 't': t, 'k': ab}); lex[lem] = {'h': h, 'd': d}
     voss = open(os.path.join(HIER, 'voss_ilias_6_466.txt'), encoding='utf-8').read().splitlines(); assert len(voss) == 19
     schreibe('lexikon/grc.json', lex)

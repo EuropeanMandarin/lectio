@@ -1,0 +1,1301 @@
+{
+ "id": "genesis-1-1-grc",
+ "lang": "grc",
+ "titel": "Der erste Tag",
+ "autor": "Septuaginta",
+ "werk": "Genesis 1,1–5",
+ "datum": null,
+ "annotiert": true,
+ "ki": true,
+ "vers": false,
+ "pointe": null,
+ "bild": null,
+ "quellen": [
+  {
+   "was": "Text",
+   "name": "The Old Testament in Greek, hg. von Henry Barclay Swete (Cambridge 1909–1930), nach BibleBento",
+   "u": "https://github.com/eliranwong/LXX-Swete-1930",
+   "liz": "Werk gemeinfrei; Fassung GPL 3"
+  },
+  {
+   "was": "Grundformen und Bestimmungen",
+   "name": "einmalig von KI erstellt, mit den Wörterbüchern und, soweit die Formen dort vorkommen, mit dem Neuen Testament der PROIEL-Baumbank verglichen",
+   "u": "https://github.com/proiel/proiel-treebank",
+   "liz": "Vergleich, keine Übernahme"
+  },
+  {
+   "was": "Übersetzung",
+   "wer": "Lancelot Brenton, 1851 (englisch, aus der Septuaginta)",
+   "lang": "en",
+   "name": "Lancelot C. L. Brenton, The Septuagint Version of the Old Testament (1851)",
+   "u": "https://ebible.org/eng-Brenton/GEN01.htm",
+   "liz": "gemeinfrei"
+  }
+ ],
+ "sek": [
+  {
+   "ref": "1,1",
+   "ue": [
+    "In the beginning God made the heaven and the earth."
+   ],
+   "z": [
+    {
+     "nr": "1",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "Ἐν",
+         "l": "ἐν",
+         "m": [
+          "Präposition"
+         ],
+         "g": "in, an",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἀρχῇ",
+         "l": "ἀρχή",
+         "m": [
+          "Substantiv, Dativ, Singular, feminin"
+         ],
+         "g": "Anfang",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐποίησεν",
+         "l": "ποιέω",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Aktiv"
+         ],
+         "g": "machen, schaffen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ὁ",
+         "l": "ὁ",
+         "m": [
+          "bestimmter Artikel, Nominativ, Singular, maskulin"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "θεὸς",
+         "l": "θεός",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "Gott",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τὸν",
+         "l": "ὁ",
+         "m": [
+          "bestimmter Artikel, Akkusativ, Singular, maskulin"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "οὐρανὸν",
+         "l": "οὐρανός",
+         "m": [
+          "Substantiv, Akkusativ, Singular, maskulin"
+         ],
+         "g": "Himmel",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "καὶ",
+         "l": "καί",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und, auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τὴν",
+         "l": "ὁ",
+         "m": [
+          "bestimmter Artikel, Akkusativ, Singular, feminin"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ". ",
+       "p": [
+        {
+         "f": "γῆν",
+         "l": "γῆ",
+         "m": [
+          "Substantiv, Akkusativ, Singular, feminin"
+         ],
+         "g": "Erde",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "1,2",
+   "ue": [
+    "But the earth was unsightly and unfurnished, and darkness was over the deep, and the Spirit of God moved over the water."
+   ],
+   "z": [
+    {
+     "nr": "2",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἡ",
+         "l": "ὁ",
+         "m": [
+          "bestimmter Artikel, Nominativ, Singular, feminin"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "δὲ",
+         "l": "δέ",
+         "m": [
+          "Partikel"
+         ],
+         "g": "und, aber",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "γῆ",
+         "l": "γῆ",
+         "m": [
+          "Substantiv, Nominativ, Singular, feminin"
+         ],
+         "g": "Erde",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἦν",
+         "l": "εἰμί",
+         "m": [
+          "3. Person Singular, Indikativ Imperfekt Aktiv"
+         ],
+         "g": "sein",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἀόρατος",
+         "l": "ἀόρατος",
+         "m": [
+          "Adjektiv, Nominativ, Singular, feminin"
+         ],
+         "g": "unsichtbar",
+         "s": "a",
+         "n": "Zusammengesetztes Adjektiv: maskulin und feminin haben dieselbe Form."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "καὶ",
+         "l": "καί",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und, auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ", ",
+       "p": [
+        {
+         "f": "ἀκατασκεύαστος",
+         "l": "ἀκατασκεύαστος",
+         "m": [
+          "Adjektiv, Nominativ, Singular, feminin"
+         ],
+         "g": "unbearbeitet, ungestaltet",
+         "s": "a",
+         "n": "Zusammengesetztes Adjektiv: maskulin und feminin haben dieselbe Form."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "καὶ",
+         "l": "καί",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und, auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "σκότος",
+         "l": "σκότος",
+         "m": [
+          "Substantiv, Nominativ, Singular, neutrum"
+         ],
+         "g": "Finsternis, Dunkelheit",
+         "s": "a",
+         "n": "Hier Neutrum (τὸ σκότος), wie V. 5 zeigt; Pape führt das Wort zuerst als Maskulinum an."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐπάνω",
+         "l": "ἐπάνω",
+         "m": [
+          "Präposition"
+         ],
+         "g": "mit Gen.: über, oben auf",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τῆς",
+         "l": "ὁ",
+         "m": [
+          "bestimmter Artikel, Genitiv, Singular, feminin"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "· ",
+       "p": [
+        {
+         "f": "ἀβύσσου",
+         "l": "ἄβυσσος",
+         "m": [
+          "Substantiv, Genitiv, Singular, feminin"
+         ],
+         "g": "Abgrund, Tiefe",
+         "s": "a",
+         "n": "Eigentlich ein Adjektiv („grundlos“), hier als Substantiv."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "καὶ",
+         "l": "καί",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und, auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "πνεῦμα",
+         "l": "πνεῦμα",
+         "m": [
+          "Substantiv, Nominativ, Singular, neutrum"
+         ],
+         "g": "Geist, Hauch, Wind",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "θεοῦ",
+         "l": "θεός",
+         "m": [
+          "Substantiv, Genitiv, Singular, maskulin"
+         ],
+         "g": "Gott",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐπεφέρετο",
+         "l": "ἐπιφέρω",
+         "m": [
+          "3. Person Singular, Indikativ Imperfekt Medium/Passiv"
+         ],
+         "g": "Pass.: sich hinbewegen über, dahinfahren",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐπάνω",
+         "l": "ἐπάνω",
+         "m": [
+          "Präposition"
+         ],
+         "g": "mit Gen.: über, oben auf",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τοῦ",
+         "l": "ὁ",
+         "m": [
+          "bestimmter Artikel, Genitiv, Singular, neutrum"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ". ",
+       "p": [
+        {
+         "f": "ὕδατος",
+         "l": "ὕδωρ",
+         "m": [
+          "Substantiv, Genitiv, Singular, neutrum"
+         ],
+         "g": "Wasser",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "1,3",
+   "ue": [
+    "And God said, Let there be light, and there was light."
+   ],
+   "z": [
+    {
+     "nr": "3",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "καὶ",
+         "l": "καί",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und, auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "εἶπεν",
+         "l": "εἶπον",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Aktiv"
+         ],
+         "g": "sagen, sprechen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ὁ",
+         "l": "ὁ",
+         "m": [
+          "bestimmter Artikel, Nominativ, Singular, maskulin"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "θεός",
+         "l": "θεός",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "Gott",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "Γενηθήτω",
+         "l": "γίγνομαι",
+         "m": [
+          "3. Person Singular, Imperativ Aorist Passiv"
+         ],
+         "g": "werden, entstehen",
+         "s": "a",
+         "n": "Der Form nach Passiv, der Bedeutung nach „es werde“."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "· ",
+       "p": [
+        {
+         "f": "φῶς",
+         "l": "φῶς",
+         "m": [
+          "Substantiv, Nominativ, Singular, neutrum"
+         ],
+         "g": "Licht",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "καὶ",
+         "l": "καί",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und, auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐγένετο",
+         "l": "γίγνομαι",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Medium"
+         ],
+         "g": "werden, entstehen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ". ",
+       "p": [
+        {
+         "f": "φῶς",
+         "l": "φῶς",
+         "m": [
+          "Substantiv, Nominativ, Singular, neutrum"
+         ],
+         "g": "Licht",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "1,4",
+   "ue": [
+    "And God saw the light that it was good, and God divided between the light and the darkness."
+   ],
+   "z": [
+    {
+     "nr": "4",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "καὶ",
+         "l": "καί",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und, auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἴδεν",
+         "l": "ὁράω",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Aktiv"
+         ],
+         "g": "sehen",
+         "s": "a",
+         "n": "So bei Swete; andere Ausgaben schreiben εἶδεν."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ὁ",
+         "l": "ὁ",
+         "m": [
+          "bestimmter Artikel, Nominativ, Singular, maskulin"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "θεὸς",
+         "l": "θεός",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "Gott",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τὸ",
+         "l": "ὁ",
+         "m": [
+          "bestimmter Artikel, Akkusativ, Singular, neutrum"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "φῶς",
+         "l": "φῶς",
+         "m": [
+          "Substantiv, Akkusativ, Singular, neutrum"
+         ],
+         "g": "Licht",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ὅτι",
+         "l": "ὅτι",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "dass",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": "· ",
+       "p": [
+        {
+         "f": "καλόν",
+         "l": "καλός",
+         "m": [
+          "Adjektiv, Nominativ, Singular, neutrum"
+         ],
+         "g": "schön, gut",
+         "s": "a",
+         "n": "Prädikat ohne „ist“: „dass (es) schön (war)“."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "καὶ",
+         "l": "καί",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und, auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "διεχώρισεν",
+         "l": "διαχωρίζω",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Aktiv"
+         ],
+         "g": "absondern, trennen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ὁ",
+         "l": "ὁ",
+         "m": [
+          "bestimmter Artikel, Nominativ, Singular, maskulin"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "θεὸς",
+         "l": "θεός",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "Gott",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἀνὰ",
+         "l": "ἀνά",
+         "m": [
+          "Präposition"
+         ],
+         "g": "ἀνὰ μέσον mit Gen.: zwischen",
+         "s": "a",
+         "n": "ἀνὰ μέσον gehört zusammen: „in der Mitte von, zwischen“."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "μέσον",
+         "l": "μέσος",
+         "m": [
+          "Adjektiv, Akkusativ, Singular, neutrum"
+         ],
+         "g": "ἀνὰ μέσον mit Gen.: zwischen",
+         "s": "a",
+         "n": "ἀνὰ μέσον gehört zusammen: „in der Mitte von, zwischen“."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τοῦ",
+         "l": "ὁ",
+         "m": [
+          "bestimmter Artikel, Genitiv, Singular, neutrum"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "φωτὸς",
+         "l": "φῶς",
+         "m": [
+          "Substantiv, Genitiv, Singular, neutrum"
+         ],
+         "g": "Licht",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "καὶ",
+         "l": "καί",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und, auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἀνὰ",
+         "l": "ἀνά",
+         "m": [
+          "Präposition"
+         ],
+         "g": "ἀνὰ μέσον mit Gen.: zwischen",
+         "s": "a",
+         "n": "Das zweite ἀνὰ μέσον bildet das Hebräische nach („zwischen … und zwischen“)."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "μέσον",
+         "l": "μέσος",
+         "m": [
+          "Adjektiv, Akkusativ, Singular, neutrum"
+         ],
+         "g": "ἀνὰ μέσον mit Gen.: zwischen",
+         "s": "a",
+         "n": "Das zweite ἀνὰ μέσον bildet das Hebräische nach („zwischen … und zwischen“)."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τοῦ",
+         "l": "ὁ",
+         "m": [
+          "bestimmter Artikel, Genitiv, Singular, neutrum"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ". ",
+       "p": [
+        {
+         "f": "σκότους",
+         "l": "σκότος",
+         "m": [
+          "Substantiv, Genitiv, Singular, neutrum"
+         ],
+         "g": "Finsternis, Dunkelheit",
+         "s": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ref": "1,5",
+   "ue": [
+    "And God called the light Day, and the darkness he called Night, and there was evening and there was morning, the first day."
+   ],
+   "z": [
+    {
+     "nr": "5",
+     "w": [
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "καὶ",
+         "l": "καί",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und, auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐκάλεσεν",
+         "l": "καλέω",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Aktiv"
+         ],
+         "g": "rufen, nennen",
+         "s": "a",
+         "n": "Mit doppeltem Akkusativ: etwas etwas nennen."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ὁ",
+         "l": "ὁ",
+         "m": [
+          "bestimmter Artikel, Nominativ, Singular, maskulin"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "θεὸς",
+         "l": "θεός",
+         "m": [
+          "Substantiv, Nominativ, Singular, maskulin"
+         ],
+         "g": "Gott",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τὸ",
+         "l": "ὁ",
+         "m": [
+          "bestimmter Artikel, Akkusativ, Singular, neutrum"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "φῶς",
+         "l": "φῶς",
+         "m": [
+          "Substantiv, Akkusativ, Singular, neutrum"
+         ],
+         "g": "Licht",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ", ",
+       "p": [
+        {
+         "f": "ἡμέραν",
+         "l": "ἡμέρα",
+         "m": [
+          "Substantiv, Akkusativ, Singular, feminin"
+         ],
+         "g": "Tag",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "καὶ",
+         "l": "καί",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und, auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "τὸ",
+         "l": "ὁ",
+         "m": [
+          "bestimmter Artikel, Akkusativ, Singular, neutrum"
+         ],
+         "g": "der, die, das (Artikel)",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "σκότος",
+         "l": "σκότος",
+         "m": [
+          "Substantiv, Akkusativ, Singular, neutrum"
+         ],
+         "g": "Finsternis, Dunkelheit",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐκάλεσεν",
+         "l": "καλέω",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Aktiv"
+         ],
+         "g": "rufen, nennen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ". ",
+       "p": [
+        {
+         "f": "νύκτα",
+         "l": "νύξ",
+         "m": [
+          "Substantiv, Akkusativ, Singular, feminin"
+         ],
+         "g": "Nacht",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "καὶ",
+         "l": "καί",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und, auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐγένετο",
+         "l": "γίγνομαι",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Medium"
+         ],
+         "g": "werden, entstehen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἑσπέρα",
+         "l": "ἑσπέρα",
+         "m": [
+          "Substantiv, Nominativ, Singular, feminin"
+         ],
+         "g": "Abend",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "καὶ",
+         "l": "καί",
+         "m": [
+          "Konjunktion"
+         ],
+         "g": "und, auch",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἐγένετο",
+         "l": "γίγνομαι",
+         "m": [
+          "3. Person Singular, Indikativ Aorist Medium"
+         ],
+         "g": "werden, entstehen",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ", ",
+       "p": [
+        {
+         "f": "πρωί",
+         "l": "πρωί",
+         "m": [
+          "Adverb"
+         ],
+         "g": "früh, am Morgen",
+         "s": "a",
+         "n": "Adverb, hier wie ein Substantiv gebraucht: „es wurde Morgen“."
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": " ",
+       "p": [
+        {
+         "f": "ἡμέρα",
+         "l": "ἡμέρα",
+         "m": [
+          "Substantiv, Nominativ, Singular, feminin"
+         ],
+         "g": "Tag",
+         "s": "a"
+        }
+       ]
+      },
+      {
+       "v": "",
+       "n": ". ",
+       "p": [
+        {
+         "f": "μία",
+         "l": "εἷς",
+         "m": [
+          "Zahlwort, Nominativ, Singular, feminin"
+         ],
+         "g": "ein, einer",
+         "s": "a",
+         "n": "Grundzahl, wie im Hebräischen: „Tag eins“."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

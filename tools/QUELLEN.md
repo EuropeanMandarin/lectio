@@ -21,3 +21,14 @@ Pape kommt als eigene JSON-Datei (zweites Argument), Werk gemeinfrei.
 `voss_met_1_548.txt`: von https://www.textlog.de/35322.html übernommen.
 
 Abgeleitete Daten stehen unter der Lizenz ihrer Quelle.
+
+## Bibel (`baue_bibel.py`, danach laufen lassen: es ergänzt `lexikon/grc.json` und `lexikon/la.json`)
+
+| Ordner | Herkunft | Lizenz |
+| --- | --- | --- |
+| `swete` | https://github.com/eliranwong/LXX-Swete-1930 (Septuaginta, hg. von H. B. Swete) | Werk gemeinfrei; Fassung GPL 3 |
+| `seven1m_open-bibles` | https://github.com/seven1m/open-bibles (Clementina, Douay-Rheims 1899) | gemeinfrei |
+| nur zum Vergleich | https://github.com/proiel/proiel-treebank | CC BY-NC-SA 3.0 US |
+
+`genesis_1_1.tsv`: Wort für Wort Grundform, Bestimmung und Kurzbedeutung, einmalig von KI erstellt. Alle Formen, die im Neuen Testament der PROIEL-Baumbank vorkommen, sind dort ebenso bestimmt; nicht belegt sind dort ἀόρατος und ἀκατασκεύαστος in dieser Form, ἐπεφέρετο, διεχώρισεν und appellavit.
+Nicht verwendet: die Septuaginta nach Rahlfs (CATSS), weil sie nur gegen eine Nutzererklärung abgegeben wird.

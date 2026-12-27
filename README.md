@@ -7,7 +7,7 @@ Web-App (PWA), um klassische Sprachen an Originaltexten zu lesen. Kein Bauschrit
 | Teil | Ort |
 | --- | --- |
 | Sprachpaket (Schreibrichtung, Lesehilfen, Wörterbuch) | `data/sprachen.json` |
-| Texte | `data/texte.json` (Liste; `form` wählt das Zeichen: rolle, tora, buch), `data/texte/*.json` |
+| Texte | `data/texte.json` (Liste; `form` wählt das Zeichen: rolle, tora, buch; gleiche `gruppe` = Fassungen desselben Textes mit gleichen `ref`), `data/texte/*.json` |
 | Wörterbuchartikel | `data/lexikon/*.json`, Angaben zu den Werken in `data/woerterbuecher.json` |
 | Bilder | `bilder/`, Nachweise in `data/bilder.json`, Zuschnitt mit `tools/baue_bilder.py` , `tools/baue_naro.py`, `tools/baue_griechenland.py`, `tools/baue_pella.py` und `tools/baue_samarkand.py`, ruhige Gründe mit `tools/baue_grund.py` |
 | Räume | je Sprache in `data/sprachen.json` unter `raum`: Grund und Bilder für `tag` und `nacht`, `hell` dimmt die Bilder, `frei` steht für Bilder, die durch eigene Transparenz auslaufen, `breite` ist ihre Breite (Bildschirm, Telefon), `farben` ersetzt Farben der Oberfläche, `kraft` ist die Deckkraft des Grundes auf Startseite und beim Lesen; ohne eigenen Raum gilt der des Lateinischen |

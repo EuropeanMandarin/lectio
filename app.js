@@ -95,9 +95,11 @@ const zeichenlauf = z => new RegExp(`([${z}]+(?:[ \\u05BE]+[${z}]+)*)`, 'g'), HE
 const mitSchrift = s => esc(s).replace(HEB, '<span class="he" lang="he" dir="rtl">$1</span>').replace(ARA, '<span class="ar" lang="ar" dir="rtl">$1</span>');
 const bedLang = sp => sp.bed ? ` lang="${sp.bed}"` : '';   // Sprache der Kurzbedeutungen, sonst Deutsch
 
-async function vLesen(id) {
+let sprung = null;      // beim Wechsel der Fassung: Vers und seine Höhe im Fenster
+async function vLesen(id, vers) {
   const ts = await hole('texte.json'); if (!ts.some(t => t.id === id)) return vFehlt;
   const t = await hole(`texte/${id}.json`); const [sps, wb, bi] = await Promise.all([hole('sprachen.json'), hole('woerterbuecher.json'), hole('bilder.json')]);
+  const g = ts.find(x => x.id === id).gruppe, fassungen = g ? Object.keys(sps).flatMap(l => ts.filter(x => x.gruppe === g && x.lang === l)) : [];
   const sp = sps[t.lang], lex = await hole(sp.lexikon);
   const auf = {}; let wahl = null, ti = 0;   // auf[Wort.Teil] = aufgedeckte Stufe
   const wort = k => { const [s, z, w] = k.split('.').map(Number); return t.sek[s].z[z].w[w]; };
@@ -105,19 +107,19 @@ async function vLesen(id) {
   const wer = t.quellen.find(q => q.was === 'Übersetzung'), stand = {}; let uhr;
   const versucht = i => (st.ue[id + '#' + t.sek[i].ref]?.t || '').split(/\s+/).filter(Boolean).length >= Math.max(3, Math.ceil(t.sek[i].z.reduce((n, z) => n + z.w.length, 0) / 4));
   const vergleich = i => stand[i] === 'da'
-    ? `<figure><blockquote lang="de">${t.sek[i].ue.map(esc).join('<br>')}</blockquote><figcaption><a href="${esc(wer.u)}" target="_blank" rel="noopener">${esc(wer.wer)}</a></figcaption></figure><button class="knopf still" data-ue-tat="zu">Verbergen</button>`
+    ? `<figure><blockquote lang="${wer.lang || 'de'}">${t.sek[i].ue.map(esc).join('<br>')}</blockquote><figcaption><a href="${esc(wer.u)}" target="_blank" rel="noopener">${esc(wer.wer)}</a></figcaption></figure><button class="knopf still" data-ue-tat="zu">Verbergen</button>`
     : stand[i] === 'frage'
       ? `<p>Versuchen Sie es erst selbst. Eine holprige Fassung genügt, danach vergleicht es sich besser.</p><div class="reihe"><button class="knopf voll" data-ue-tat="selbst">Selbst versuchen</button><button class="knopf still" data-ue-tat="doch" disabled>Trotzdem zeigen</button></div>`
-      : `<button class="knopf still" data-ue-tat="auf">Mit Übersetzung vergleichen</button>`;
+      : `<button class="knopf still" data-ue-tat="auf">Mit Übersetzung vergleichen${wer.lang === 'en' ? ' (englisch)' : ''}</button>`;
   return () => {
     clearInterval(uhr); setzeRaum(sp); st.zuletzt = t.lang; sichern();
     app.innerHTML = `<div class="lesen${t.bild ? ' mitbild' : ''}"><div class="kopf"><h1>${esc(t.titel)}</h1><p class="leise">${esc([t.autor, t.werk, t.datum].filter(Boolean).join(' · '))}</p>
 <div class="reihe" id="hilfen">${sp.hilfen.map(h => `<label class="klein"><input type="checkbox" data-h="${h.id}" ${hilfeAn(sp, t.lang, h) ? 'checked' : ''}> ${esc(h.name)}</label>`).join('')}</div></div>
-<div id="text"></div><div class="seite">${bild(bi[t.bild], 'stich')}<aside aria-label="Worthilfe" aria-live="polite"></aside></div></div>
+<div class="spalte">${fassungen.length > 1 ? `<div class="fassungen" role="group" aria-label="Fassung">${fassungen.map(x => `<a href="#/lesen/${esc(x.id)}" ${x.id === id ? 'aria-current="page"' : ''}>${esc(sps[x.lang].name)}</a>`).join('')}</div>` : ''}<div id="text"></div></div><div class="seite">${bild(bi[t.bild], 'stich')}<aside aria-label="Worthilfe" aria-live="polite"></aside></div></div>
 <h2>Quellen</h2><ul class="klein">${t.quellen.map(q => `<li>${esc(q.was)}: <a href="${esc(q.u)}" target="_blank" rel="noopener">${esc(q.name)}</a> (${esc(q.liz)})</li>`).join('')}</ul>`;
     const text = $('#text'), seite = $('aside');
     const malText = () => {
-      text.innerHTML = t.sek.map((s, si) => `<section class="abschnitt"><div lang="${t.lang}" dir="${sp.dir}">` + s.z.map((z, zi) =>
+      text.innerHTML = t.sek.map((s, si) => `<section class="abschnitt" data-ref="${esc(s.ref)}"><div lang="${t.lang}" dir="${sp.dir}">` + s.z.map((z, zi) =>
         `<div class="vers${t.vers ? " dicht" : ""}"><span class="nr" dir="ltr">${t.vers && z.nr % 5 && zi ? '' : esc(z.nr)}</span><span>` + z.w.map((w, wi) =>
           `${esc(w.v)}<button class="w" data-w="${si}.${zi}.${wi}">${esc(zeig(sp, t.lang, w.p.map(p => p.f).join('')))}</button>${esc(w.n)}`).join('') + '</span></div>').join('') +
         `</div><label for="ue${si}">Ihre Übersetzung zu ${esc(s.ref)}</label><textarea id="ue${si}" data-ue="${si}" lang="de">${esc(st.ue[id + '#' + s.ref]?.t)}</textarea>${s.ue && wer ? `<div class="vergleich" data-v="${si}">${vergleich(si)}</div>` : ''}</section>`).join('');
@@ -135,10 +137,11 @@ async function vLesen(id) {
       if (s >= 2) h += `<dt>Bestimmung</dt><dd>${p.m.map(esc).join('<br>')}</dd>`;
       if (s >= 3) h += `<dt>Bedeutung hier${sp.bed === 'en' ? ' (englisch)' : ''}</dt><dd class="gross"${bedLang(sp)}>${mitSchrift(p.g)}</dd>`;
       h += '</dl>';
+      if (s === 2 && t.ki) h += '<p class="leise klein">Bestimmung einmalig von KI erstellt und verglichen, siehe Quellen.</p>';
       if (s >= 2 && p.n) h += `<p class="vermerk">${p.s === 'b' ? 'Von uns berichtigt: ' : ''}${mitSchrift(p.n)}</p>`;
       if (s < 3) h += `<button class="knopf voll" data-mehr>${['Grundform zeigen', 'Bestimmung zeigen', 'Bedeutung zeigen'][s]}</button>`;
       else {
-        h += `<p class="leise klein">Kurzbedeutung einmalig von KI erstellt, ${esc(sp.geprueft)}.</p>`;
+        h += `<p class="leise klein">${t.ki ? 'Bestimmung und Kurzbedeutung' : 'Kurzbedeutung'} einmalig von KI erstellt, ${esc(sp.geprueft)}.</p>`;
         h += e.d.map(d => d.t ? `<details><summary>${esc(wb[d.q].name)}</summary><p class="artikel">${mitSchrift(d.t)}</p><p class="klein"><a href="${esc(d.u)}" target="_blank" rel="noopener">${d.seite ? 'Druckseite ' + esc(d.seite) : d.k ? 'Ganzer Artikel' : 'Artikel im Netz'}</a></p></details>`
           : `<details open><summary>${esc(wb[d.q].name)}</summary><p class="klein"><a href="${esc(d.u)}" target="_blank" rel="noopener">Artikel im Netz</a></p></details>`).join('');
       }
@@ -169,6 +172,15 @@ async function vLesen(id) {
       if (e.target.closest('[data-mehr]')) { const k = wahl + '.' + ti, p = wort(wahl).p[ti]; auf[k] = (auf[k] || 0) + 1; merke(t.lang, p.l, auf[k], p.g); markiere(); malSeite(); $('[data-mehr],summary', seite)?.focus({ preventScroll: true }); }
     };
     malText(); malSeite();
+    const abschnitt = r => [...text.querySelectorAll('.abschnitt')].find(x => x.dataset.ref === r);
+    const fa = $('.fassungen'); if (fa) fa.onclick = e => {          // im selben Vers bleiben: der gewählte, wenn er zu sehen ist, sonst der oberste lesbare
+      const a = e.target.closest('a'); if (!a || a.hasAttribute('aria-current')) return;
+      const sicht = [...text.querySelectorAll('.abschnitt')].filter(x => { const r = x.getBoundingClientRect(); return r.bottom > 140 && r.top < innerHeight - 60; });
+      const x = sicht.find(x => x.contains($('.w.an', text))) || sicht[0]; if (!x) return;
+      e.preventDefault(); sprung = { ref: x.dataset.ref, y: x.getBoundingClientRect().top, oben: scrollY < 40 }; location.hash = a.getAttribute('href') + '/' + x.dataset.ref;
+    };
+    const s = sprung, z = vers && abschnitt(vers); sprung = null;
+    if (z && !s?.oben) return () => scrollBy({ top: z.getBoundingClientRect().top - (s ? Math.max(70, Math.min(s.y, innerHeight - 200)) : 80), behavior: 'instant' });
   };
 }
 
@@ -271,20 +283,20 @@ function vereine(x) {
 async function vQuellen() {
   const [wb, ts, bi] = await Promise.all([hole('woerterbuecher.json'), hole('texte.json'), hole('bilder.json')]); const tx = await Promise.all(ts.map(t => hole(`texte/${t.id}.json`)));
   const li = (n, u, l, h, lu) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a> (${lu ? `<a href="${esc(lu)}" target="_blank" rel="noopener">${esc(l)}</a>` : esc(l)})${h ? `<br><span class="leise klein">${esc(h)}</span>` : ''}</li>`;
-  return () => { app.innerHTML = `<h1>Quellen</h1><h2>Wörterbücher</h2><ul>${Object.values(wb).map(w => li(w.voll, w.u, w.liz, w.hinweis)).join('')}</ul>` + tx.map(t => `<h2>${esc(t.werk)}</h2><ul>${t.quellen.map(q => li(`${q.was}: ${q.name}`, q.u, q.liz)).join('')}</ul>`).join('') +
+  return () => { app.innerHTML = `<h1>Quellen</h1><h2>Wörterbücher</h2><ul>${Object.values(wb).map(w => li(w.voll, w.u, w.liz, w.hinweis)).join('')}</ul>` + tx.map(t => `<h2>${esc(t.werk)}${ts.some(x => x.id !== t.id && x.gruppe && x.gruppe === ts.find(y => y.id === t.id).gruppe) ? ', ' + esc(t.autor) : ''}</h2><ul>${t.quellen.map(q => li(`${q.was}: ${q.name}`, q.u, q.liz)).join('')}</ul>`).join('') +
     `<h2>Bilder</h2><ul>${Object.values(bi).map(b => li(b.titel, b.u, b.liz, b.angabe, b.lizu)).join('')}</ul><p class="leise klein">Die Bilder sind beschnitten und verkleinert, nicht retuschiert. Ausnahmen in der Aufbereitung: Die Dattelpalme und das Mosaik aus Pella sind entzerrt, weil sie schräg fotografiert wurden; beim Mosaik ist außerdem der Farbstich ausgeglichen, der Kontrast erhöht und der äußere Wellenrand weggelassen; beim Taucher von Paestum sind Licht, Kontrast und Farbe kräftiger als auf dem Foto. Die Kuppel aus Samarkand ist kreisrund freigestellt und aufgehellt, das Fliesenmosaik für die Nacht abgedunkelt; die Bilder aus Naro erscheinen nachts dunkler. Gründe: Der lateinische Nachtgrund ist ein Stück der Wand aus Boscotrecase, der lateinische Taggrund ist aus bildfreien Stellen des Esel-Mosaiks zusammengesetzt. Die Gründe der anderen Sprachen sind einfarbige Flächen im Ton des Werks; ihr feines Korn ist rechnerisch aus der Oberfläche des Bildes abgeleitet, kein Ausschnitt daraus.</p>` +
-    `<h2>Was von KI stammt</h2><p>Die Kurzbedeutungen („Bedeutung hier“), einmalig vorab erstellt und im Wörterbuch nachgeschlagen, sowie die gekennzeichneten Berichtigungen der Annotation. Beim Lesen arbeitet keine KI, ebenso wenig beim Prüfen der Vokabeln: Ihre Eingabe wird mit den Kurzbedeutungen und den mitgelieferten Wörterbuchartikeln verglichen.</p><h2>Schriften</h2><p>EB Garamond, Noto Serif Hebrew und Amiri (SIL Open Font License).</p>`; };
+    `<h2>Was von KI stammt</h2><p>Die Kurzbedeutungen („Bedeutung hier“), einmalig vorab erstellt und im Wörterbuch nachgeschlagen, die gekennzeichneten Berichtigungen der Annotation sowie die Grundformen und Bestimmungen der griechischen und lateinischen Genesis. Für sie gibt es keine frei nutzbare fertige Bestimmung; sie sind an den Wörterbüchern und, soweit die Formen dort vorkommen, am griechischen und lateinischen Neuen Testament der PROIEL-Baumbank verglichen. Beim Lesen arbeitet keine KI, ebenso wenig beim Prüfen der Vokabeln: Ihre Eingabe wird mit den Kurzbedeutungen und den mitgelieferten Wörterbuchartikeln verglichen.</p><h2>Schriften</h2><p>EB Garamond, Noto Serif Hebrew und Amiri (SIL Open Font License).</p>`; };
 }
 const vFehlt = () => { app.innerHTML = '<h1>Nicht gefunden</h1><p><a href="#/">Zu den Texten</a></p>'; };
 
 let lauf = 0;
 async function weg() {
-  const [, a = '', b] = location.hash.replace(/^#/, '').split('/').map(x => { try { return decodeURIComponent(x); } catch { return ''; } }), n = ++lauf;
+  const [, a = '', b, c] = location.hash.replace(/^#/, '').split('/').map(x => { try { return decodeURIComponent(x); } catch { return ''; } }), n = ++lauf;
   for (const l of document.querySelectorAll('nav a')) { const z = l.getAttribute('href').slice(2); z === a || (!z && a === 'lesen') ? l.setAttribute('aria-current', 'page') : l.removeAttribute('aria-current'); }
   let mal;
-  try { mal = a === '' ? await vTexte() : a === 'lesen' ? await vLesen(b) : a === 'vokabeln' ? await vVokabeln(b) : a === 'quellen' ? await vQuellen() : vFehlt; }
+  try { mal = a === '' ? await vTexte() : a === 'lesen' ? await vLesen(b, c) : a === 'vokabeln' ? await vVokabeln(b) : a === 'quellen' ? await vQuellen() : vFehlt; }
   catch { mal = () => { app.innerHTML = '<h1>Nicht erreichbar</h1><p>Die Daten ließen sich nicht laden. Bitte prüfen Sie die Verbindung.</p><button class="knopf">Noch einmal versuchen</button>'; $('button', app).onclick = weg; }; }
-  if (n !== lauf) return; app.onclick = null; document.body.classList.remove('halle', 'randreiter', 'blende', 'wechsel'); malEnde = null; mal(); scrollTo(0, 0);
+  if (n !== lauf) return; app.onclick = null; document.body.classList.remove('halle', 'randreiter', 'blende', 'wechsel'); malEnde = null; const hin = mal(); scrollTo(0, 0); if (typeof hin === 'function') hin();
 }
 addEventListener('hashchange', () => weg().then(() => app.focus({ preventScroll: true }))); weg();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });

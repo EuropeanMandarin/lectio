@@ -1,6 +1,8 @@
 [
- {"id": "genesis-1-1", "form": "tora", "lang": "he", "titel": "Der erste Tag", "zeile": "Genesis 1,1–5", "probe": "בְּרֵאשִׁית"},
+ {"id": "genesis-1-1", "gruppe": "gen-1-1", "form": "tora", "lang": "he", "titel": "Der erste Tag", "zeile": "Genesis 1,1–5", "probe": "בְּרֵאשִׁית"},
  {"id": "ovid-met-1-548", "form": "rolle", "lang": "la", "titel": "Daphnes Verwandlung", "zeile": "Ovid, Metamorphosen 1,548–567", "probe": "arbor eris"},
  {"id": "ilias-6-466", "form": "rolle", "lang": "grc", "titel": "Hektor und sein Sohn", "zeile": "Homer, Ilias 6,466–484", "probe": "δακρυόεν γελάσασα"},
+ {"id": "genesis-1-1-grc", "gruppe": "gen-1-1", "form": "buch", "lang": "grc", "titel": "Der erste Tag", "zeile": "Septuaginta, Genesis 1,1–5", "probe": "Γενηθήτω φῶς"},
+ {"id": "genesis-1-1-la", "gruppe": "gen-1-1", "form": "buch", "lang": "la", "titel": "Der erste Tag", "zeile": "Vulgata, Genesis 1,1–5", "probe": "Fiat lux"},
  {"id": "koran-24-35", "form": "buch", "lang": "ar", "titel": "Der Lichtvers", "zeile": "Koran, Sure 24,35", "probe": "نُورٌ عَلَىٰ نُورٍ"}
 ]

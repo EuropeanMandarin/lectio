@@ -32,3 +32,17 @@ Abgeleitete Daten stehen unter der Lizenz ihrer Quelle.
 
 `genesis_1_1.tsv`: Wort für Wort Grundform, Bestimmung und Kurzbedeutung, einmalig von KI erstellt. Alle Formen, die im Neuen Testament der PROIEL-Baumbank vorkommen, sind dort ebenso bestimmt; nicht belegt sind dort ἀόρατος und ἀκατασκεύαστος in dieser Form, ἐπεφέρετο, διεχώρισεν und appellavit.
 Nicht verwendet: die Septuaginta nach Rahlfs (CATSS), weil sie nur gegen eine Nutzererklärung abgegeben wird.
+
+## Neues Testament (`nt/`: erst `pruefe.py`, dann `baue_nt.py`; die Ordnerpfade stehen oben in den Dateien)
+
+| Ordner | Herkunft | Lizenz |
+| --- | --- | --- |
+| `sbl` | https://github.com/LogosBible/SBLGNT | CC BY 4.0 |
+| `morphgnt_sblgnt` | https://github.com/morphgnt/sblgnt | Annotation CC BY-SA 3.0 |
+| `proiel_proiel-treebank` | https://github.com/proiel/proiel-treebank | CC BY-NC-SA 3.0 US |
+| `seven1m_open-bibles` | https://github.com/seven1m/open-bibles (Clementina, Luther 1912, King James, Douay-Rheims) | gemeinfrei |
+| `ebc`, `tkw.txt` | https://github.com/BibleNLP/ebible (Textbibel von Kautzsch und Weizsäcker, nach eBible.org) | gemeinfrei |
+| `as` | https://github.com/translatable-exegetical-tools/Abbott-Smith | gemeinfrei |
+
+`nt_grc.txt`, `nt_la.txt`: Kurzbedeutungen der Grundformen mit mindestens zehn Vorkommen, einmalig von KI erstellt. `pruefe.py` behält nur Bedeutungen, die in Pape, Georges oder Preuschen stehen (Namen: Textbibel, Luther).
+Preuschens Taschenwörterbuch (8. Aufl. 2005) ist geschützt. Es diente nur zum Nachschlagen; Text und Auszüge gehören nicht in dieses Repository.

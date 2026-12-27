@@ -1,0 +1,43 @@
+{
+ "tkw": {
+  "kurz": "Textbibel",
+  "name": "Textbibel von Kautzsch und Weizsäcker (Ausgabe 1906)",
+  "lang": "de",
+  "aus": "deutsch, aus den Urtexten",
+  "u": "https://ebible.org/details.php?id=deutkw",
+  "liz": "gemeinfrei",
+  "hinweis": "In der digitalen Fassung sind einige Verse verrutscht oder zusammengezogen; Lectio ordnet sie dem richtigen Vers zu und nennt die abweichende Zählung."
+ },
+ "lu": {
+  "kurz": "Luther 1912",
+  "name": "Lutherbibel (1912)",
+  "lang": "de",
+  "aus": "deutsch, aus den Urtexten",
+  "u": "https://github.com/seven1m/open-bibles/blob/master/deu-luther1912.osis.xml",
+  "liz": "gemeinfrei"
+ },
+ "brenton": {
+  "kurz": "Brenton",
+  "name": "Lancelot C. L. Brenton, The Septuagint Version of the Old Testament (1851)",
+  "lang": "en",
+  "aus": "englisch, aus der Septuaginta",
+  "u": "https://ebible.org/eng-Brenton/GEN01.htm",
+  "liz": "gemeinfrei"
+ },
+ "kjv": {
+  "kurz": "King James",
+  "name": "King James Version",
+  "lang": "en",
+  "aus": "englisch, aus den Urtexten",
+  "u": "https://github.com/seven1m/open-bibles/blob/master/eng-kjv.osis.xml",
+  "liz": "gemeinfrei"
+ },
+ "dra": {
+  "kurz": "Douay-Rheims",
+  "name": "Douay-Rheims-Bibel (Ausgabe 1899)",
+  "lang": "en",
+  "aus": "englisch, aus der Vulgata",
+  "u": "https://github.com/seven1m/open-bibles/blob/master/eng-dra.usfx.xml",
+  "liz": "gemeinfrei"
+ }
+}

@@ -22,22 +22,11 @@
    "name": "einmalig von KI erstellt, mit den Wörterbüchern und, soweit die Formen dort vorkommen, mit dem Neuen Testament der PROIEL-Baumbank verglichen",
    "u": "https://github.com/proiel/proiel-treebank",
    "liz": "Vergleich, keine Übernahme"
-  },
-  {
-   "was": "Übersetzung",
-   "wer": "Douay-Rheims, Ausgabe 1899 (englisch, aus der Vulgata)",
-   "lang": "en",
-   "name": "Douay-Rheims-Bibel (1899)",
-   "u": "https://github.com/seven1m/open-bibles/blob/master/eng-dra.usfx.xml",
-   "liz": "gemeinfrei"
   }
  ],
  "sek": [
   {
    "ref": "1,1",
-   "ue": [
-    "In the beginning God created heaven, and earth."
-   ],
    "z": [
     {
      "nr": "1",
@@ -149,13 +138,16 @@
       }
      ]
     }
-   ]
+   ],
+   "ueb": {
+    "tkw": "Im Anfang schuf Gott den Himmel und die Erde.",
+    "lu": "Am Anfang schuf Gott Himmel und Erde.",
+    "kjv": "In the beginning God created the heaven and the earth.",
+    "dra": "In the beginning God created heaven, and earth."
+   }
   },
   {
    "ref": "1,2",
-   "ue": [
-    "And the earth was void and empty, and darkness was upon the face of the deep; and the spirit of God moved over the waters."
-   ],
    "z": [
     {
      "nr": "2",
@@ -434,13 +426,16 @@
       }
      ]
     }
-   ]
+   ],
+   "ueb": {
+    "tkw": "Es war aber die Erde wüste und leer und Finsternis lag auf dem Ozean und der Geist Gottes schwebte über dem Gewässer.",
+    "lu": "Und die Erde war wüst und leer, und es war finster auf der Tiefe; und der Geist Gottes schwebte auf dem Wasser.",
+    "kjv": "And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.",
+    "dra": "And the earth was void and empty, and darkness was upon the face of the deep; and the spirit of God moved over the waters."
+   }
   },
   {
    "ref": "1,3",
-   "ue": [
-    "And God said: Be light made. And light was made."
-   ],
    "z": [
     {
      "nr": "3",
@@ -579,13 +574,16 @@
       }
      ]
     }
-   ]
+   ],
+   "ueb": {
+    "tkw": "Da sprach Gott: Es werde Licht! Und es ward Licht.",
+    "lu": "Und Gott sprach: Es werde Licht! und es ward Licht.",
+    "kjv": "And God said, Let there be light: and there was light.",
+    "dra": "And God said: Be light made. And light was made."
+   }
   },
   {
    "ref": "1,4",
-   "ue": [
-    "And God saw the light that it was good; and he divided the light from the darkness."
-   ],
    "z": [
     {
      "nr": "4",
@@ -774,13 +772,16 @@
       }
      ]
     }
-   ]
+   ],
+   "ueb": {
+    "tkw": "Und Gott sah, daß das Licht gut war, und Gott trennte das Licht von der Finsternis.",
+    "lu": "Und Gott sah, daß das Licht gut war. Da schied Gott das Licht von der Finsternis",
+    "kjv": "And God saw the light, that it was good: and God divided the light from the darkness.",
+    "dra": "And God saw the light that it was good; and he divided the light from the darkness."
+   }
   },
   {
    "ref": "1,5",
-   "ue": [
-    "And he called the light Day, and the darkness Night; and there was evening and morning one day."
-   ],
    "z": [
     {
      "nr": "5",
@@ -1007,7 +1008,13 @@
       }
      ]
     }
-   ]
+   ],
+   "ueb": {
+    "tkw": "Und Gott nannte das Licht Tag, die Finsternis aber nannte er Nacht. Und es wurde Abend und wurde Morgen, der erste Tag.",
+    "lu": "und nannte das Licht Tag und die Finsternis Nacht. Da ward aus Abend und Morgen der erste Tag.",
+    "kjv": "And God called the light Day, and the darkness he called Night. And the evening and the morning were the first day.",
+    "dra": "And he called the light Day, and the darkness Night; and there was evening and morning one day."
+   }
   }
  ]
 }

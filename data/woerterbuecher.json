@@ -1,8 +1,51 @@
 {
- "georges": {"name": "Georges", "voll": "Karl Ernst Georges, Ausführliches lateinisch-deutsches Handwörterbuch, 8. Aufl. (1913–1918)", "u": "http://www.zeno.org/georges-1913", "liz": "gemeinfrei (Angabe von Zeno.org)", "hinweis": "Digitale Fassung von Dritten; einzelne Übertragungsfehler sind möglich."},
- "ls": {"name": "Lewis & Short (englisch)", "voll": "Lewis & Short, A Latin Dictionary (1879), Perseus Digital Library", "u": "https://github.com/PerseusDL/lexica", "liz": "CC BY-SA 4.0", "hinweis": "Artikel sind gekürzt."},
- "gb": {"name": "Gesenius-Buhl", "voll": "Gesenius, Hebräisches und aramäisches Handwörterbuch, bearb. von F. Buhl (1915); Abschrift: Real Bible Translation Project, realbible.tech", "u": "https://github.com/matt1260/rbt-hebrew-lexicons", "liz": "CC BY 4.0", "hinweis": "Die Abschrift stammt von einer KI. In unserer Stichprobe war der deutsche Text richtig, einzelne hebräische Vokale waren falsch. Maßgeblich ist die verlinkte Druckseite."},
- "pape": {"name": "Pape", "voll": "Wilhelm Pape, Handwörterbuch der griechischen Sprache, 3. Aufl. (1880)", "u": "http://www.zeno.org/Pape-1880", "liz": "Werk gemeinfrei", "hinweis": "Digitale Fassung von Dritten; einzelne Übertragungsfehler sind möglich. Artikel sind gekürzt."},
- "lsj": {"name": "Liddell-Scott-Jones (englisch)", "voll": "Liddell, Scott, Jones, A Greek-English Lexicon (1940), Perseus Digital Library", "u": "https://github.com/PerseusDL/lexica", "liz": "CC BY-SA 4.0", "hinweis": "Artikel sind gekürzt."},
- "lane": {"name": "Lane (englisch)", "voll": "Edward William Lane, An Arabic-English Lexicon (1863–1893), Perseus Digital Library, bearbeitet von laneslexicon", "u": "https://github.com/laneslexicon/lexicon_xml", "liz": "Werk gemeinfrei; Fassung mit Nennung frei verwendbar", "hinweis": "Artikel sind gekürzt. Die Verlinkung führt zur Datei des Buchstabens, nicht zum einzelnen Artikel."}
+ "georges": {
+  "name": "Georges",
+  "voll": "Karl Ernst Georges, Ausführliches lateinisch-deutsches Handwörterbuch, 8. Aufl. (1913–1918)",
+  "u": "http://www.zeno.org/georges-1913",
+  "liz": "gemeinfrei (Angabe von Zeno.org)",
+  "hinweis": "Digitale Fassung von Dritten; einzelne Übertragungsfehler sind möglich."
+ },
+ "ls": {
+  "name": "Lewis & Short (englisch)",
+  "voll": "Lewis & Short, A Latin Dictionary (1879), Perseus Digital Library",
+  "u": "https://github.com/PerseusDL/lexica",
+  "liz": "CC BY-SA 4.0",
+  "hinweis": "Artikel sind gekürzt."
+ },
+ "gb": {
+  "name": "Gesenius-Buhl",
+  "voll": "Gesenius, Hebräisches und aramäisches Handwörterbuch, bearb. von F. Buhl (1915); Abschrift: Real Bible Translation Project, realbible.tech",
+  "u": "https://github.com/matt1260/rbt-hebrew-lexicons",
+  "liz": "CC BY 4.0",
+  "hinweis": "Die Abschrift stammt von einer KI. In unserer Stichprobe war der deutsche Text richtig, einzelne hebräische Vokale waren falsch. Maßgeblich ist die verlinkte Druckseite."
+ },
+ "pape": {
+  "name": "Pape",
+  "voll": "Wilhelm Pape, Handwörterbuch der griechischen Sprache, 3. Aufl. (1880)",
+  "u": "http://www.zeno.org/Pape-1880",
+  "liz": "Werk gemeinfrei",
+  "hinweis": "Digitale Fassung von Dritten; einzelne Übertragungsfehler sind möglich. Artikel sind gekürzt."
+ },
+ "lsj": {
+  "name": "Liddell-Scott-Jones (englisch)",
+  "voll": "Liddell, Scott, Jones, A Greek-English Lexicon (1940), Perseus Digital Library",
+  "u": "https://github.com/PerseusDL/lexica",
+  "liz": "CC BY-SA 4.0",
+  "hinweis": "Artikel sind gekürzt."
+ },
+ "lane": {
+  "name": "Lane (englisch)",
+  "voll": "Edward William Lane, An Arabic-English Lexicon (1863–1893), Perseus Digital Library, bearbeitet von laneslexicon",
+  "u": "https://github.com/laneslexicon/lexicon_xml",
+  "liz": "Werk gemeinfrei; Fassung mit Nennung frei verwendbar",
+  "hinweis": "Artikel sind gekürzt. Die Verlinkung führt zur Datei des Buchstabens, nicht zum einzelnen Artikel."
+ },
+ "as": {
+  "name": "Abbott-Smith (englisch)",
+  "voll": "G. Abbott-Smith, A Manual Greek Lexicon of the New Testament (1922)",
+  "u": "https://github.com/translatable-exegetical-tools/Abbott-Smith",
+  "liz": "gemeinfrei",
+  "hinweis": "Artikel sind gekürzt. Die Verlinkung führt zum Projekt, nicht zum einzelnen Artikel."
+ }
 }

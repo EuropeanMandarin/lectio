@@ -123,3 +123,14 @@ main{padding-bottom:40px}nav a{padding:0 6px}#thema{padding:0 0 0 8px;margin-lef
 .randreiter .sprachen{position:static;flex-direction:row;flex-wrap:wrap;gap:0 20px}.randreiter .sprachen a{font-size:20px;min-height:44px;padding:0;border:0;border-bottom:2px solid transparent}.randreiter .sprachen a[aria-current]{border-color:var(--red)}.karte{padding:20px 14px}#ueben{margin-top:14px}}
 /* Fassungen eines Textes: bleibt beim Lesen oben stehen */
 .fassungen{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:0 24px;margin:0 0 14px;background:var(--bg);border-bottom:1px solid var(--line)}.fassungen a{display:flex;align-items:center;min-height:44px;margin-bottom:-1px;color:var(--mut);text-decoration:none;border-bottom:2px solid transparent}.fassungen a:hover{color:var(--ink)}.fassungen a[aria-current]{color:var(--ink);border-color:var(--red)}
+/* Neues Testament: Übersicht, Blättern, Wahl der Übersetzung */
+.vergleich .fassungen{position:static;background:none;margin:6px 0 10px;gap:0 20px}
+.fassungen button{min-height:44px;margin-bottom:-1px;padding:0;border:0;border-bottom:2px solid transparent;background:none;color:var(--mut);font-size:17px}
+.fassungen button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--red)}
+.blaettern{display:grid;grid-template-columns:1fr auto 1fr;gap:8px 16px;align-items:center;margin:8px 0 14px}.blaettern a{display:inline-flex;gap:6px;align-items:center;min-height:44px}.blaettern :last-child{justify-self:end;text-align:right}
+.buecher{list-style:none;margin:0;padding:0;max-width:680px}.buecher li{border-top:1px solid var(--line)}.buecher li:last-child{border-bottom:1px solid var(--line)}
+.buecher summary{min-height:44px;padding:9px 0;font-size:20px;cursor:pointer}
+.kapitel{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px;padding:2px 0 14px}.kapitel a{display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;color:var(--ink)}.kapitel a:hover{color:var(--red)}
+.fehlt{margin:0 0 28px}
+.nt .abschnitt{padding-bottom:14px;margin-bottom:18px}.nt .abschnitt>.reihe{margin:6px 0 0}.nt .abschnitt>.reihe .knopf{border-color:transparent;padding:0;color:var(--mut);font-size:16px}.nt .abschnitt>.reihe .knopf:hover{color:var(--red)}
+.fest{white-space:nowrap}

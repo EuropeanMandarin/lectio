@@ -53,3 +53,20 @@ Preuschens Taschenwörterbuch (8. Aufl. 2005) ist geschützt. Es diente nur zum 
 - Lateinisch: Glasfenster in Chartres (Vladimir Renard, Micheletb: CC BY-SA 4.0; Michelet-密是力: gemeinfrei) und Ravensburg (Andreas Praefcke, gemeinfrei). Szenen nach Painton Cowen, therosewindow.com.
 - Offenbarung: Bamberger Apokalypse, Staatsbibliothek Bamberg, Msc.Bibl.140, über bavarikon (Public Domain Mark).
 - Bearbeitung: beschnitten und verkleinert; Scheiben des Paulusfensters entzerrt und meist aufgehellt. Die bearbeiteten Bilder stehen unter der Lizenz ihrer Vorlage.
+
+## Altes Testament (`at/`: erst `lasla.py`, dann `baue_at.py`; bisher Exodus 3; nutzt die Bausteine aus `nt/`)
+
+| Quelle | Herkunft | Lizenz |
+| --- | --- | --- |
+| Hebräisch: Text, Grundformen, Bestimmungen | https://github.com/openscriptures/morphhb | Text gemeinfrei, Annotation CC BY 4.0 |
+| Griechisch: Text | https://github.com/eliranwong/LXX-Swete-1930 | Werk gemeinfrei; Fassung GPL 3 |
+| Griechisch: belegte Bestimmungen | https://github.com/morphgnt/sblgnt | CC BY-SA 3.0 |
+| Latein: Text | https://github.com/seven1m/open-bibles (Clementina) | gemeinfrei |
+| Latein: Auswahl | https://github.com/PonteIneptique/latin-lasla-models, Fassung 0.0.6 | MPL 2.0 |
+| Latein: Formenlexikon (Whitaker, Words) | https://github.com/calebstickney/biblia | CC BY-SA 4.0 |
+| Latein: belegte Formen | https://github.com/proiel/proiel-treebank | CC BY-NC-SA 3.0 US |
+| Brenton 1851 | https://github.com/BibleNLP/ebible | gemeinfrei |
+
+Status am Wort: `X` laut Formenlexikon eindeutig, `M` maschinell ausgewählt und von Lexikon oder Baumbank zugelassen, `F` mehrere Formen, nicht entschieden, `E` aus dem Neuen Testament übernommen, `N` unflektierter Name, `V` Form fehlt im Lexikon, `S` hebräische Endung.
+Probe am Neuen Testament (Markus, Römer, Lukas 1–8): Das Modell stimmt bei 97,4 % von 22.343 Wörtern in Kasus, Zahl und Verbform mit PROIEL überein; es ist unter anderem an diesem Text geschult, der Wert ist also günstig. Beim Gegenlesen von Exodus 3 wurden drei Stellen berichtigt oder offengelassen (`LKORR`, `LOFFEN`).
+Nicht verwendet: QuantForgeSoftware/lxx (Morpheus). Dort steht je Wort nur die erste denkbare Form, oft die falsche.

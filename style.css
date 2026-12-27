@@ -139,3 +139,4 @@ main{padding-bottom:40px}nav a{padding:0 6px}#thema{padding:0 0 0 8px;margin-lef
 @media (min-width:801px){.mitbild{grid-template-rows:auto auto 1fr}.mitbild .seite{grid-row:1/4}.mitbild .stich{grid-column:1;width:auto;display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:end;margin:4px 0 20px}.mitbild .stich figcaption{margin:0 0 4px}}
 @media (min-width:1240px){main:has(.mitbild){max-width:1320px}.mitbild{grid-template-columns:210px minmax(0,1fr) 316px;grid-template-rows:auto 1fr}.mitbild .stich{grid-row:1/3;display:block;margin:4px 0 0;position:sticky;top:16px;align-self:start}.mitbild .stich figcaption{margin:10px 0 0}.mitbild .kopf,.mitbild .spalte{grid-column:2}.mitbild .seite{grid-column:3;grid-row:1/3}}
 @media (max-width:800px){.lesen .stich{order:1}.lesen .seite{order:3;padding:0}}
+.weitere{border:0}.weitere summary{color:var(--mut);font-size:16px}.weitere p{margin:4px 0 12px}

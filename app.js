@@ -120,7 +120,7 @@ async function vLesen(id, vers) {
     const blaettern = nt ? `<div class="blaettern" role="navigation" aria-label="Kapitel">${t.vor ? `<a href="#/lesen/${t.vor.id}" rel="prev"><span aria-hidden="true">‹</span> ${esc(t.vor.titel)}</a>` : '<span></span>'}<a href="#/bibel/${t.lang}">Alle Kapitel</a>${t.folg ? `<a href="#/lesen/${t.folg.id}" rel="next">${esc(t.folg.titel)} <span aria-hidden="true">›</span></a>` : '<span></span>'}</div>` : '';
     app.innerHTML = `<div class="lesen${t.bild ? ' mitbild' : ''}${nt ? ' nt' : ''}"><div class="kopf"><h1>${esc(t.titel)}</h1><p class="leise">${esc([t.autor, t.werk, t.datum].filter(Boolean).join(' · '))}</p>
 <div class="reihe" id="hilfen">${sp.hilfen.map(h => `<label class="klein"><input type="checkbox" data-h="${h.id}" ${hilfeAn(sp, t.lang, h) ? 'checked' : ''}> ${esc(h.name)}</label>`).join('')}</div>${blaettern}</div>
-<div class="spalte">${fassungen.length > 1 ? `<div class="fassungen" role="group" aria-label="Fassung">${fassungen.map(x => `<a href="#/lesen/${esc(x.id)}" ${x.id === id ? 'aria-current="page"' : ''}>${esc(sps[x.lang].name)}</a>`).join('')}</div>` : ''}<div id="text"></div>${blaettern}</div><div class="seite">${bild(nt ? t.bild : bi[t.bild], 'stich')}<aside aria-label="Worthilfe" aria-live="polite"></aside></div></div>
+${bild(nt ? t.bild : bi[t.bild], 'stich')}<div class="spalte">${fassungen.length > 1 ? `<div class="fassungen" role="group" aria-label="Fassung">${fassungen.map(x => `<a href="#/lesen/${esc(x.id)}" ${x.id === id ? 'aria-current="page"' : ''}>${esc(sps[x.lang].name)}</a>`).join('')}</div>` : ''}<div id="text"></div>${blaettern}</div><div class="seite"><aside aria-label="Worthilfe" aria-live="polite"></aside></div></div>
 <h2>Quellen</h2><ul class="klein">${t.quellen.map(q => `<li>${esc(q.was)}: <a href="${esc(q.u)}" target="_blank" rel="noopener">${esc(q.name)}</a> (${esc(q.liz)})</li>`).join('')}</ul>`;
     const text = $('#text'), seite = $('aside');
     const malText = () => {
@@ -133,7 +133,16 @@ async function vLesen(id, vers) {
     const luecke = i => { if (t.sek[i - 1]?.fehlt) return ''; let j = i; while (t.sek[j + 1]?.fehlt) j++; const n = x => esc(t.sek[x].ref.split(',')[1]); return `<p class="leise klein fehlt">${j > i ? `Die Verse ${n(i)} bis ${n(j)} stehen` : `Vers ${n(i)} steht`} nicht in dieser Ausgabe.</p>`; };
     const feld = (s, si) => `<label for="ue${si}">Ihre Übersetzung zu ${esc(s.ref)}</label><textarea id="ue${si}" data-ue="${si}" lang="de">${esc(st.ue[id + '#' + s.ref]?.t)}</textarea>${(s.ue || s.ueb) && wer ? `<div class="vergleich" data-v="${si}">${vergleich(si)}</div>` : ''}`;
     const markiere = () => { for (const b of text.querySelectorAll('.w')) { const k = b.dataset.w; b.classList.toggle('auf', wort(k).p.some((_, i) => auf[k + '.' + i])); b.classList.toggle('an', k === wahl); } };
-    const malSeite = () => {
+    // Die Worthilfe steht auf der Höhe des angetippten Wortes; reicht der Platz nach unten nicht, rückt sie so weit wie nötig hinauf
+    const platz = () => {
+      const b = wahl && $(`[data-w="${wahl}"]`, text); if (!b || matchMedia('(max-width:800px)').matches) { seite.style.marginTop = ''; return; }
+      const f = seite.parentElement, oben = f.getBoundingClientRect().top + parseFloat(getComputedStyle(f).paddingTop);
+      const y = Math.max(16, Math.min(b.getBoundingClientRect().top - 14, innerHeight - 16 - Math.max(320, seite.offsetHeight)));
+      seite.style.marginTop = Math.max(0, y - oben) + 'px';
+    };
+    seite.addEventListener('toggle', platz, true);
+    const malSeite = () => { malHilfe(); platz(); };
+    const malHilfe = () => {
       $('.lesen').classList.toggle('offen', !!wahl);
       if (!wahl) { seite.innerHTML = '<p class="leise">Tippen Sie ein Wort an. Die Hilfe kommt in drei Schritten: Grundform, Bestimmung, Bedeutung.</p>'; return; }
       const w = wort(wahl), p = w.p[ti], s = auf[wahl + '.' + ti] || 0; let e = nt ? { h: p.h, d: p.d } : lex[p.l];
@@ -176,7 +185,7 @@ async function vLesen(id, vers) {
       const b = e.target.closest('.w'); if (!b) return;
       wahl = b.dataset.w; ti = Math.max(0, wort(wahl).p.findIndex((_, i) => !auf[wahl + '.' + i]));
       if (wort(wahl).p.length > 1 && t.lang === 'la') ti = 0;
-      markiere(); malSeite(); if (!matchMedia('(max-width:800px)').matches) seite.scrollIntoView({ block: 'nearest' });
+      markiere(); malSeite();
       if (matchMedia('(max-width:800px)').matches) { const r = b.getBoundingClientRect(), g = innerHeight - seite.offsetHeight - 20; if (r.bottom > g) scrollBy({ top: r.bottom - g + 30, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
     };
     text.oninput = e => { const i = e.target.dataset.ue; if (i === undefined) return; st.ue[id + '#' + t.sek[i].ref] = { t: e.target.value, ts: Date.now() }; sichern(); };

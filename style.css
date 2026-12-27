@@ -134,3 +134,4 @@ main{padding-bottom:40px}nav a{padding:0 6px}#thema{padding:0 0 0 8px;margin-lef
 .fehlt{margin:0 0 28px}
 .nt .abschnitt{padding-bottom:14px;margin-bottom:18px}.nt .abschnitt>.reihe{margin:6px 0 0}.nt .abschnitt>.reihe .knopf{border-color:transparent;padding:0;color:var(--mut);font-size:16px}.nt .abschnitt>.reihe .knopf:hover{color:var(--red)}
 .fest{white-space:nowrap}
+.buecher summary{display:flex;align-items:center;gap:16px;padding:7px 0;list-style:none}.buecher summary::-webkit-details-marker{display:none}.buecher summary img,.buecher .ohne{flex:none;width:56px;height:56px}

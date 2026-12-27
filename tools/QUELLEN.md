@@ -46,3 +46,10 @@ Nicht verwendet: die Septuaginta nach Rahlfs (CATSS), weil sie nur gegen eine Nu
 
 `nt_grc.txt`, `nt_la.txt`: Kurzbedeutungen der Grundformen mit mindestens zehn Vorkommen, einmalig von KI erstellt. `pruefe.py` behält nur Bedeutungen, die in Pape, Georges oder Preuschen stehen (Namen: Textbibel, Luther).
 Preuschens Taschenwörterbuch (8. Aufl. 2005) ist geschützt. Es diente nur zum Nachschlagen; Text und Auszüge gehören nicht in dieses Repository.
+
+## Bilder zum Neuen Testament (`bilder/nt/`, Nachweise je Bild in `data/nt-bilder.json`)
+
+- Griechisch: The Walters Art Museum, W.522, W.531, W.533 (Digitalisate CC BY-NC-SA 3.0); Pfingstmosaik Hosios Loukas (Wikimedia Commons, gemeinfrei). 2. Korinther und 1. Timotheus: Miniatur fehlt in W.533, Feld bleibt leer.
+- Lateinisch: Glasfenster in Chartres (Vladimir Renard, Micheletb: CC BY-SA 4.0; Michelet-密是力: gemeinfrei) und Ravensburg (Andreas Praefcke, gemeinfrei). Szenen nach Painton Cowen, therosewindow.com.
+- Offenbarung: Bamberger Apokalypse, Staatsbibliothek Bamberg, Msc.Bibl.140, über bavarikon (Public Domain Mark).
+- Bearbeitung: beschnitten und verkleinert; Scheiben des Paulusfensters entzerrt und meist aufgehellt. Die bearbeiteten Bilder stehen unter der Lizenz ihrer Vorlage.
